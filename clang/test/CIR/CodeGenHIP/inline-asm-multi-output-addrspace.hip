@@ -16,8 +16,8 @@ __attribute__((device)) int two_outputs() {
 
 // CIR-LABEL: cir.func {{.*}}@_Z11two_outputsv
 // CIR: %[[RES:.*]] = cir.alloca "__asm_result" {{.*}} : !cir.ptr<!rec_anon_struct, target_address_space(5)>
-// CIR: cir.get_member %[[RES]][0] {name = ""} : !cir.ptr<!rec_anon_struct, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
-// CIR: cir.get_member %[[RES]][1] {name = ""} : !cir.ptr<!rec_anon_struct, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
+// CIR: cir.get_member inbounds nuw %[[RES]][0] {name = ""} : !cir.ptr<!rec_anon_struct, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
+// CIR: cir.get_member inbounds nuw %[[RES]][1] {name = ""} : !cir.ptr<!rec_anon_struct, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
 
 // LLVM-LABEL: define {{.*}}@_Z11two_outputsv
 // LLVM: getelementptr inbounds nuw i8, ptr addrspace(5) %{{.*}}, i32 0

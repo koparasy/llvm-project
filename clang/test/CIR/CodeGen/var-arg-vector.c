@@ -20,7 +20,7 @@ v4f take_16(int count, ...) {
 // at the vector cursor, and the overflow arm rounds up to the vector's own
 // 16-byte alignment.
 // CIR-LABEL: cir.func {{.*}} @take_16(
-// CIR:         %[[FP_OFFSET_P:.+]] = cir.get_member %{{.+}}[1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:         %[[FP_OFFSET_P:.+]] = cir.get_member inbounds nuw %{{.+}}[1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:         %[[FP_OFFSET:.+]] = cir.load %[[FP_OFFSET_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:         %[[FP_LIMIT:.+]] = cir.const #cir.int<160> : !u32i
 // CIR:         %[[FITS:.+]] = cir.cmp le %[[FP_OFFSET]], %[[FP_LIMIT]] : !u32i
@@ -74,7 +74,7 @@ v8f take_32(int count, ...) {
 // rounded up to the vector's own 32-byte alignment.
 // CIR-LABEL: cir.func {{.*}} @take_32(
 // CIR-NOT:     fp_offset
-// CIR:         %[[OVERFLOW_P:.+]] = cir.get_member %{{.+}}[2] {name = "overflow_arg_area"}
+// CIR:         %[[OVERFLOW_P:.+]] = cir.get_member inbounds nuw %{{.+}}[2] {name = "overflow_arg_area"}
 // CIR:         %[[OVERFLOW:.+]] = cir.load %[[OVERFLOW_P]] : !cir.ptr<!cir.ptr<!void>>, !cir.ptr<!void>
 // CIR:         %[[OVERFLOW_B:.+]] = cir.cast bitcast %[[OVERFLOW]] : !cir.ptr<!void> -> !cir.ptr<!u8i>
 // CIR:         %[[UNALIGNED:.+]] = cir.ptr_stride inbounds %[[OVERFLOW_B]], %{{.+}} : (!cir.ptr<!u8i>, !s32i) -> !cir.ptr<!u8i>

@@ -102,9 +102,9 @@ module attributes {
 
   // CHECK-LABEL: cir.func @param_spill_x87(%arg0: !u64i, %arg1: !u64i)
   // CHECK-NEXT:    %[[SLOT:.*]] = cir.alloca "coerce" align(16) : !cir.ptr<![[PAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[SLOT]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[SLOT]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg0, %[[LOP]] : !u64i, !cir.ptr<!u64i>
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[SLOT]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[SLOT]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg1, %[[HIP]] : !u64i, !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[VIEW:.*]] = cir.cast bitcast %[[SLOT]] : !cir.ptr<![[PAIR]]> -> !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    %[[SPILL:.*]] = cir.alloca "u" align(16) : !cir.ptr<!rec_UX87>
@@ -147,9 +147,9 @@ module attributes {
 
   // CHECK-LABEL: cir.func @param_spill_sf(%arg0: !s64i, %arg1: !s32i)
   // CHECK-NEXT:    %[[SLOT:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<![[SFPAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[SLOT]][0] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[SLOT]][0] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s64i>
   // CHECK-NEXT:    cir.store %arg0, %[[LOP]] : !s64i, !cir.ptr<!s64i>
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[SLOT]][1] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s32i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[SLOT]][1] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s32i>
   // CHECK-NEXT:    cir.store %arg1, %[[HIP]] : !s32i, !cir.ptr<!s32i>
   // CHECK-NEXT:    %[[VIEW:.*]] = cir.cast bitcast %[[SLOT]] : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!rec_SF>
   // CHECK-NEXT:    %[[SPILL:.*]] = cir.alloca "s" align(8) : !cir.ptr<!rec_SF>
@@ -163,9 +163,9 @@ module attributes {
 
   // CHECK-LABEL: cir.func @param_unused_x87(%arg0: !u64i, %arg1: !u64i)
   // CHECK-NEXT:    %[[SLOT:.*]] = cir.alloca "coerce" align(16) : !cir.ptr<![[PAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[SLOT]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[SLOT]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg0, %[[LOP]] : !u64i, !cir.ptr<!u64i>
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[SLOT]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[SLOT]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg1, %[[HIP]] : !u64i, !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.cast bitcast %[[SLOT]] : !cir.ptr<![[PAIR]]> -> !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    cir.return
@@ -202,9 +202,9 @@ module attributes {
   // CHECK-NEXT:    %[[ARG:.*]] = cir.alloca "coerce" align(16) : !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    cir.copy %[[VIEW]] align(16) to %[[ARG]] align(16) : !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    %[[ARGVIEW:.*]] = cir.cast bitcast %[[ARG]] : !cir.ptr<!rec_UX87> -> !cir.ptr<![[PAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[ARGVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[ARGVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load %[[LOP]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[ARGVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[ARGVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load %[[HIP]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NEXT:    cir.call @take_x87(%[[LO]], %[[HI]]) : (!u64i, !u64i) -> ()
   // CHECK-NEXT:    cir.return
@@ -233,9 +233,9 @@ module attributes {
   // CHECK-NEXT:    %[[ARG:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<!rec_SF>
   // CHECK-NEXT:    cir.copy %[[VIEW]] align(8) to %[[ARG]] align(8) : !cir.ptr<!rec_SF>
   // CHECK-NEXT:    %[[ARGVIEW:.*]] = cir.cast bitcast %[[ARG]] : !cir.ptr<!rec_SF> -> !cir.ptr<![[SFPAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[ARGVIEW]][0] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[ARGVIEW]][0] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load %[[LOP]] : !cir.ptr<!s64i>, !s64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[ARGVIEW]][1] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s32i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[ARGVIEW]][1] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s32i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load %[[HIP]] : !cir.ptr<!s32i>, !s32i
   // CHECK-NEXT:    cir.call @take_sf(%[[LO]], %[[HI]]) : (!s64i, !s32i) -> ()
   // CHECK-NEXT:    cir.return
@@ -311,9 +311,9 @@ module attributes {
   // CHECK-LABEL: cir.func @call_inplace_x87()
   // CHECK-NEXT:    %[[U:.*]] = cir.alloca "u" align(16) : !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    %[[VIEW:.*]] = cir.cast bitcast %[[U]] : !cir.ptr<!rec_UX87> -> !cir.ptr<![[PAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[VIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[VIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load align(16) %[[LOP]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[VIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[VIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load align(8) %[[HIP]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NEXT:    cir.call @take_x87(%[[LO]], %[[HI]]) : (!u64i, !u64i) -> ()
   // CHECK-NEXT:    cir.return
@@ -356,9 +356,9 @@ module attributes {
   // CHECK-LABEL: cir.func @call_inplace_sf()
   // CHECK-NEXT:    %[[S:.*]] = cir.alloca "s" align(8) : !cir.ptr<!rec_SF>
   // CHECK-NEXT:    %[[VIEW:.*]] = cir.cast bitcast %[[S]] : !cir.ptr<!rec_SF> -> !cir.ptr<![[SFPAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[VIEW]][0] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[VIEW]][0] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load align(8) %[[LOP]] : !cir.ptr<!s64i>, !s64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[VIEW]][1] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s32i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[VIEW]][1] {name = ""} : !cir.ptr<![[SFPAIR]]> -> !cir.ptr<!s32i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load align(8) %[[HIP]] : !cir.ptr<!s32i>, !s32i
   // CHECK-NEXT:    cir.call @take_sf(%[[LO]], %[[HI]]) : (!s64i, !s32i) -> ()
   // CHECK-NEXT:    cir.return
@@ -374,9 +374,9 @@ module attributes {
   // CHECK-LABEL: cir.func @call_inplace_s16()
   // CHECK-NEXT:    %[[S:.*]] = cir.alloca "s" align(4) : !cir.ptr<!rec_S16>
   // CHECK-NEXT:    %[[VIEW:.*]] = cir.cast bitcast %[[S]] : !cir.ptr<!rec_S16> -> !cir.ptr<![[PAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[VIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[VIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load align(4) %[[LOP]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[VIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[VIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load align(4) %[[HIP]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NEXT:    cir.call @take_s16(%[[LO]], %[[HI]]) : (!u64i, !u64i) -> ()
   // CHECK-NEXT:    cir.return
@@ -392,9 +392,9 @@ module attributes {
   // CHECK-NEXT:    %[[SLOT:.*]] = cir.alloca "coerce" align(16) : !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    cir.copy %arg0 align(16) to %[[SLOT]] align(16) : !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    %[[VIEW:.*]] = cir.cast bitcast %[[SLOT]] : !cir.ptr<!rec_UX87> -> !cir.ptr<![[PAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[VIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[VIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load %[[LOP]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[VIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[VIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load %[[HIP]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NEXT:    cir.call @take_x87(%[[LO]], %[[HI]]) : (!u64i, !u64i) -> ()
   // CHECK-NEXT:    cir.return
@@ -443,9 +443,9 @@ module attributes {
   // CHECK-NEXT:    %[[S:.*]] = cir.alloca "s" align(4) : !cir.ptr<!rec_S12>
   // CHECK-NEXT:    %[[RVIEW:.*]] = cir.cast bitcast %[[SLOT]] : !cir.ptr<![[S12PAIR]]> -> !cir.ptr<!rec_S12>
   // CHECK-NEXT:    cir.copy %[[S]] align(4) to %[[RVIEW]] align(8) : !cir.ptr<!rec_S12>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[SLOT]][0] {name = ""} : !cir.ptr<![[S12PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[SLOT]][0] {name = ""} : !cir.ptr<![[S12PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load %[[LOP]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[SLOT]][1] {name = ""} : !cir.ptr<![[S12PAIR]]> -> !cir.ptr<!s32i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[SLOT]][1] {name = ""} : !cir.ptr<![[S12PAIR]]> -> !cir.ptr<!s32i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load %[[HIP]] : !cir.ptr<!s32i>, !s32i
   // CHECK-NEXT:    cir.call @take_s12(%[[LO]], %[[HI]]) : (!u64i, !s32i) -> ()
   // CHECK-NEXT:    cir.return
@@ -568,9 +568,9 @@ module attributes {
   // CHECK-NEXT:    %[[RVIEW:.*]] = cir.cast bitcast %[[RSLOT]] : !cir.ptr<![[PAIR]]> -> !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    cir.copy %[[RVIEW]] align(16) to %[[ASLOT]] align(16) : !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    %[[AVIEW:.*]] = cir.cast bitcast %[[ASLOT]] : !cir.ptr<!rec_UX87> -> !cir.ptr<![[PAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[AVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[AVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load %[[LOP]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[AVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[AVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load %[[HIP]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NEXT:    cir.call @take_x87(%[[LO]], %[[HI]]) : (!u64i, !u64i) -> ()
   // CHECK-NEXT:    cir.return
@@ -869,9 +869,9 @@ module attributes {
   // CHECK:         %[[ADDR2:.*]] = cir.cast bitcast %{{.*}} : !cir.ptr<!u8i> -> !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    cir.copy %[[ADDR2]] align(16) to %[[ASLOT]] align(16) : !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    %[[AVIEW:.*]] = cir.cast bitcast %[[ASLOT]] : !cir.ptr<!rec_UX87> -> !cir.ptr<![[PAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[AVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[AVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load %[[LOP]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[AVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[AVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load %[[HIP]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NEXT:    cir.call @take_x87(%[[LO]], %[[HI]]) : (!u64i, !u64i) -> ()
   // CHECK-NEXT:    cir.return
@@ -927,9 +927,9 @@ module attributes {
   // CHECK-LABEL: cir.func @param_forward_late_x87(%arg0: !u64i, %arg1: !u64i)
   // CHECK:         %[[VIEW:.*]] = cir.cast bitcast %{{.*}} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    %[[AVIEW:.*]] = cir.cast bitcast %[[VIEW]] : !cir.ptr<!rec_UX87> -> !cir.ptr<![[PAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[AVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[AVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load align(16) %[[LOP]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[AVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[AVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load align(8) %[[HIP]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NEXT:    cir.call @take_late_x87(%[[LO]], %[[HI]]) : (!u64i, !u64i) -> ()
   // CHECK-NEXT:    cir.return
@@ -960,9 +960,9 @@ module attributes {
   // CHECK-NEXT:    cir.store %[[RES]], %[[SLOT]] : ![[PAIR]], !cir.ptr<![[PAIR]]>
   // CHECK-NEXT:    %[[VIEW:.*]] = cir.cast bitcast %[[SLOT]] : !cir.ptr<![[PAIR]]> -> !cir.ptr<!rec_UX87>
   // CHECK-NEXT:    %[[AVIEW:.*]] = cir.cast bitcast %[[VIEW]] : !cir.ptr<!rec_UX87> -> !cir.ptr<![[PAIR]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[AVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[AVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load align(16) %[[LOP]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[AVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[AVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load align(8) %[[HIP]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NEXT:    cir.call @take_late_x87(%[[LO]], %[[HI]]) : (!u64i, !u64i) -> ()
   // CHECK-NEXT:    cir.return

@@ -13,11 +13,11 @@ struct S {
 // LLVM-LABEL: define {{.*}} @_Z4testb
 void test(bool b) {
   // CIR: cir.if %{{.+}} {
-  // CIR:   %[[MEM:.*]] = cir.get_member %{{.*}}[0] {name = "a"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+  // CIR:   %[[MEM:.*]] = cir.get_member inbounds nuw %{{.*}}[0] {name = "a"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
   // CIR:   %[[ZERO:.*]] = cir.const #cir.int<0> : !s32i
   // CIR:   cir.store align(4) %[[ZERO]], %[[MEM]] : !s32i, !cir.ptr<!s32i>
   // CIR: } else {
-  // CIR:   %[[MEM2:.*]] = cir.get_member %{{.*}}[0] {name = "a"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+  // CIR:   %[[MEM2:.*]] = cir.get_member inbounds nuw %{{.*}}[0] {name = "a"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
   // CIR:   %[[ZERO2:.*]] = cir.const #cir.int<0> : !s32i
   // CIR:   cir.store align(4) %[[ZERO2]], %[[MEM2]] : !s32i, !cir.ptr<!s32i>
   // CIR: }

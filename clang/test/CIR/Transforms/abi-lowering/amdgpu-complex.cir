@@ -29,9 +29,9 @@ module attributes {
 
   // CHECK: cir.func{{.*}} @take_cdouble(%[[RE:[^:]*]]: !cir.double, %[[IM:[^:]*]]: !cir.double) {
   // CHECK-NEXT: %[[SLOT:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<![[F64PAIR]]>
-  // CHECK-NEXT: %[[RE_PTR:.*]] = cir.get_member %[[SLOT]][0] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
+  // CHECK-NEXT: %[[RE_PTR:.*]] = cir.get_member inbounds nuw %[[SLOT]][0] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
   // CHECK-NEXT: cir.store %[[RE]], %[[RE_PTR]] : !cir.double, !cir.ptr<!cir.double>
-  // CHECK-NEXT: %[[IM_PTR:.*]] = cir.get_member %[[SLOT]][1] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
+  // CHECK-NEXT: %[[IM_PTR:.*]] = cir.get_member inbounds nuw %[[SLOT]][1] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
   // CHECK-NEXT: cir.store %[[IM]], %[[IM_PTR]] : !cir.double, !cir.ptr<!cir.double>
   // CHECK-NEXT: %[[C_PTR:.*]] = cir.cast bitcast %[[SLOT]] : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.complex<!cir.double>>
   // CHECK-NEXT: %[[C:.*]] = cir.load %[[C_PTR]] : !cir.ptr<!cir.complex<!cir.double>>, !cir.complex<!cir.double>
@@ -46,9 +46,9 @@ module attributes {
 
   // CHECK: cir.func{{.*}} @take_clong(%[[RE:[^:]*]]: !s64i, %[[IM:[^:]*]]: !s64i) {
   // CHECK-NEXT: %[[SLOT:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<![[I64PAIR]]>
-  // CHECK-NEXT: %[[RE_PTR:.*]] = cir.get_member %[[SLOT]][0] {name = ""} : !cir.ptr<![[I64PAIR]]> -> !cir.ptr<!s64i>
+  // CHECK-NEXT: %[[RE_PTR:.*]] = cir.get_member inbounds nuw %[[SLOT]][0] {name = ""} : !cir.ptr<![[I64PAIR]]> -> !cir.ptr<!s64i>
   // CHECK-NEXT: cir.store %[[RE]], %[[RE_PTR]] : !s64i, !cir.ptr<!s64i>
-  // CHECK-NEXT: %[[IM_PTR:.*]] = cir.get_member %[[SLOT]][1] {name = ""} : !cir.ptr<![[I64PAIR]]> -> !cir.ptr<!s64i>
+  // CHECK-NEXT: %[[IM_PTR:.*]] = cir.get_member inbounds nuw %[[SLOT]][1] {name = ""} : !cir.ptr<![[I64PAIR]]> -> !cir.ptr<!s64i>
   // CHECK-NEXT: cir.store %[[IM]], %[[IM_PTR]] : !s64i, !cir.ptr<!s64i>
   // CHECK-NEXT: %[[C_PTR:.*]] = cir.cast bitcast %[[SLOT]] : !cir.ptr<![[I64PAIR]]> -> !cir.ptr<!cir.complex<!s64i>>
   // CHECK-NEXT: %{{.*}} = cir.load %[[C_PTR]] : !cir.ptr<!cir.complex<!s64i>>, !cir.complex<!s64i>
@@ -97,9 +97,9 @@ module attributes {
   // CHECK-NEXT: %[[C:.*]] = cir.load %[[C_PTR]] : !cir.ptr<!cir.complex<!cir.double>>, !cir.complex<!cir.double>
   // CHECK-NEXT: cir.store %[[C]], %[[ARG_SLOT]] : !cir.complex<!cir.double>, !cir.ptr<!cir.complex<!cir.double>>
   // CHECK-NEXT: %[[ARG_PAIR:.*]] = cir.cast bitcast %[[ARG_SLOT]] : !cir.ptr<!cir.complex<!cir.double>> -> !cir.ptr<![[F64PAIR]]>
-  // CHECK-NEXT: %[[RE_PTR:.*]] = cir.get_member %[[ARG_PAIR]][0] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
+  // CHECK-NEXT: %[[RE_PTR:.*]] = cir.get_member inbounds nuw %[[ARG_PAIR]][0] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
   // CHECK-NEXT: %[[RE:.*]] = cir.load %[[RE_PTR]] : !cir.ptr<!cir.double>, !cir.double
-  // CHECK-NEXT: %[[IM_PTR:.*]] = cir.get_member %[[ARG_PAIR]][1] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
+  // CHECK-NEXT: %[[IM_PTR:.*]] = cir.get_member inbounds nuw %[[ARG_PAIR]][1] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
   // CHECK-NEXT: %[[IM:.*]] = cir.load %[[IM_PTR]] : !cir.ptr<!cir.double>, !cir.double
   // CHECK-NEXT: cir.call @take_cdouble(%[[RE]], %[[IM]]) : (!cir.double, !cir.double) -> ()
   // CHECK-NEXT: %[[RES:.*]] = cir.call @ret_cdouble(%[[C_PTR]]) : (!cir.ptr<!cir.complex<!cir.double>>) -> ![[F64PAIR]]
@@ -123,9 +123,9 @@ module attributes {
 
   // CHECK: cir.func{{.*}} @call_var_cdouble(%[[RE:[^:]*]]: !cir.double, %[[IM:[^:]*]]: !cir.double) {
   // CHECK-NEXT: %[[SLOT:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<![[F64PAIR]]>
-  // CHECK-NEXT: %[[RE_PTR:.*]] = cir.get_member %[[SLOT]][0] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
+  // CHECK-NEXT: %[[RE_PTR:.*]] = cir.get_member inbounds nuw %[[SLOT]][0] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
   // CHECK-NEXT: cir.store %[[RE]], %[[RE_PTR]] : !cir.double, !cir.ptr<!cir.double>
-  // CHECK-NEXT: %[[IM_PTR:.*]] = cir.get_member %[[SLOT]][1] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
+  // CHECK-NEXT: %[[IM_PTR:.*]] = cir.get_member inbounds nuw %[[SLOT]][1] {name = ""} : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.double>
   // CHECK-NEXT: cir.store %[[IM]], %[[IM_PTR]] : !cir.double, !cir.ptr<!cir.double>
   // CHECK-NEXT: %[[C_PTR:.*]] = cir.cast bitcast %[[SLOT]] : !cir.ptr<![[F64PAIR]]> -> !cir.ptr<!cir.complex<!cir.double>>
   // CHECK-NEXT: %[[C:.*]] = cir.load %[[C_PTR]] : !cir.ptr<!cir.complex<!cir.double>>, !cir.complex<!cir.double>

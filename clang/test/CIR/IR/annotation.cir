@@ -107,7 +107,7 @@ cir.func @var_annotation() {
 // CHECK:   cir.var_annotation %[[X]] [#cir.annotation<"with_args", ["s", 7 : i32]>] : !cir.ptr<!s32i>
 
 cir.func @ptr_annotation(%arg0: !cir.ptr<!rec_S>) -> !s32i {
-  %0 = cir.get_member %arg0[0] {name = "v"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+  %0 = cir.get_member inbounds nuw %arg0[0] {name = "v"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
   %1 = cir.ptr_annotation %0 [#cir.annotation<"on_field">] : !cir.ptr<!s32i>
   %2 = cir.load %1 : !cir.ptr<!s32i>, !s32i
   cir.return %2 : !s32i

@@ -83,16 +83,16 @@ module attributes {
   cir.func @take_vp_long(%arg0: !rec_VPLong) -> !s64i requires_call_conv_lowering {
     %0 = cir.alloca "v" align(8) : !cir.ptr<!rec_VPLong>
     cir.store %arg0, %0 : !rec_VPLong, !cir.ptr<!rec_VPLong>
-    %1 = cir.get_member %0[1] {name = "x"} : !cir.ptr<!rec_VPLong> -> !cir.ptr<!s64i>
+    %1 = cir.get_member inbounds nuw %0[1] {name = "x"} : !cir.ptr<!rec_VPLong> -> !cir.ptr<!s64i>
     %2 = cir.load %1 : !cir.ptr<!s64i>, !s64i
     cir.return %2 : !s64i
   }
 
   // CHECK: cir.func{{.*}} @take_vp_long(%arg0: !cir.ptr<!void>, %arg1: !s64i) -> !s64i
   // CHECK:   %[[FLAT:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<!rec_anon_struct>
-  // CHECK:   %[[E0:.*]] = cir.get_member %[[FLAT]][0] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!cir.ptr<!void>>
+  // CHECK:   %[[E0:.*]] = cir.get_member inbounds nuw %[[FLAT]][0] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!cir.ptr<!void>>
   // CHECK:   cir.store %arg0, %[[E0]] : !cir.ptr<!void>, !cir.ptr<!cir.ptr<!void>>
-  // CHECK:   %[[E1:.*]] = cir.get_member %[[FLAT]][1] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
+  // CHECK:   %[[E1:.*]] = cir.get_member inbounds nuw %[[FLAT]][1] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
   // CHECK:   cir.store %arg1, %[[E1]] : !s64i, !cir.ptr<!s64i>
   // CHECK:   %[[VIEW:.*]] = cir.cast bitcast %[[FLAT]] : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!rec_VPLong>
   // CHECK:   %[[V:.*]] = cir.alloca "v" align(8) : !cir.ptr<!rec_VPLong>

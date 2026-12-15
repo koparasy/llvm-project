@@ -32,12 +32,15 @@ namespace cir {
 LLVM_ENABLE_BITMASK_ENUMS_IN_NAMESPACE();
 
 /// No-wrap flags of a pointer offset computation: the subset of
-/// llvm::GEPNoWrapFlags that `cir.get_element` and `cir.ptr_stride` carry as
-/// their `in_bounds` and `no_unsigned_wrap` properties.
+/// llvm::GEPNoWrapFlags that `cir.get_element`, `cir.get_member` and
+/// `cir.ptr_stride` carry as their `in_bounds` and `no_unsigned_wrap`
+/// properties.
 enum class PtrOffsetFlags {
   None = 0,
   InBounds = 1 << 0,
   NoUnsignedWrap = 1 << 1,
+  /// The flags of IRBuilder::CreateStructGEP.
+  InBoundsNUW = InBounds | NoUnsignedWrap,
   LLVM_MARK_AS_BITMASK_ENUM(/*LargestValue=*/NoUnsignedWrap)
 };
 
@@ -602,8 +605,11 @@ public:
 
   cir::GetMemberOp createGetMember(mlir::Location loc, mlir::Type resultTy,
                                    mlir::Value base, llvm::StringRef name,
-                                   unsigned index) {
-    return cir::GetMemberOp::create(*this, loc, resultTy, base, name, index);
+                                   unsigned index, cir::PtrOffsetFlags flags) {
+    return cir::GetMemberOp::create(
+        *this, loc, resultTy, base, name, index,
+        any(flags & cir::PtrOffsetFlags::InBounds),
+        any(flags & cir::PtrOffsetFlags::NoUnsignedWrap));
   }
 
   mlir::Value createDummyValue(mlir::Location loc, mlir::Type type,

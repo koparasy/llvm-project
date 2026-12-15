@@ -69,29 +69,29 @@ struct Big varargs_aggregate_memory(int count, ...) {
 // CIR:   %[[VA_PTR0:.+]] = cir.cast array_to_ptrdecay %[[VAAREA]] : !cir.ptr<!cir.array<!rec___va_list_tag x 1>> -> !cir.ptr<!rec___va_list_tag>
 // CIR:   cir.va_start %[[VA_PTR0]] : !cir.ptr<!rec___va_list_tag>
 // CIR:   %[[VA_PTR1:.+]] = cir.cast array_to_ptrdecay %[[VAAREA]] : !cir.ptr<!cir.array<!rec___va_list_tag x 1>> -> !cir.ptr<!rec___va_list_tag>
-// CIR:   %[[GP_OFFSET_P:.+]] = cir.get_member %[[VA_PTR1]][0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:   %[[GP_OFFSET_P:.+]] = cir.get_member inbounds nuw %[[VA_PTR1]][0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:   %[[GP_OFFSET:.+]] = cir.load %[[GP_OFFSET_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:   %[[GP_LIMIT:.+]] = cir.const #cir.int<40> : !u32i
 // CIR:   %[[FITS_GP:.+]] = cir.cmp le %[[GP_OFFSET]], %[[GP_LIMIT]] : !u32i
-// CIR:   %[[FP_OFFSET_P:.+]] = cir.get_member %[[VA_PTR1]][1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:   %[[FP_OFFSET_P:.+]] = cir.get_member inbounds nuw %[[VA_PTR1]][1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:   %[[FP_OFFSET:.+]] = cir.load %[[FP_OFFSET_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:   %[[FP_LIMIT:.+]] = cir.const #cir.int<160> : !u32i
 // CIR:   %[[FITS_FP:.+]] = cir.cmp le %[[FP_OFFSET]], %[[FP_LIMIT]] : !u32i
 // CIR:   %[[IN_REGS:.+]] = cir.select if %[[FITS_GP]] then %[[FITS_FP]] else %{{.+}} : (!cir.bool, !cir.bool, !cir.bool) -> !cir.bool
 // CIR:   %[[REG_TMP:.+]] = cir.alloca "vaarg.reg" {{.*}} : !cir.ptr<!rec_anon_struct{{[0-9]*}}>
 // CIR:   %[[VA_ARG:.+]] = cir.ternary(%[[IN_REGS]], true {
-// CIR:     %[[REG_SAVE_P:.+]] = cir.get_member %[[VA_PTR1]][3] {name = "reg_save_area"}
+// CIR:     %[[REG_SAVE_P:.+]] = cir.get_member inbounds nuw %[[VA_PTR1]][3] {name = "reg_save_area"}
 // CIR:     %[[REG_SAVE:.+]] = cir.load %[[REG_SAVE_P]]
 // CIR:     %[[REG_SAVE_B:.+]] = cir.cast bitcast %[[REG_SAVE]] : !cir.ptr<!void> -> !cir.ptr<!u8i>
 // CIR:     %[[FP_ADDR:.+]] = cir.ptr_stride %[[REG_SAVE_B]], %[[FP_OFFSET]] : (!cir.ptr<!u8i>, !u32i) -> !cir.ptr<!u8i>
 // CIR:     %[[FP_ADDR_V:.+]] = cir.cast bitcast %[[FP_ADDR]] : !cir.ptr<!u8i> -> !cir.ptr<!cir.vector<2 x !cir.float>>
 // CIR:     %[[SSE_VAL:.+]] = cir.load %[[FP_ADDR_V]] : !cir.ptr<!cir.vector<2 x !cir.float>>, !cir.vector<2 x !cir.float>
-// CIR:     %[[TMP_SSE:.+]] = cir.get_member %[[REG_TMP]][0] {{.*}} -> !cir.ptr<!cir.vector<2 x !cir.float>>
+// CIR:     %[[TMP_SSE:.+]] = cir.get_member inbounds nuw %[[REG_TMP]][0] {{.*}} -> !cir.ptr<!cir.vector<2 x !cir.float>>
 // CIR:     cir.store %[[SSE_VAL]], %[[TMP_SSE]] : !cir.vector<2 x !cir.float>, !cir.ptr<!cir.vector<2 x !cir.float>>
 // CIR:     %[[GP_ADDR:.+]] = cir.ptr_stride %[[REG_SAVE_B]], %[[GP_OFFSET]] : (!cir.ptr<!u8i>, !u32i) -> !cir.ptr<!u8i>
 // CIR:     %[[GP_ADDR_V:.+]] = cir.cast bitcast %[[GP_ADDR]] : !cir.ptr<!u8i> -> !cir.ptr<!u32i>
 // CIR:     %[[INT_VAL:.+]] = cir.load %[[GP_ADDR_V]] : !cir.ptr<!u32i>, !u32i
-// CIR:     %[[TMP_INT:.+]] = cir.get_member %[[REG_TMP]][1] {{.*}} -> !cir.ptr<!u32i>
+// CIR:     %[[TMP_INT:.+]] = cir.get_member inbounds nuw %[[REG_TMP]][1] {{.*}} -> !cir.ptr<!u32i>
 // CIR:     cir.store %[[INT_VAL]], %[[TMP_INT]] : !u32i, !cir.ptr<!u32i>
 // CIR:     %[[REG_TMP_B:.+]] = cir.cast bitcast %[[REG_TMP]] : !cir.ptr<!rec_anon_struct{{[0-9]*}}> -> !cir.ptr<!u8i>
 // CIR:     %[[GP_BUMP:.+]] = cir.const #cir.int<8> : !u32i
@@ -102,7 +102,7 @@ struct Big varargs_aggregate_memory(int count, ...) {
 // CIR:     cir.store %[[FP_NEXT]], %[[FP_OFFSET_P]] : !u32i, !cir.ptr<!u32i>
 // CIR:     cir.yield %[[REG_TMP_B]] : !cir.ptr<!u8i>
 // CIR:   }, false {
-// CIR:     %[[OVERFLOW_P:.+]] = cir.get_member %[[VA_PTR1]][2] {name = "overflow_arg_area"}
+// CIR:     %[[OVERFLOW_P:.+]] = cir.get_member inbounds nuw %[[VA_PTR1]][2] {name = "overflow_arg_area"}
 // CIR:     %[[OVERFLOW:.+]] = cir.load %[[OVERFLOW_P]]
 // CIR:     %[[OVERFLOW_B:.+]] = cir.cast bitcast %[[OVERFLOW]] : !cir.ptr<!void> -> !cir.ptr<!u8i>
 // CIR:     %[[STRIDE:.+]] = cir.const #cir.int<16> : !s32i
@@ -122,7 +122,7 @@ struct Big varargs_aggregate_memory(int count, ...) {
 
 // GP pair: both eightbytes INTEGER, contiguous, so a single load suffices.
 // CIR-LABEL: cir.func {{.*}} @varargs_aggregate_gp_pair(
-// CIR:   %[[GP_OFFSET_P:.+]] = cir.get_member %{{.+}}[0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:   %[[GP_OFFSET_P:.+]] = cir.get_member inbounds nuw %{{.+}}[0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:   %[[GP_OFFSET:.+]] = cir.load %[[GP_OFFSET_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:   %[[GP_LIMIT:.+]] = cir.const #cir.int<32> : !u32i
 // CIR:   %[[FITS_GP:.+]] = cir.cmp le %[[GP_OFFSET]], %[[GP_LIMIT]] : !u32i
@@ -146,7 +146,7 @@ struct Big varargs_aggregate_memory(int count, ...) {
 
 // SSE pair: both eightbytes SSE, 16 bytes apart, reassembled via a temp.
 // CIR-LABEL: cir.func {{.*}} @varargs_aggregate_sse_pair(
-// CIR:   %[[FP_OFFSET_P:.+]] = cir.get_member %{{.+}}[1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:   %[[FP_OFFSET_P:.+]] = cir.get_member inbounds nuw %{{.+}}[1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:   %[[FP_OFFSET:.+]] = cir.load %[[FP_OFFSET_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:   %[[FP_LIMIT:.+]] = cir.const #cir.int<144> : !u32i
 // CIR:   %[[FITS_FP:.+]] = cir.cmp le %[[FP_OFFSET]], %[[FP_LIMIT]] : !u32i
@@ -157,14 +157,14 @@ struct Big varargs_aggregate_memory(int count, ...) {
 // CIR:     %[[LO_ADDR:.+]] = cir.ptr_stride %[[REG_SAVE_B]], %[[FP_OFFSET]] : (!cir.ptr<!u8i>, !u32i) -> !cir.ptr<!u8i>
 // CIR:     %[[LO_ADDR_V:.+]] = cir.cast bitcast %[[LO_ADDR]] : !cir.ptr<!u8i> -> !cir.ptr<!cir.double>
 // CIR:     %[[LO_VAL:.+]] = cir.load align(16) %[[LO_ADDR_V]] : !cir.ptr<!cir.double>, !cir.double
-// CIR:     %[[TMP_LO:.+]] = cir.get_member %[[REG_TMP]][0] {{.*}} -> !cir.ptr<!cir.double>
+// CIR:     %[[TMP_LO:.+]] = cir.get_member inbounds nuw %[[REG_TMP]][0] {{.*}} -> !cir.ptr<!cir.double>
 // CIR:     cir.store %[[LO_VAL]], %[[TMP_LO]] : !cir.double, !cir.ptr<!cir.double>
 // CIR:     %[[HI_BUMP:.+]] = cir.const #cir.int<16> : !u32i
 // CIR:     %[[HI_OFF:.+]] = cir.add %[[FP_OFFSET]], %[[HI_BUMP]] : !u32i
 // CIR:     %[[HI_ADDR:.+]] = cir.ptr_stride %[[REG_SAVE_B]], %[[HI_OFF]] : (!cir.ptr<!u8i>, !u32i) -> !cir.ptr<!u8i>
 // CIR:     %[[HI_ADDR_V:.+]] = cir.cast bitcast %[[HI_ADDR]] : !cir.ptr<!u8i> -> !cir.ptr<!cir.double>
 // CIR:     %[[HI_VAL:.+]] = cir.load align(16) %[[HI_ADDR_V]] : !cir.ptr<!cir.double>, !cir.double
-// CIR:     %[[TMP_HI:.+]] = cir.get_member %[[REG_TMP]][1] {{.*}} -> !cir.ptr<!cir.double>
+// CIR:     %[[TMP_HI:.+]] = cir.get_member inbounds nuw %[[REG_TMP]][1] {{.*}} -> !cir.ptr<!cir.double>
 // CIR:     cir.store %[[HI_VAL]], %[[TMP_HI]] : !cir.double, !cir.ptr<!cir.double>
 // CIR:     %[[REG_TMP_B:.+]] = cir.cast bitcast %[[REG_TMP]] : !cir.ptr<!rec_anon_struct{{[0-9]*}}> -> !cir.ptr<!u8i>
 // CIR:     %[[FP_BUMP:.+]] = cir.const #cir.int<32> : !u32i
@@ -180,7 +180,7 @@ struct Big varargs_aggregate_memory(int count, ...) {
 
 // MEMORY class: three eightbytes never fit in registers.
 // CIR-LABEL: cir.func {{.*}} @varargs_aggregate_memory(
-// CIR:   %[[OVERFLOW_P:.+]] = cir.get_member %{{.+}}[2] {name = "overflow_arg_area"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!cir.ptr<!void>>
+// CIR:   %[[OVERFLOW_P:.+]] = cir.get_member inbounds nuw %{{.+}}[2] {name = "overflow_arg_area"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!cir.ptr<!void>>
 // CIR:   %[[OVERFLOW:.+]] = cir.load %[[OVERFLOW_P]] : !cir.ptr<!cir.ptr<!void>>, !cir.ptr<!void>
 // CIR:   %[[OVERFLOW_B:.+]] = cir.cast bitcast %[[OVERFLOW]] : !cir.ptr<!void> -> !cir.ptr<!u8i>
 // CIR:   %[[STRIDE:.+]] = cir.const #cir.int<24> : !s32i
@@ -313,11 +313,11 @@ struct RevMixed varargs_aggregate_mixed_pair_rev(int count, ...) {
 // gp_offset would still produce a well-formed sequence, so each load is bound
 // to the cursor it came from.
 // CIR-LABEL: cir.func {{.*}} @varargs_aggregate_mixed_pair_rev(
-// CIR:   %[[GP_OFFSET_P:.+]] = cir.get_member %{{.+}}[0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:   %[[GP_OFFSET_P:.+]] = cir.get_member inbounds nuw %{{.+}}[0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:   %[[GP_OFFSET:.+]] = cir.load %[[GP_OFFSET_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:   %[[GP_LIMIT:.+]] = cir.const #cir.int<40> : !u32i
 // CIR:   %[[FITS_GP:.+]] = cir.cmp le %[[GP_OFFSET]], %[[GP_LIMIT]] : !u32i
-// CIR:   %[[FP_OFFSET_P:.+]] = cir.get_member %{{.+}}[1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:   %[[FP_OFFSET_P:.+]] = cir.get_member inbounds nuw %{{.+}}[1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:   %[[FP_OFFSET:.+]] = cir.load %[[FP_OFFSET_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:   %[[FP_LIMIT:.+]] = cir.const #cir.int<160> : !u32i
 // CIR:   %[[FITS_FP:.+]] = cir.cmp le %[[FP_OFFSET]], %[[FP_LIMIT]] : !u32i
@@ -327,12 +327,12 @@ struct RevMixed varargs_aggregate_mixed_pair_rev(int count, ...) {
 // CIR:     %[[LO_ADDR:.+]] = cir.ptr_stride %[[REG_SAVE_B]], %[[GP_OFFSET]] : (!cir.ptr<!u8i>, !u32i) -> !cir.ptr<!u8i>
 // CIR:     %[[LO_ADDR_V:.+]] = cir.cast bitcast %[[LO_ADDR]] : !cir.ptr<!u8i> -> !cir.ptr<!s64i>
 // CIR:     %[[LO_VAL:.+]] = cir.load %[[LO_ADDR_V]] : !cir.ptr<!s64i>, !s64i
-// CIR:     %[[TMP_LO:.+]] = cir.get_member %[[REG_TMP]][0] {{.*}} -> !cir.ptr<!s64i>
+// CIR:     %[[TMP_LO:.+]] = cir.get_member inbounds nuw %[[REG_TMP]][0] {{.*}} -> !cir.ptr<!s64i>
 // CIR:     cir.store %[[LO_VAL]], %[[TMP_LO]] : !s64i, !cir.ptr<!s64i>
 // CIR:     %[[HI_ADDR:.+]] = cir.ptr_stride %[[REG_SAVE_B]], %[[FP_OFFSET]] : (!cir.ptr<!u8i>, !u32i) -> !cir.ptr<!u8i>
 // CIR:     %[[HI_ADDR_V:.+]] = cir.cast bitcast %[[HI_ADDR]] : !cir.ptr<!u8i> -> !cir.ptr<!cir.double>
 // CIR:     %[[HI_VAL:.+]] = cir.load %[[HI_ADDR_V]] : !cir.ptr<!cir.double>, !cir.double
-// CIR:     %[[TMP_HI:.+]] = cir.get_member %[[REG_TMP]][1] {{.*}} -> !cir.ptr<!cir.double>
+// CIR:     %[[TMP_HI:.+]] = cir.get_member inbounds nuw %[[REG_TMP]][1] {{.*}} -> !cir.ptr<!cir.double>
 // CIR:     cir.store %[[HI_VAL]], %[[TMP_HI]] : !cir.double, !cir.ptr<!cir.double>
 // CIR:     %[[REG_TMP_B:.+]] = cir.cast bitcast %[[REG_TMP]] : !cir.ptr<!rec_anon_struct{{[0-9]*}}> -> !cir.ptr<!u8i>
 // CIR:     cir.yield %[[REG_TMP_B]] : !cir.ptr<!u8i>

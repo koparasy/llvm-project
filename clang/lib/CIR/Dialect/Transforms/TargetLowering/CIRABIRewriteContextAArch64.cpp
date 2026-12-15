@@ -137,7 +137,8 @@ mlir::LogicalResult AArch64ABIRewriteContext::expandVAArg(
   // The offset is negative, counting up to zero, while registers remain.
   // A value aligned to more than 8 bytes starts at an even general register.
   mlir::Value offsP = builder.createGetMember(
-      loc, builder.getPointerTo(vaFields[offsIdx]), valist, offsName, offsIdx);
+      loc, builder.getPointerTo(vaFields[offsIdx]), valist, offsName, offsIdx,
+      cir::PtrOffsetFlags::InBoundsNUW);
   llvm::Align offsAlign =
       llvm::commonAlignment(llvm::Align(dl.getTypeABIAlignment(vaListRecTy)),
                             vaListRecTy.getElementOffset(dl, offsIdx));
@@ -224,7 +225,8 @@ mlir::LogicalResult AArch64ABIRewriteContext::expandVAArg(
             CIRBaseBuilderTy b(ob);
             mlir::Value regTop = b.createLoad(
                 l, b.createGetMember(l, b.getPointerTo(vaFields[topIdx]),
-                                     valist, topName, topIdx));
+                                     valist, topName, topIdx,
+                                     cir::PtrOffsetFlags::InBoundsNUW));
             mlir::Value regAddr =
                 b.createPtrStride(l, b.createPtrBitcast(regTop, byteTy),
                                   regOffs, cir::PtrOffsetFlags::InBounds);
@@ -261,7 +263,8 @@ mlir::LogicalResult AArch64ABIRewriteContext::expandVAArg(
           [&](mlir::OpBuilder &ob, mlir::Location l) {
             CIRBaseBuilderTy b(ob);
             mlir::Value stackP = b.createGetMember(
-                l, b.getPointerTo(vaFields[0]), valist, "__stack", 0);
+                l, b.getPointerTo(vaFields[0]), valist, "__stack", 0,
+                cir::PtrOffsetFlags::InBoundsNUW);
             mlir::Value stack =
                 b.createPtrBitcast(b.createLoad(l, stackP), byteTy);
             if (!isIndirect && tyAlign > 8)

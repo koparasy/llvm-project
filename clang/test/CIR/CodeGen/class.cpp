@@ -55,7 +55,7 @@ int use(Derived *d) { return d->b; }
 // CIR:  %[[D_ADDR:.*]] = cir.alloca "d" {{.*}} init : !cir.ptr<!cir.ptr<!rec_Derived>>
 // CIR:  cir.store %[[ARG0]], %[[D_ADDR]]
 // CIR:  %[[D_PTR:.*]] = cir.load align(8) %[[D_ADDR]]
-// CIR:  %[[D_B_ADDR:.*]] = cir.get_member %[[D_PTR]][1] {name = "b"}
+// CIR:  %[[D_B_ADDR:.*]] = cir.get_member inbounds nuw %[[D_PTR]][1] {name = "b"}
 // CIR:  %[[D_B:.*]] = cir.load align(4) %[[D_B_ADDR]]
 
 // LLVM: define{{.*}} i32 @_Z3useP7Derived
@@ -72,7 +72,7 @@ int use_base() {
 // CIR: cir.func{{.*}} @_Z8use_basev
 // CIR:   %[[D_ADDR:.*]] = cir.alloca "d" {{.*}} : !cir.ptr<!rec_Derived>
 // CIR:   %[[BASE_ADDR:.*]] cir.base_class_addr nonnull %[[D_ADDR]] [0] : !cir.ptr<!rec_Derived> -> !cir.ptr<!rec_Base>
-// CIR:   %[[D_A_ADDR:.*]] = cir.get_member %2[0] {name = "a"} : !cir.ptr<!rec_Base> -> !cir.ptr<!s32i>
+// CIR:   %[[D_A_ADDR:.*]] = cir.get_member inbounds nuw %2[0] {name = "a"} : !cir.ptr<!rec_Base> -> !cir.ptr<!s32i>
 // CIR:   %[[D_A:.*]] = cir.load align(4) %3 : !cir.ptr<!s32i>, !s32i
 
 // LLVM: define{{.*}} i32 @_Z8use_basev
@@ -92,7 +92,7 @@ int use_base_via_pointer(Derived *d) {
 // CIR:   cir.store %[[ARG0]], %[[D_ADDR]]
 // CIR:   %[[D:.*]] = cir.load align(8) %[[D_ADDR]]
 // CIR:   %[[BASE_ADDR:.*]] = cir.base_class_addr nonnull %[[D]] [0] : !cir.ptr<!rec_Derived> -> !cir.ptr<!rec_Base>
-// CIR:   %[[D_A_ADDR:.*]] = cir.get_member %[[BASE_ADDR]][0] {name = "a"}
+// CIR:   %[[D_A_ADDR:.*]] = cir.get_member inbounds nuw %[[BASE_ADDR]][0] {name = "a"}
 // CIR:   %[[D_A:.*]] = cir.load align(4) %[[D_A_ADDR]]
 
 // LLVM: define{{.*}} i32 @_Z20use_base_via_pointerP7Derived
@@ -147,7 +147,7 @@ void fam_1() {
 }
 // CIR: cir.func{{.*}}@_Z5fam_1v
 // CIR: %[[A:.*]] = cir.alloca "a" align(4) : !cir.ptr<!rec_JustFam>
-// CIR: cir.get_member %[[A]][0] {name = "m"} : !cir.ptr<!rec_JustFam> -> !cir.ptr<!cir.array<!s32i x 0>>
+// CIR: cir.get_member inbounds nuw %[[A]][0] {name = "m"} : !cir.ptr<!rec_JustFam> -> !cir.ptr<!cir.array<!s32i x 0>>
 
 // LLVM: define{{.*}}@_Z5fam_1v
 // LLVM: %[[A:.*]] = alloca %struct.JustFam, align 4
@@ -164,7 +164,7 @@ void fam_2() {
 
 // CIR: cir.func{{.*}}@_Z5fam_2v
 // CIR: %[[A:.*]] = cir.alloca "a" align(4) init : !cir.ptr<!rec_JustFam>
-// CIR: cir.get_member %[[A]][0] {name = "m"} : !cir.ptr<!rec_JustFam> -> !cir.ptr<!cir.array<!s32i x 0>>
+// CIR: cir.get_member inbounds nuw %[[A]][0] {name = "m"} : !cir.ptr<!rec_JustFam> -> !cir.ptr<!cir.array<!s32i x 0>>
 
 // LLVM: define{{.*}}@_Z5fam_2v
 // LLVM: %[[A:.*]] = alloca %struct.JustFam, align 4
@@ -185,7 +185,7 @@ void fam_3() {
 // CIR: %[[NEW_TO_A:.*]] = cir.cast bitcast %[[NEW]] : !cir.ptr<!void> -> !cir.ptr<!rec_JustFam>
 // CIR: cir.store align(8) %[[NEW_TO_A]], %[[A]] : !cir.ptr<!rec_JustFam>, !cir.ptr<!cir.ptr<!rec_JustFam>>
 // CIR: %[[LOAD_A:.*]] = cir.load align(8) %[[A]] : !cir.ptr<!cir.ptr<!rec_JustFam>>, !cir.ptr<!rec_JustFam>
-// CIR: cir.get_member %[[LOAD_A]][0] {name = "m"} : !cir.ptr<!rec_JustFam> -> !cir.ptr<!cir.array<!s32i x 0>>
+// CIR: cir.get_member inbounds nuw %[[LOAD_A]][0] {name = "m"} : !cir.ptr<!rec_JustFam> -> !cir.ptr<!cir.array<!s32i x 0>>
 
 // LLVM: define{{.*}}@_Z5fam_3v
 // LLVM: %[[A:.*]] = alloca ptr, align 8

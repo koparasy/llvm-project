@@ -112,8 +112,10 @@ Address CIRGenFunction::emitAddrOfFieldStorage(Address base,
   // For most cases fieldName is the same as field->getName() but for lambdas,
   // which do not currently carry the name, so it can be passed down from the
   // CaptureStmt.
-  mlir::Value addr = builder.createGetMember(loc, fieldPtr, base.getPointer(),
-                                             fieldName, fieldIndex);
+  mlir::Value addr = builder.createGetMember(
+      loc, fieldPtr, base.getPointer(), fieldName, fieldIndex,
+      isInBounds ? cir::PtrOffsetFlags::InBoundsNUW
+                 : cir::PtrOffsetFlags::None);
 
   // If the field is potentially overlapping, the record member uses the base
   // subobject type. Cast to the complete object pointer type expected by
@@ -650,21 +652,25 @@ RValue CIRGenFunction::emitLoadOfBitfieldLValue(LValue lv, SourceLocation loc) {
 Address CIRGenFunction::getAddrOfBitFieldStorage(LValue base,
                                                  const FieldDecl *field,
                                                  mlir::Type fieldType,
-                                                 unsigned index) {
+                                                 unsigned index,
+                                                 bool isInBounds) {
   mlir::Location loc = getLoc(field->getLocation());
   cir::PointerType fieldPtr =
       cir::PointerType::get(fieldType, base.getAddress().getAddressSpace());
   auto rec = cast<cir::RecordType>(base.getAddress().getElementType());
   cir::GetMemberOp sea = getBuilder().createGetMember(
       loc, fieldPtr, base.getPointer(), field->getName(),
-      mlir::isa<cir::UnionType>(rec) ? field->getFieldIndex() : index);
+      mlir::isa<cir::UnionType>(rec) ? field->getFieldIndex() : index,
+      isInBounds ? cir::PtrOffsetFlags::InBoundsNUW
+                 : cir::PtrOffsetFlags::None);
   CharUnits offset = CharUnits::fromQuantity(
       rec.getElementOffset(cgm.getDataLayout().layout, index));
   return Address(sea, base.getAlignment().alignmentAtOffset(offset));
 }
 
 LValue CIRGenFunction::emitLValueForBitField(LValue base,
-                                             const FieldDecl *field) {
+                                             const FieldDecl *field,
+                                             bool isInBounds) {
   LValueBaseInfo baseInfo = base.getBaseInfo();
   const CIRGenRecordLayout &layout =
       cgm.getTypes().getCIRGenRecordLayout(field->getParent());
@@ -673,7 +679,8 @@ LValue CIRGenFunction::emitLValueForBitField(LValue base,
   assert(!cir::MissingFeatures::preservedAccessIndexRegion());
 
   unsigned idx = layout.getCIRFieldNo(field);
-  Address addr = getAddrOfBitFieldStorage(base, field, info.storageType, idx);
+  Address addr =
+      getAddrOfBitFieldStorage(base, field, info.storageType, idx, isInBounds);
 
   mlir::Location loc = getLoc(field->getLocation());
   if (addr.getElementType() != info.storageType)
@@ -692,7 +699,7 @@ LValue CIRGenFunction::emitLValueForField(LValue base, const FieldDecl *field,
   LValueBaseInfo baseInfo = base.getBaseInfo();
 
   if (field->isBitField())
-    return emitLValueForBitField(base, field);
+    return emitLValueForBitField(base, field, isInBounds);
 
   QualType fieldType = field->getType();
   const RecordDecl *rec = field->getParent();

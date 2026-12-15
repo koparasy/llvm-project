@@ -53,7 +53,7 @@ int empty_then_int(int count, ...) {
 // The empty fetch leaves the cursor alone, so the int fetch that follows is
 // the only one that touches gp_offset.
 // CIR-LABEL: cir.func {{.*}} @empty_then_int(
-// CIR:         %[[GP_OFFSET_P:.+]] = cir.get_member %{{.+}}[0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:         %[[GP_OFFSET_P:.+]] = cir.get_member inbounds nuw %{{.+}}[0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:         %[[GP_OFFSET:.+]] = cir.load %[[GP_OFFSET_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:         %[[GP_LIMIT:.+]] = cir.const #cir.int<40> : !u32i
 // CIR:         cir.cmp le %[[GP_OFFSET]], %[[GP_LIMIT]] : !u32i

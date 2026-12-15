@@ -1166,7 +1166,7 @@ static void emitStructFieldArgs(mlir::OpBuilder &builder, mlir::Location loc,
           cir::PointerType::get(fieldTy, baseTy.getAddrSpace());
       mlir::Value fieldPtr = cir::GetMemberOp::create(
           builder, loc, fieldPtrTy, srcLoad.getAddr(), /*name=*/"",
-          /*index=*/f);
+          /*index=*/f, /*inBounds=*/true, /*noUnsignedWrap=*/true);
       newArgs.push_back(cir::LoadOp::create(builder, loc, fieldPtr));
     }
     deadRecordLoads.push_back(srcLoad);
@@ -1335,9 +1335,9 @@ insertArgCoercion(mlir::FunctionOpInterface funcOp,
         mlir::Type fieldPtrTy = cir::PointerType::get(
             fieldTy,
             mlir::cast<cir::PointerType>(destAlloca.getType()).getAddrSpace());
-        auto fieldPtr = cir::GetMemberOp::create(builder, loc, fieldPtrTy,
-                                                 destAlloca, /*name=*/"",
-                                                 /*index=*/f);
+        auto fieldPtr = cir::GetMemberOp::create(
+            builder, loc, fieldPtrTy, destAlloca, /*name=*/"",
+            /*index=*/f, /*inBounds=*/true, /*noUnsignedWrap=*/true);
         cir::StoreOp::create(builder, loc, entry.getArgument(blockArgIdx + f),
                              fieldPtr);
       }
@@ -1388,9 +1388,9 @@ insertArgCoercion(mlir::FunctionOpInterface funcOp,
       for (auto [f, fieldTy] : llvm::enumerate(flatTy.getMembers())) {
         Type fieldPtrTy =
             cir::PointerType::get(fieldTy, flatPtrTy.getAddrSpace());
-        auto fieldPtr = cir::GetMemberOp::create(builder, loc, fieldPtrTy,
-                                                 flatView, /*name=*/"",
-                                                 /*index=*/f);
+        auto fieldPtr = cir::GetMemberOp::create(
+            builder, loc, fieldPtrTy, flatView, /*name=*/"",
+            /*index=*/f, /*inBounds=*/true, /*noUnsignedWrap=*/true);
         flattenOps.insert(fieldPtr);
         auto storeOp = cir::StoreOp::create(
             builder, loc, entry.getArgument(blockArgIdx + f), fieldPtr);
@@ -2334,9 +2334,10 @@ CIRABIRewriteContext::rewriteCallSite(mlir::Operation *callOp,
         for (auto [f, fieldTy] : llvm::enumerate(flatTy.getMembers())) {
           mlir::Type fieldPtrTy =
               cir::PointerType::get(fieldTy, coercedPtrTy.getAddrSpace());
-          auto fieldPtr =
-              cir::GetMemberOp::create(builder, call.getLoc(), fieldPtrTy,
-                                       coercedPtr, /*name=*/"", /*index=*/f);
+          auto fieldPtr = cir::GetMemberOp::create(
+              builder, call.getLoc(), fieldPtrTy, coercedPtr, /*name=*/"",
+              /*index=*/f,
+              /*inBounds=*/true, /*noUnsignedWrap=*/true);
           auto field = cir::LoadOp::create(builder, call.getLoc(), fieldTy,
                                            fieldPtr.getResult());
           // Storage read in place may be less aligned than the coerced struct,
@@ -2674,7 +2675,8 @@ mlir::Value X86_64ABIRewriteContext::buildOverflowAddrAndAdvance(
     CIRBaseBuilderTy &b, const VAArgFetch &f) const {
   cir::IntType byteTy = b.getUIntNTy(8);
   mlir::Value overflowP = b.createGetMember(
-      f.loc, b.getPointerTo(f.vaFields[2]), f.valist, "overflow_arg_area", 2);
+      f.loc, b.getPointerTo(f.vaFields[2]), f.valist, "overflow_arg_area", 2,
+      cir::PtrOffsetFlags::InBoundsNUW);
   mlir::Value overflow = b.createLoad(f.loc, overflowP);
   mlir::Value bytePtr = b.createPtrBitcast(overflow, byteTy);
 
@@ -2698,8 +2700,9 @@ RegisterCursor buildRegisterGate(CIRBaseBuilderTy &b, const VAArgFetch &f,
                                  unsigned neededInt, unsigned neededSse) {
   RegisterCursor cursor;
   if (neededInt) {
-    cursor.gpOffsetP = b.createGetMember(f.loc, b.getPointerTo(f.vaFields[0]),
-                                         f.valist, "gp_offset", 0);
+    cursor.gpOffsetP =
+        b.createGetMember(f.loc, b.getPointerTo(f.vaFields[0]), f.valist,
+                          "gp_offset", 0, cir::PtrOffsetFlags::InBoundsNUW);
     cursor.gpOffset = b.createLoad(f.loc, cursor.gpOffsetP);
     mlir::Value limit =
         b.getConstantInt(f.loc, cursor.gpOffset.getType(), 48 - neededInt * 8);
@@ -2707,8 +2710,9 @@ RegisterCursor buildRegisterGate(CIRBaseBuilderTy &b, const VAArgFetch &f,
         b.createCompare(f.loc, cir::CmpOpKind::le, cursor.gpOffset, limit);
   }
   if (neededSse) {
-    cursor.fpOffsetP = b.createGetMember(f.loc, b.getPointerTo(f.vaFields[1]),
-                                         f.valist, "fp_offset", 1);
+    cursor.fpOffsetP =
+        b.createGetMember(f.loc, b.getPointerTo(f.vaFields[1]), f.valist,
+                          "fp_offset", 1, cir::PtrOffsetFlags::InBoundsNUW);
     cursor.fpOffset = b.createLoad(f.loc, cursor.fpOffsetP);
     mlir::Value limit = b.getConstantInt(f.loc, cursor.fpOffset.getType(),
                                          176 - neededSse * 16);
@@ -2752,9 +2756,9 @@ void reassembleRegisterPair(CIRBaseBuilderTy &b, mlir::Location loc,
     mlir::Value elemPtr = b.createPtrBitcast(src, elemTy);
     mlir::Value val = bothSse ? b.createAlignedLoad(loc, elemPtr, 16)
                               : b.createLoad(loc, elemPtr);
-    b.createStore(
-        loc, val,
-        b.createGetMember(loc, b.getPointerTo(elemTy), regPairTemp, "", i));
+    b.createStore(loc, val,
+                  b.createGetMember(loc, b.getPointerTo(elemTy), regPairTemp,
+                                    "", i, cir::PtrOffsetFlags::InBoundsNUW));
   }
 }
 
@@ -3004,7 +3008,8 @@ mlir::LogicalResult X86_64ABIRewriteContext::expandVAArg(
                  CIRBaseBuilderTy b(ob);
                  mlir::Value regSaveArea = b.createLoad(
                      l, b.createGetMember(l, b.getPointerTo(fetch.vaFields[3]),
-                                          valist, "reg_save_area", 3));
+                                          valist, "reg_save_area", 3,
+                                          cir::PtrOffsetFlags::InBoundsNUW));
                  regSaveArea = b.createPtrBitcast(regSaveArea, byteTy);
 
                  mlir::Value regAddr;

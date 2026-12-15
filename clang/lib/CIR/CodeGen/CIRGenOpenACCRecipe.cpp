@@ -605,9 +605,11 @@ void OpenACCRecipeBuilderBase::createReductionRecipeCombiner(
           unsigned fieldIndex = layout.getCIRFieldNo(field);
 
           mlir::Value lhsField = builder.createGetMember(
-              loc, fieldPtr, lhsArg, field->getName(), fieldIndex);
+              loc, fieldPtr, lhsArg, field->getName(), fieldIndex,
+              cir::PtrOffsetFlags::InBoundsNUW);
           mlir::Value rhsField = builder.createGetMember(
-              loc, fieldPtr, rhsArg, field->getName(), fieldIndex);
+              loc, fieldPtr, rhsArg, field->getName(), fieldIndex,
+              cir::PtrOffsetFlags::InBoundsNUW);
 
           emitSingleCombiner(lhsField, rhsField, combiner);
         }

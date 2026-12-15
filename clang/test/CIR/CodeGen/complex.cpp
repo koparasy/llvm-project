@@ -871,7 +871,7 @@ void foo31() {
 
 // CIR: %[[W_ADDR:.*]] = cir.alloca "w" {{.*}} : !cir.ptr<!rec_Wrapper>
 // CIR: %[[REAL_ADDR:.*]] = cir.alloca "r" {{.*}} init : !cir.ptr<!s32i>
-// CIR: %[[ELEM_PTR:.*]] = cir.get_member %[[W_ADDR]][0] {name = "c"} : !cir.ptr<!rec_Wrapper> -> !cir.ptr<!cir.complex<!s32i>>
+// CIR: %[[ELEM_PTR:.*]] = cir.get_member inbounds nuw %[[W_ADDR]][0] {name = "c"} : !cir.ptr<!rec_Wrapper> -> !cir.ptr<!cir.complex<!s32i>>
 // CIR: %[[TMP_ELEM_PTR:.*]] = cir.load{{.*}} %[[ELEM_PTR]] : !cir.ptr<!cir.complex<!s32i>>, !cir.complex<!s32i>
 // CIR: %[[REAL:.*]] = cir.complex.real %[[TMP_ELEM_PTR]] : !cir.complex<!s32i> -> !s32i
 // CIR: cir.store{{.*}} %[[REAL]], %[[REAL_ADDR]] : !s32i, !cir.ptr<!s32i>
@@ -923,7 +923,7 @@ void foo33(__builtin_va_list a) {
 // CIR: %[[B_ADDR:.*]] = cir.alloca "b" {{.*}} init : !cir.ptr<!cir.complex<!cir.float>>
 // CIR: cir.store %[[ARG_0:.*]], %[[A_ADDR]] : !cir.ptr<!rec___va_list_tag>, !cir.ptr<!cir.ptr<!rec___va_list_tag>>
 // CIR: %[[VA_TAG:.*]] = cir.load{{.*}} %[[A_ADDR]] : !cir.ptr<!cir.ptr<!rec___va_list_tag>>, !cir.ptr<!rec___va_list_tag>
-// CIR: %[[FP_OFFSET_P:.*]] = cir.get_member %[[VA_TAG]][1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR: %[[FP_OFFSET_P:.*]] = cir.get_member inbounds nuw %[[VA_TAG]][1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR: %[[FP_OFFSET:.*]] = cir.load %[[FP_OFFSET_P]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[FP_LIMIT:.*]] = cir.const #cir.int<160> : !u32i
 // CIR: %[[FITS_FP:.*]] = cir.cmp le %[[FP_OFFSET]], %[[FP_LIMIT]] : !u32i

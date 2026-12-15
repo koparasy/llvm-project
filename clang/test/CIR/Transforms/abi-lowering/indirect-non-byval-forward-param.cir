@@ -422,9 +422,9 @@ module attributes {
   // CHECK:      cir.func{{.*}} @expands_non_byval_param(%[[PTR:.*]]: !cir.ptr<!rec_Two>
   // CHECK-SAME:     {llvm.align = 8 : i64, llvm.dead_on_return = -1 : i64, llvm.dereferenceable = 16 : i64, llvm.nofreeobj, llvm.noundef})
   // CHECK-NOT:    cir.alloca
-  // CHECK:        %[[F0:.*]] = cir.get_member %[[PTR]][0]
+  // CHECK:        %[[F0:.*]] = cir.get_member inbounds nuw %[[PTR]][0]
   // CHECK:        %[[V0:.*]] = cir.load %[[F0]]
-  // CHECK:        %[[F1:.*]] = cir.get_member %[[PTR]][1]
+  // CHECK:        %[[F1:.*]] = cir.get_member inbounds nuw %[[PTR]][1]
   // CHECK:        %[[V1:.*]] = cir.load %[[F1]]
   // CHECK:        cir.call @takes_two_expanded(%[[V0]], %[[V1]]) :
 
@@ -548,9 +548,9 @@ module attributes {
   // CHECK:      cir.func{{.*}} @unloaded_param_to_expand(%[[PTR:.*]]: !cir.ptr<!rec_Two>
   // CHECK-SAME:     {llvm.align = 8 : i64, llvm.dead_on_return = -1 : i64, llvm.dereferenceable = 16 : i64, llvm.nofreeobj, llvm.noundef})
   // CHECK-NOT:    cir.alloca
-  // CHECK:        %[[F0:.*]] = cir.get_member %[[PTR]][0]
+  // CHECK:        %[[F0:.*]] = cir.get_member inbounds nuw %[[PTR]][0]
   // CHECK:        %[[V0:.*]] = cir.load %[[F0]]
-  // CHECK:        %[[F1:.*]] = cir.get_member %[[PTR]][1]
+  // CHECK:        %[[F1:.*]] = cir.get_member inbounds nuw %[[PTR]][1]
   // CHECK:        %[[V1:.*]] = cir.load %[[F1]]
   // CHECK:        cir.call @takes_two_expand(%[[V0]], %[[V1]]) :
 

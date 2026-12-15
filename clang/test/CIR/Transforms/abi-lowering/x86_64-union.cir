@@ -239,9 +239,9 @@ module attributes {
 
   // CHECK: cir.func{{.*}} @take_two_eightbytes(%arg0: !s64i, %arg1: !u64i)
   // CHECK:   %[[FLAT:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<!rec_anon_struct>
-  // CHECK:   %[[E0:.*]] = cir.get_member %[[FLAT]][0] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
+  // CHECK:   %[[E0:.*]] = cir.get_member inbounds nuw %[[FLAT]][0] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
   // CHECK:   cir.store %arg0, %[[E0]] : !s64i, !cir.ptr<!s64i>
-  // CHECK:   %[[E1:.*]] = cir.get_member %[[FLAT]][1] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
+  // CHECK:   %[[E1:.*]] = cir.get_member inbounds nuw %[[FLAT]][1] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK:   cir.store %arg1, %[[E1]] : !u64i, !cir.ptr<!u64i>
   // CHECK:   %{{.*}} = cir.cast bitcast %{{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!rec_UTwoEightbytes>
 
@@ -348,11 +348,11 @@ module attributes {
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
   // CHECK:   %[[BVIEW:.*]] = cir.cast bitcast %[[BSLOT]] : !cir.ptr<!rec_UX87Bytes> -> !cir.ptr<![[PAIR]]>
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
-  // CHECK:   %[[BLOP:.*]] = cir.get_member %[[BVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK:   %[[BLOP:.*]] = cir.get_member inbounds nuw %[[BVIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
   // CHECK:   %[[BLO:.*]] = cir.load %[[BLOP]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
-  // CHECK:   %[[BHIP:.*]] = cir.get_member %[[BVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
+  // CHECK:   %[[BHIP:.*]] = cir.get_member inbounds nuw %[[BVIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!u64i>
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
   // CHECK:   %[[BHI:.*]] = cir.load %[[BHIP]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
@@ -1028,11 +1028,11 @@ module attributes {
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
   // CHECK:   %[[CALLCAST:.*]] = cir.cast bitcast %[[CALLSLOT]] : !cir.ptr<!rec_UTwoEightbytes> -> !cir.ptr<!rec_anon_struct>
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
-  // CHECK:   %[[G0:.*]] = cir.get_member %[[CALLCAST]][0] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
+  // CHECK:   %[[G0:.*]] = cir.get_member inbounds nuw %[[CALLCAST]][0] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
   // CHECK:   %[[A0:.*]] = cir.load %[[G0]] : !cir.ptr<!s64i>, !s64i
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
-  // CHECK:   %[[G1:.*]] = cir.get_member %[[CALLCAST]][1] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
+  // CHECK:   %[[G1:.*]] = cir.get_member inbounds nuw %[[CALLCAST]][1] {{.*}} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}
   // CHECK:   %[[A1:.*]] = cir.load %[[G1]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NOT: {{cir.load .*, !rec_|cir.store .* : !rec_}}

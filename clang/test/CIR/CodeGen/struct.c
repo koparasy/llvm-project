@@ -207,10 +207,10 @@ char f3(int a) {
 // CIR-NEXT:   cir.store{{.*}} %[[ARG_A]], %[[A_ADDR]]
 // CIR-NEXT:   %[[A_VAL:.*]] = cir.load{{.*}} %[[A_ADDR]]
 // CIR-NEXT:   %[[CS:.*]] = cir.get_global @cs
-// CIR-NEXT:   %[[CS_A:.*]] = cir.get_member %[[CS]][0] {name = "a"}
+// CIR-NEXT:   %[[CS_A:.*]] = cir.get_member inbounds nuw %[[CS]][0] {name = "a"}
 // CIR-NEXT:   cir.store{{.*}} %[[A_VAL]], %[[CS_A]]
 // CIR-NEXT:   %[[CS2:.*]] = cir.get_global @cs
-// CIR-NEXT:   %[[CS_B:.*]] = cir.get_member %[[CS2]][1] {name = "b"}
+// CIR-NEXT:   %[[CS_B:.*]] = cir.get_member inbounds nuw %[[CS2]][1] {name = "b"}
 // CIR-NEXT:   %[[CS_B_VAL:.*]] = cir.load{{.*}} %[[CS_B]]
 // CIR-NEXT:   cir.store{{.*}} %[[CS_B_VAL]], %[[RETVAL_ADDR]]
 // CIR-NEXT:   %[[RETVAL:.*]] = cir.load{{.*}} %[[RETVAL_ADDR]]
@@ -246,10 +246,10 @@ char f4(int a, struct CompleteS *p) {
 // CIR-NEXT:   cir.store{{.*}} %[[ARG_P]], %[[P_ADDR]]
 // CIR-NEXT:   %[[A_VAL:.*]] = cir.load{{.*}} %[[A_ADDR]]
 // CIR-NEXT:   %[[P:.*]] = cir.load{{.*}} %[[P_ADDR]]
-// CIR-NEXT:   %[[P_A:.*]] = cir.get_member %[[P]][0] {name = "a"}
+// CIR-NEXT:   %[[P_A:.*]] = cir.get_member inbounds nuw %[[P]][0] {name = "a"}
 // CIR-NEXT:   cir.store{{.*}} %[[A_VAL]], %[[P_A]]
 // CIR-NEXT:   %[[P2:.*]] = cir.load{{.*}} %[[P_ADDR]]
-// CIR-NEXT:   %[[P_B:.*]] = cir.get_member %[[P2]][1] {name = "b"}
+// CIR-NEXT:   %[[P_B:.*]] = cir.get_member inbounds nuw %[[P2]][1] {name = "b"}
 // CIR-NEXT:   %[[P_B_VAL:.*]] = cir.load{{.*}} %[[P_B]]
 // CIR-NEXT:   cir.store{{.*}} %[[P_B_VAL]], %[[RETVAL_ADDR]]
 // CIR-NEXT:   %[[RETVAL:.*]] = cir.load{{.*}} %[[RETVAL_ADDR]]
@@ -289,7 +289,7 @@ void f5(struct NodeS* a) {
 }
 
 // CIR: cir.func{{.*}} @f5
-// CIR:   %[[NEXT:.*]] = cir.get_member {{%.}}[0] {name = "next"} : !cir.ptr<!rec_NodeS> -> !cir.ptr<!cir.ptr<!rec_NodeS>>
+// CIR:   %[[NEXT:.*]] = cir.get_member inbounds nuw {{%.}}[0] {name = "next"} : !cir.ptr<!rec_NodeS> -> !cir.ptr<!cir.ptr<!rec_NodeS>>
 // CIR:   cir.store {{.*}}, %[[NEXT]]
 
 // LLVM: define{{.*}} void @f5
@@ -307,9 +307,9 @@ void f6(struct CycleStart *start) {
 }
 
 // CIR: cir.func{{.*}} @f6
-// CIR:   %[[MIDDLE:.*]] = cir.get_member {{.*}}[0] {name = "middle"} : !cir.ptr<!rec_CycleStart> -> !cir.ptr<!cir.ptr<!rec_CycleMiddle>>
-// CIR:   %[[END:.*]] = cir.get_member %{{.*}}[0] {name = "end"} : !cir.ptr<!rec_CycleMiddle> -> !cir.ptr<!cir.ptr<!rec_CycleEnd>>
-// CIR:   %[[START2:.*]] = cir.get_member %{{.*}}[0] {name = "start"} : !cir.ptr<!rec_CycleEnd> -> !cir.ptr<!cir.ptr<!rec_CycleStart>>
+// CIR:   %[[MIDDLE:.*]] = cir.get_member inbounds nuw {{.*}}[0] {name = "middle"} : !cir.ptr<!rec_CycleStart> -> !cir.ptr<!cir.ptr<!rec_CycleMiddle>>
+// CIR:   %[[END:.*]] = cir.get_member inbounds nuw %{{.*}}[0] {name = "end"} : !cir.ptr<!rec_CycleMiddle> -> !cir.ptr<!cir.ptr<!rec_CycleEnd>>
+// CIR:   %[[START2:.*]] = cir.get_member inbounds nuw %{{.*}}[0] {name = "start"} : !cir.ptr<!rec_CycleEnd> -> !cir.ptr<!cir.ptr<!rec_CycleStart>>
 
 // LLVM: define{{.*}} void @f6
 // LLVM:   %[[MIDDLE:.*]] = getelementptr inbounds nuw i8, ptr %{{.*}}, i64 0

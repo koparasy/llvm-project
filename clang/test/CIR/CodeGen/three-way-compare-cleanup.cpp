@@ -37,7 +37,7 @@ auto three_way_cmp_with_temp(int a) {
 // CIR:           %[[SEL1:.*]] = cir.select if %[[CMP_LT]] then %[[LT]] else %[[GT]]
 // CIR:           %[[CMP_EQ:.*]] = cir.cmp eq %[[CONV]], %[[ZERO]]
 // CIR:           %[[RESULT:.*]] = cir.select if %[[CMP_EQ]] then %[[EQ]] else %[[SEL1]]
-// CIR:           %[[FIELD:.*]] = cir.get_member {{.*}}[0] {name = "v"}
+// CIR:           %[[FIELD:.*]] = cir.get_member inbounds nuw {{.*}}[0] {name = "v"}
 // CIR:           cir.store {{.*}} %[[RESULT]], %[[FIELD]]
 // CIR:           cir.yield
 // CIR:         } cleanup normal {

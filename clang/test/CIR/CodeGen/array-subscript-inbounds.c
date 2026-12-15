@@ -163,7 +163,7 @@ struct Flex {
 int flexible_member(struct Flex *s, int i) { return s->a[i]; }
 
 // CIR-LABEL: cir.func {{.*}} @flexible_member(
-// CIR:         %[[MEMBER:.*]] = cir.get_member %{{.*}}[1] {name = "a"} : !cir.ptr<!rec_Flex> -> !cir.ptr<!cir.array<!s32i x 0>>
+// CIR:         %[[MEMBER:.*]] = cir.get_member inbounds nuw %{{.*}}[1] {name = "a"} : !cir.ptr<!rec_Flex> -> !cir.ptr<!cir.array<!s32i x 0>>
 // CIR:         %[[IDX:.*]] = cir.cast integral %{{.*}} : !s32i -> !s64i
 // CIR:         cir.get_element inbounds %[[MEMBER]][%[[IDX]] : !s64i] : !cir.ptr<!cir.array<!s32i x 0>> -> !cir.ptr<!s32i>
 

@@ -139,7 +139,7 @@ module attributes {
   cir.func @take_has_empty(%arg0: !rec_HasEmpty) -> !s32i requires_call_conv_lowering {
     %0 = cir.alloca "h" align(4) : !cir.ptr<!rec_HasEmpty>
     cir.store %arg0, %0 : !rec_HasEmpty, !cir.ptr<!rec_HasEmpty>
-    %1 = cir.get_member %0[0] {name = "x"} : !cir.ptr<!rec_HasEmpty> -> !cir.ptr<!s32i>
+    %1 = cir.get_member inbounds nuw %0[0] {name = "x"} : !cir.ptr<!rec_HasEmpty> -> !cir.ptr<!s32i>
     %2 = cir.load %1 : !cir.ptr<!s32i>, !s32i
     cir.return %2 : !s32i
   }
@@ -158,7 +158,7 @@ module attributes {
   cir.func @take_has_empty_first(%arg0: !rec_HasEmptyFirst) -> !s32i requires_call_conv_lowering {
     %0 = cir.alloca "h" align(4) : !cir.ptr<!rec_HasEmptyFirst>
     cir.store %arg0, %0 : !rec_HasEmptyFirst, !cir.ptr<!rec_HasEmptyFirst>
-    %1 = cir.get_member %0[1] {name = "x"} : !cir.ptr<!rec_HasEmptyFirst> -> !cir.ptr<!s32i>
+    %1 = cir.get_member inbounds nuw %0[1] {name = "x"} : !cir.ptr<!rec_HasEmptyFirst> -> !cir.ptr<!s32i>
     %2 = cir.load %1 : !cir.ptr<!s32i>, !s32i
     cir.return %2 : !s32i
   }
@@ -185,8 +185,8 @@ module attributes {
   cir.func @take_d2(%arg0: !rec_D2) -> !s32i requires_call_conv_lowering {
     %0 = cir.alloca "d" align(4) : !cir.ptr<!rec_D2>
     cir.store %arg0, %0 : !rec_D2, !cir.ptr<!rec_D2>
-    %1 = cir.get_member %0[1] {name = "Base2"} : !cir.ptr<!rec_D2> -> !cir.ptr<!rec_Base2>
-    %2 = cir.get_member %1[0] {name = "i"} : !cir.ptr<!rec_Base2> -> !cir.ptr<!s32i>
+    %1 = cir.get_member inbounds nuw %0[1] {name = "Base2"} : !cir.ptr<!rec_D2> -> !cir.ptr<!rec_Base2>
+    %2 = cir.get_member inbounds nuw %1[0] {name = "i"} : !cir.ptr<!rec_Base2> -> !cir.ptr<!s32i>
     %3 = cir.load %2 : !cir.ptr<!s32i>, !s32i
     cir.return %3 : !s32i
   }

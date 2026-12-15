@@ -133,7 +133,7 @@ void struct_init(void) {
 // CIR-LABEL: cir.func {{.*}} @struct_init()
 // CIR:   %[[CL:.*]] = cir.alloca ".compoundliteral" align(1) : !cir.ptr<!rec_S>
 // CIR:   %[[S:.*]] = cir.get_global @s : !cir.ptr<!rec_S>
-// CIR:   %[[X:.*]] = cir.get_member %[[CL]][0] {name = "x"} : !cir.ptr<!rec_S> -> !cir.ptr<!cir.mfp8>
+// CIR:   %[[X:.*]] = cir.get_member inbounds nuw %[[CL]][0] {name = "x"} : !cir.ptr<!rec_S> -> !cir.ptr<!cir.mfp8>
 // CIR:   %[[G:.*]] = cir.get_global @g : !cir.ptr<!cir.mfp8>
 // CIR:   %[[G_VAL:.*]] = cir.load align(1) %[[G]] : !cir.ptr<!cir.mfp8>, !cir.mfp8
 // CIR:   cir.store align(1) %[[G_VAL]], %[[X]] : !cir.mfp8, !cir.ptr<!cir.mfp8>
@@ -228,12 +228,12 @@ __mfp8 va_mfp8(int n, ...) {
 }
 
 // CIR-LABEL: cir.func {{.*}} @va_mfp8(
-// CIR:   %[[VR_OFFS_P:.*]] = cir.get_member %{{.*}}[4] {name = "__vr_offs"} : !cir.ptr<!rec___va_list> -> !cir.ptr<!s32i>
+// CIR:   %[[VR_OFFS_P:.*]] = cir.get_member inbounds nuw %{{.*}}[4] {name = "__vr_offs"} : !cir.ptr<!rec___va_list> -> !cir.ptr<!s32i>
 // CIR:   %[[VR_OFFS:.*]] = cir.load align(4) %[[VR_OFFS_P]] : !cir.ptr<!s32i>, !s32i
 // CIR:   %[[REG_SIZE:.*]] = cir.const #cir.int<16> : !s32i
 // CIR:   %{{.*}} = cir.add %[[VR_OFFS]], %[[REG_SIZE]] : !s32i
-// CIR:   cir.get_member %{{.*}}[2] {name = "__vr_top"}
-// CIR:   cir.get_member %{{.*}}[0] {name = "__stack"}
+// CIR:   cir.get_member inbounds nuw %{{.*}}[2] {name = "__vr_top"}
+// CIR:   cir.get_member inbounds nuw %{{.*}}[0] {name = "__stack"}
 // CIR:   %{{.*}} = cir.const #cir.int<8> : !s64i
 // CIR:   cir.load align(8) %{{.*}} : !cir.ptr<!cir.mfp8>, !cir.mfp8
 

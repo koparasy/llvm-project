@@ -59,7 +59,7 @@ int f(int i) {
     // OGCG: br i1
     return (n >= 0
       // CIR:  %[[A:.*]] = cir.get_global @[[F_A]] : !cir.ptr<!rec_A>
-      // CIR:  %[[ARR:.*]] = cir.get_member %[[A]][2] {name = "arr"} : !cir.ptr<!rec_A> -> !cir.ptr<!cir.array<!s32i x 3>>
+      // CIR:  %[[ARR:.*]] = cir.get_member inbounds nuw %[[A]][2] {name = "arr"} : !cir.ptr<!rec_A> -> !cir.ptr<!cir.array<!s32i x 3>>
       // CIR:  cir.get_element inbounds %[[ARR]][%{{.*}} : !s64i] : !cir.ptr<!cir.array<!s32i x 3>> -> !cir.ptr<!s32i>
       // LLVM: getelementptr inbounds [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @[[F_A]], i64 12), i64 %{{.*}}
       // OGCG: getelementptr inbounds [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @__const._Z1fi.a, i64 12), i64 %{{.*}}
@@ -80,7 +80,7 @@ int f(int i) {
         // OGCG: load i32
         ? a.*p
         // CIR: %[[A:.*]] = cir.get_global @[[F_A]] : !cir.ptr<!rec_A>
-        // CIR: %[[Y:.*]] = cir.get_member %[[A]][1] {name = "y"} : !cir.ptr<!rec_A> -> !cir.ptr<!cir.array<!s32i x 2>>
+        // CIR: %[[Y:.*]] = cir.get_member inbounds nuw %[[A]][1] {name = "y"} : !cir.ptr<!rec_A> -> !cir.ptr<!cir.array<!s32i x 2>>
         // CIR: %[[TWO:.*]] = cir.const #cir.int<2> : !s32i
         // CIR: %[[N:.*]] = cir.load{{.*}} %{{.*}} : !cir.ptr<!s32i>, !s32i
         // CIR: %[[SUB:.*]] = cir.sub nsw %[[TWO]], %[[N]] : !s32i

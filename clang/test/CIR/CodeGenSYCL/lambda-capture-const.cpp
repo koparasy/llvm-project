@@ -24,7 +24,7 @@ void capture_const_float(float *out) {
 }
 
 // CIR-LABEL: cir.func {{.*}} @_ZZ19capture_const_floatPfENKUlvE_clEv(
-// CIR-NOT:     cir.get_member %{{.*}}[1]
+// CIR-NOT:     cir.get_member inbounds nuw %{{.*}}[1]
 // CIR:         %[[K:.*]] = cir.const #cir.fp<0.899999976> : !cir.float
 // CIR:         cir.store {{.*}}%[[K]]
 

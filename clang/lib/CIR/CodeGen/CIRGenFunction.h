@@ -1199,7 +1199,8 @@ public:
   }
 
   Address getAddrOfBitFieldStorage(LValue base, const clang::FieldDecl *field,
-                                   mlir::Type fieldType, unsigned index);
+                                   mlir::Type fieldType, unsigned index,
+                                   bool isInBounds);
 
   /// Given an opaque value expression, return its LValue mapping if it exists,
   /// otherwise create one.
@@ -2552,7 +2553,8 @@ public:
   /// of the expression.
   /// FIXME: document this function better.
   LValue emitLValue(const clang::Expr *e);
-  LValue emitLValueForBitField(LValue base, const FieldDecl *field);
+  LValue emitLValueForBitField(LValue base, const FieldDecl *field,
+                               bool isInBounds);
   LValue emitLValueForField(LValue base, const clang::FieldDecl *field,
                             bool isInBounds = true);
 

@@ -150,7 +150,7 @@ int test_stmt_expr_lvalue() {
 // CIR:           cir.copy %[[GLOB]] to %[[S]] : !cir.ptr<!rec_S>
 // CIR:           cir.copy %[[S]] align(4) to %[[REF_TMP]] align(4) : !cir.ptr<!rec_S>
 // CIR:         }
-// CIR:         %[[MEM:.*]] = cir.get_member %[[REF_TMP]][0] {name = "x"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+// CIR:         %[[MEM:.*]] = cir.get_member inbounds nuw %[[REF_TMP]][0] {name = "x"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
 // CIR:         %{{.+}} = cir.load align(4) %[[MEM]] : !cir.ptr<!s32i>, !s32i
 
 // LLVM-LABEL: define dso_local {{.*}}i32 @_Z21test_stmt_expr_lvaluev()

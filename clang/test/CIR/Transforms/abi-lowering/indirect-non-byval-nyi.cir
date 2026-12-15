@@ -169,7 +169,7 @@ module attributes {
       requires_call_conv_lowering attributes { test_classify = #passthrough } {
     %tmp = cir.alloca "outer" align(8) : !cir.ptr<!rec_Outer>
     cir.store %s, %tmp : !rec_Outer, !cir.ptr<!rec_Outer>
-    %member = cir.get_member %tmp[0] {name = "inner"}
+    %member = cir.get_member inbounds nuw %tmp[0] {name = "inner"}
         : !cir.ptr<!rec_Outer> -> !cir.ptr<!rec_Big>
     %memberload = cir.load %member : !cir.ptr<!rec_Big>, !rec_Big
     cir.call @takes_big_non_byval(%memberload) : (!rec_Big) -> ()

@@ -124,7 +124,7 @@ cir.global internal @f.s = #cir.const_record<{#cir.block_addr_diff<@f, "b", "c">
 
 cir.func @f() {
   %g = cir.get_global @f.s : !cir.ptr<!rec_S>
-  %m = cir.get_member %g[1] {name = "target"} : !cir.ptr<!rec_S> -> !cir.ptr<!cir.ptr<!void>>
+  %m = cir.get_member inbounds nuw %g[1] {name = "target"} : !cir.ptr<!rec_S> -> !cir.ptr<!cir.ptr<!void>>
   %t = cir.load align(8) %m : !cir.ptr<!cir.ptr<!void>>, !cir.ptr<!void>
   cir.indirect_goto %t : !cir.ptr<!void>
 ^bb1:

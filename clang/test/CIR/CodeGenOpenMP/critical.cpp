@@ -107,7 +107,7 @@ int use_template() { return critical_template(1) + (int)critical_template(2.0); 
 // CIR-LABEL: cir.func {{.*}}@_Z12critical_refR1S(
 // CIR:         cir.inc
 // CIR:         omp.critical {
-// CIR:           cir.get_member {{.*}}{name = "a"}
+// CIR:           cir.get_member inbounds nuw {{.*}}{name = "a"}
 // CIR:           cir.inc
 // CIR:           omp.terminator
 // CIR:         }

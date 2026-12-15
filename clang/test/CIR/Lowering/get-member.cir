@@ -1,0 +1,39 @@
+// RUN: cir-translate -cir-to-llvmir --disable-cc-lowering -o %t.ll %s
+// RUN: FileCheck --input-file=%t.ll -check-prefix=LLVM %s
+
+!s32i = !cir.int<s, 32>
+!rec_S = !cir.struct<"S" {data !s32i, data !s32i}>
+
+module attributes {cir.triple = "x86_64-unknown-linux-gnu"} {
+  cir.func @plain(%arg0: !cir.ptr<!rec_S>) -> !cir.ptr<!s32i> {
+    %0 = cir.get_member %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+    cir.return %0 : !cir.ptr<!s32i>
+  }
+
+  cir.func @inbounds(%arg0: !cir.ptr<!rec_S>) -> !cir.ptr<!s32i> {
+    %0 = cir.get_member inbounds %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+    cir.return %0 : !cir.ptr<!s32i>
+  }
+
+  cir.func @nuw(%arg0: !cir.ptr<!rec_S>) -> !cir.ptr<!s32i> {
+    %0 = cir.get_member nuw %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+    cir.return %0 : !cir.ptr<!s32i>
+  }
+
+  cir.func @inbounds_nuw(%arg0: !cir.ptr<!rec_S>) -> !cir.ptr<!s32i> {
+    %0 = cir.get_member inbounds nuw %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+    cir.return %0 : !cir.ptr<!s32i>
+  }
+}
+
+// LLVM-LABEL: define ptr @plain(
+// LLVM:         getelementptr i8, ptr %{{.*}}, i64 4
+
+// LLVM-LABEL: define ptr @inbounds(
+// LLVM:         getelementptr inbounds i8, ptr %{{.*}}, i64 4
+
+// LLVM-LABEL: define ptr @nuw(
+// LLVM:         getelementptr nuw i8, ptr %{{.*}}, i64 4
+
+// LLVM-LABEL: define ptr @inbounds_nuw(
+// LLVM:         getelementptr inbounds nuw i8, ptr %{{.*}}, i64 4

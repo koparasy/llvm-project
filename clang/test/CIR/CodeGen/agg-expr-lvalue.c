@@ -31,7 +31,7 @@ void test_member_in_array(void) {
 // CIR:   %[[ARR:.*]] = cir.alloca "arr" {{.*}} init : !cir.ptr<!cir.array<!rec_Point x 1>>
 // CIR:   cir.get_global @[[LINE_CONST]]
 // CIR:   cir.copy
-// CIR:   %[[MEMBER:.*]] = cir.get_member %[[LINE]][0] {name = "start"}
+// CIR:   %[[MEMBER:.*]] = cir.get_member inbounds nuw %[[LINE]][0] {name = "start"}
 // CIR:   cir.copy
 
 // LLVM-LABEL: define{{.*}} @test_member_in_array
@@ -58,7 +58,7 @@ void test_member_arrow_in_array(void) {
 // CIR:   %[[PTR:.*]] = cir.alloca "line_ptr" {{.*}} : !cir.ptr<!cir.ptr<!rec_Line>>
 // CIR:   %[[ARR:.*]] = cir.alloca "arr" {{.*}} init : !cir.ptr<!cir.array<!rec_Point x 1>>
 // CIR:   %[[LOADED:.*]] = cir.load{{.*}}%[[PTR]]
-// CIR:   %[[MEMBER:.*]] = cir.get_member %[[LOADED]][0] {name = "start"}
+// CIR:   %[[MEMBER:.*]] = cir.get_member inbounds nuw %[[LOADED]][0] {name = "start"}
 // CIR:   cir.copy
 
 // LLVM-LABEL: define{{.*}} @test_member_arrow_in_array

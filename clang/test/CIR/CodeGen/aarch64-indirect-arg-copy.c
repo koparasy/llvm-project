@@ -65,7 +65,7 @@ void from_global(void) { take(global); }
 void from_member(struct Outer *o) { take(o->inner); }
 
 // CIR-LABEL: cir.func{{.*}} @from_member(
-// CIR:         %[[M:.*]] = cir.get_member %{{.*}}[1] {name = "inner"} : !cir.ptr<!rec_Outer> -> !cir.ptr<!rec_Big>
+// CIR:         %[[M:.*]] = cir.get_member inbounds nuw %{{.*}}[1] {name = "inner"} : !cir.ptr<!rec_Outer> -> !cir.ptr<!rec_Big>
 // CIR-NEXT:    %[[TMP:.*]] = cir.alloca "indirect.tmp" align(8) : !cir.ptr<!rec_Big>
 // CIR-NEXT:    cir.copy %[[M]] align(8) to %[[TMP]] align(8) : !cir.ptr<!rec_Big>
 // CIR-NEXT:    cir.call @take(%[[TMP]])

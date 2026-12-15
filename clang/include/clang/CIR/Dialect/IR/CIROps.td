@@ -4510,6 +4510,13 @@ def CIR_GetMemberOp : CIR_Op<"get_member", [Pure]> {
     It expects a pointer to the base record as well as the name of the member
     and its field index.
 
+    The optional `inbounds` and `nuw` (no unsigned wrap) flags have the
+    semantics of the same flags on LLVM's `getelementptr`.  With `inbounds`,
+    `addr` and the result both point into the same allocated object.  With
+    `nuw`, adding the member offset to the unsigned address of `addr` does not
+    wrap.  The result is poison if the guarantee of a present flag does not
+    hold.
+
     Example:
     ```
     // Suppose we have a record with multiple members.
@@ -4518,18 +4525,23 @@ def CIR_GetMemberOp : CIR_Op<"get_member", [Pure]> {
     !ty_B = !cir.record<"struct.B" {!s32i, !s8i}>
 
     // Get the address of the member at index 1.
-    %1 = cir.get_member %0[1] {name = "i"} : (!cir.ptr<!ty_B>) -> !cir.ptr<!s8i>
+    %1 = cir.get_member inbounds nuw %0[1] {name = "i"}
+      : (!cir.ptr<!ty_B>) -> !cir.ptr<!s8i>
     ```
   }];
 
   let arguments = (ins
     CIR_PointerType:$addr,
     StrAttr:$name,
-    IndexAttr:$index_attr);
+    IndexAttr:$index_attr,
+    UnitProp:$in_bounds,
+    UnitProp:$no_unsigned_wrap);
 
   let results = (outs Res<CIR_PointerType, "">:$result);
 
   let assemblyFormat = [{
+    (`inbounds` $in_bounds^)?
+    (`nuw` $no_unsigned_wrap^)?
     $addr `[` $index_attr `]` `{` `name` `=` $name `}` attr-dict
     `:` qualified(type($addr)) `->` qualified(type($result))
   }];
@@ -4538,10 +4550,13 @@ def CIR_GetMemberOp : CIR_Op<"get_member", [Pure]> {
     OpBuilder<(ins "mlir::Type":$type,
                    "mlir::Value":$value,
                    "llvm::StringRef":$name,
-                   "unsigned":$index),
+                   "unsigned":$index,
+                   "bool":$inBounds,
+                   "bool":$noUnsignedWrap),
     [{
       mlir::APInt fieldIdx(64, index);
-      build($_builder, $_state, type, value, name, fieldIdx);
+      build($_builder, $_state, type, value, name, fieldIdx, inBounds,
+            noUnsignedWrap);
     }]>
   ];
 

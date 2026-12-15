@@ -67,9 +67,9 @@ cir.func @takes_two_long(%arg0: !rec_TwoLong)
 // CHECK-SAME:    %[[F0:.*]]: !s64i, %[[F1:.*]]: !s64i)
 // CHECK-NOT:     ["expand"]
 // CHECK:         %[[P:.*]] = cir.alloca "p" {{.*}} init : !cir.ptr<!rec_TwoLong>
-// CHECK:         %[[P0:.*]] = cir.get_member %[[P]][0]
+// CHECK:         %[[P0:.*]] = cir.get_member inbounds nuw %[[P]][0]
 // CHECK:         cir.store %[[F0]], %[[P0]] : !s64i, !cir.ptr<!s64i>
-// CHECK:         %[[P1:.*]] = cir.get_member %[[P]][1]
+// CHECK:         %[[P1:.*]] = cir.get_member inbounds nuw %[[P]][1]
 // CHECK:         cir.store %[[F1]], %[[P1]] : !s64i, !cir.ptr<!s64i>
 // CHECK-NOT:     cir.load %[[P]] : !cir.ptr<!rec_TwoLong>
 
@@ -87,9 +87,9 @@ cir.func @returns_expanded(%arg0: !rec_TwoLong) -> !rec_TwoLong
 // CHECK-LABEL: cir.func{{.*}} @returns_expanded(
 // CHECK-SAME:    %[[F0:.*]]: !s64i, %[[F1:.*]]: !s64i) -> !rec_TwoLong
 // CHECK:         %[[S:.*]] = cir.alloca "s" {{.*}} init : !cir.ptr<!rec_TwoLong>
-// CHECK:         %[[P0:.*]] = cir.get_member %[[S]][0]
+// CHECK:         %[[P0:.*]] = cir.get_member inbounds nuw %[[S]][0]
 // CHECK:         cir.store %[[F0]], %[[P0]] : !s64i, !cir.ptr<!s64i>
-// CHECK:         %[[P1:.*]] = cir.get_member %[[S]][1]
+// CHECK:         %[[P1:.*]] = cir.get_member inbounds nuw %[[S]][1]
 // CHECK:         cir.store %[[F1]], %[[P1]] : !s64i, !cir.ptr<!s64i>
 // CHECK:         %[[STRUCT:.*]] = cir.load %[[S]] : !cir.ptr<!rec_TwoLong>, !rec_TwoLong
 // CHECK:         cir.return %[[STRUCT]] : !rec_TwoLong
@@ -106,11 +106,11 @@ cir.func @takes_three_int(%arg0: !rec_ThreeInt)
 // CHECK-LABEL: cir.func{{.*}} @takes_three_int(
 // CHECK-SAME:    %[[A:.*]]: !s32i, %[[B:.*]]: !s32i, %[[C:.*]]: !s32i)
 // CHECK:         %[[S:.*]] = cir.alloca "s" {{.*}} init : !cir.ptr<!rec_ThreeInt>
-// CHECK:         %[[P0:.*]] = cir.get_member %[[S]][0]
+// CHECK:         %[[P0:.*]] = cir.get_member inbounds nuw %[[S]][0]
 // CHECK:         cir.store %[[A]], %[[P0]] : !s32i, !cir.ptr<!s32i>
-// CHECK:         %[[P1:.*]] = cir.get_member %[[S]][1]
+// CHECK:         %[[P1:.*]] = cir.get_member inbounds nuw %[[S]][1]
 // CHECK:         cir.store %[[B]], %[[P1]] : !s32i, !cir.ptr<!s32i>
-// CHECK:         %[[P2:.*]] = cir.get_member %[[S]][2]
+// CHECK:         %[[P2:.*]] = cir.get_member inbounds nuw %[[S]][2]
 // CHECK:         cir.store %[[C]], %[[P2]] : !s32i, !cir.ptr<!s32i>
 
 // A class-keyed record expands the same way.
@@ -153,9 +153,9 @@ cir.func @caller_two_long() requires_call_conv_lowering attributes { test_classi
 // CHECK-LABEL: cir.func{{.*}} @caller_two_long()
 // CHECK:         %[[S:.*]] = cir.alloca "s" {{.*}}: !cir.ptr<!rec_TwoLong>
 // CHECK-NOT:     cir.load %[[S]] : !cir.ptr<!rec_TwoLong>
-// CHECK:         %[[P0:.*]] = cir.get_member %[[S]][0]
+// CHECK:         %[[P0:.*]] = cir.get_member inbounds nuw %[[S]][0]
 // CHECK:         %[[F0:.*]] = cir.load %[[P0]] : !cir.ptr<!s64i>, !s64i
-// CHECK:         %[[P1:.*]] = cir.get_member %[[S]][1]
+// CHECK:         %[[P1:.*]] = cir.get_member inbounds nuw %[[S]][1]
 // CHECK:         %[[F1:.*]] = cir.load %[[P1]] : !cir.ptr<!s64i>, !s64i
 // CHECK:         cir.call @takes_two_long(%[[F0]], %[[F1]]) : (!s64i, !s64i) -> ()
 
@@ -176,9 +176,9 @@ cir.func @caller_two_long_through_cast()
 // CHECK:         %[[RAW:.*]] = cir.alloca "raw" {{.*}}: !cir.ptr<!cir.array<!s8i x 16>>
 // CHECK:         %[[S:.*]] = cir.cast bitcast %[[RAW]]
 // CHECK-NOT:     cir.load %[[S]] : !cir.ptr<!rec_TwoLong>
-// CHECK:         %[[P0:.*]] = cir.get_member %[[S]][0]
+// CHECK:         %[[P0:.*]] = cir.get_member inbounds nuw %[[S]][0]
 // CHECK:         %[[F0:.*]] = cir.load %[[P0]] : !cir.ptr<!s64i>, !s64i
-// CHECK:         %[[P1:.*]] = cir.get_member %[[S]][1]
+// CHECK:         %[[P1:.*]] = cir.get_member inbounds nuw %[[S]][1]
 // CHECK:         %[[F1:.*]] = cir.load %[[P1]] : !cir.ptr<!s64i>, !s64i
 // CHECK:         cir.call @takes_two_long(%[[F0]], %[[F1]]) : (!s64i, !s64i) -> ()
 
@@ -198,9 +198,9 @@ cir.func @caller_two_long_addrspace()
 // CHECK-LABEL: cir.func{{.*}} @caller_two_long_addrspace()
 // CHECK:         %[[S:.*]] = cir.cast address_space %{{.*}} : !cir.ptr<!rec_TwoLong> -> !cir.ptr<!rec_TwoLong, target_address_space(5)>
 // CHECK-NOT:     cir.load %[[S]] : !cir.ptr<!rec_TwoLong, target_address_space(5)>
-// CHECK:         %[[P0:.*]] = cir.get_member %[[S]][0] {{.*}}: !cir.ptr<!rec_TwoLong, target_address_space(5)> -> !cir.ptr<!s64i, target_address_space(5)>
+// CHECK:         %[[P0:.*]] = cir.get_member inbounds nuw %[[S]][0] {{.*}}: !cir.ptr<!rec_TwoLong, target_address_space(5)> -> !cir.ptr<!s64i, target_address_space(5)>
 // CHECK:         %[[F0:.*]] = cir.load %[[P0]] : !cir.ptr<!s64i, target_address_space(5)>, !s64i
-// CHECK:         %[[P1:.*]] = cir.get_member %[[S]][1] {{.*}}: !cir.ptr<!rec_TwoLong, target_address_space(5)> -> !cir.ptr<!s64i, target_address_space(5)>
+// CHECK:         %[[P1:.*]] = cir.get_member inbounds nuw %[[S]][1] {{.*}}: !cir.ptr<!rec_TwoLong, target_address_space(5)> -> !cir.ptr<!s64i, target_address_space(5)>
 // CHECK:         %[[F1:.*]] = cir.load %[[P1]] : !cir.ptr<!s64i, target_address_space(5)>, !s64i
 // CHECK:         cir.call @takes_two_long(%[[F0]], %[[F1]]) : (!s64i, !s64i) -> ()
 
@@ -221,13 +221,13 @@ cir.func @expand_ignore_expand_callee(
 // CHECK-SAME:    %[[A0:.*]]: !s64i, %[[A1:.*]]: !s64i, %[[C0:.*]]: !s64i, %[[C1:.*]]: !s64i)
 // CHECK:         %[[A:.*]] = cir.alloca "a" {{.*}} init : !cir.ptr<!rec_TwoLong>
 // CHECK:         %[[C:.*]] = cir.alloca "c" {{.*}} init : !cir.ptr<!rec_TwoLong>
-// CHECK:         %[[AP0:.*]] = cir.get_member %[[A]][0]
+// CHECK:         %[[AP0:.*]] = cir.get_member inbounds nuw %[[A]][0]
 // CHECK:         cir.store %[[A0]], %[[AP0]] : !s64i, !cir.ptr<!s64i>
-// CHECK:         %[[AP1:.*]] = cir.get_member %[[A]][1]
+// CHECK:         %[[AP1:.*]] = cir.get_member inbounds nuw %[[A]][1]
 // CHECK:         cir.store %[[A1]], %[[AP1]] : !s64i, !cir.ptr<!s64i>
-// CHECK:         %[[CP0:.*]] = cir.get_member %[[C]][0]
+// CHECK:         %[[CP0:.*]] = cir.get_member inbounds nuw %[[C]][0]
 // CHECK:         cir.store %[[C0]], %[[CP0]] : !s64i, !cir.ptr<!s64i>
-// CHECK:         %[[CP1:.*]] = cir.get_member %[[C]][1]
+// CHECK:         %[[CP1:.*]] = cir.get_member inbounds nuw %[[C]][1]
 // CHECK:         cir.store %[[C1]], %[[CP1]] : !s64i, !cir.ptr<!s64i>
 
 // One-field expansion: the single block arg is retyped in place.
@@ -242,7 +242,7 @@ cir.func @takes_one_int(%arg0: !rec_OneInt)
 // CHECK-LABEL: cir.func{{.*}} @takes_one_int(
 // CHECK-SAME:    %[[F:.*]]: !s32i)
 // CHECK:         %[[S:.*]] = cir.alloca "s" {{.*}} init : !cir.ptr<!rec_OneInt>
-// CHECK:         %[[P:.*]] = cir.get_member %[[S]][0]
+// CHECK:         %[[P:.*]] = cir.get_member inbounds nuw %[[S]][0]
 // CHECK:         cir.store %[[F]], %[[P]] : !s32i, !cir.ptr<!s32i>
 
 // Two consecutive Expand args: exercises the running block-arg index across
@@ -262,9 +262,9 @@ cir.func @two_expand_args(%a: !rec_TwoLong, %b: !rec_ThreeInt)
 // CHECK-SAME:    %[[A0:.*]]: !s64i, %[[A1:.*]]: !s64i, %[[B0:.*]]: !s32i, %[[B1:.*]]: !s32i, %[[B2:.*]]: !s32i)
 // CHECK:         %[[A:.*]] = cir.alloca "a" {{.*}} init : !cir.ptr<!rec_TwoLong>
 // CHECK:         %[[B:.*]] = cir.alloca "b" {{.*}} init : !cir.ptr<!rec_ThreeInt>
-// CHECK:         cir.get_member %[[A]][0]
+// CHECK:         cir.get_member inbounds nuw %[[A]][0]
 // CHECK:         cir.store %[[A0]], %{{.*}} : !s64i, !cir.ptr<!s64i>
-// CHECK:         cir.get_member %[[B]][0]
+// CHECK:         cir.get_member inbounds nuw %[[B]][0]
 // CHECK:         cir.store %[[B0]], %{{.*}} : !s32i, !cir.ptr<!s32i>
 
 // Caller with two Expand operands, both loads of allocas.
@@ -283,11 +283,11 @@ cir.func @caller_two_expand() requires_call_conv_lowering attributes { test_clas
 // CHECK:         %[[B:.*]] = cir.alloca "b" {{.*}}: !cir.ptr<!rec_ThreeInt>
 // CHECK-NOT:     cir.load %[[A]] : !cir.ptr<!rec_TwoLong>
 // CHECK-NOT:     cir.load %[[B]] : !cir.ptr<!rec_ThreeInt>
-// CHECK:         cir.get_member %[[A]][0]
-// CHECK:         cir.get_member %[[A]][1]
-// CHECK:         cir.get_member %[[B]][0]
-// CHECK:         cir.get_member %[[B]][1]
-// CHECK:         cir.get_member %[[B]][2]
+// CHECK:         cir.get_member inbounds nuw %[[A]][0]
+// CHECK:         cir.get_member inbounds nuw %[[A]][1]
+// CHECK:         cir.get_member inbounds nuw %[[B]][0]
+// CHECK:         cir.get_member inbounds nuw %[[B]][1]
+// CHECK:         cir.get_member inbounds nuw %[[B]][2]
 // CHECK:         cir.call @two_expand_args(%{{.*}}, %{{.*}}, %{{.*}}, %{{.*}}, %{{.*}}) : (!s64i, !s64i, !s32i, !s32i, !s32i) -> ()
 
 // Fallback: the operand is not a load of an alloca (here a struct constant),
@@ -324,9 +324,9 @@ cir.func @sret_and_expand(%arg0: !rec_TwoLong) -> !rec_TwoLong
 // CHECK-SAME:     %[[F0:.*]]: !s64i, %[[F1:.*]]: !s64i)
 // CHECK-NOT:   -> !rec_TwoLong
 // CHECK:         %[[S:.*]] = cir.alloca "s" {{.*}} init : !cir.ptr<!rec_TwoLong>
-// CHECK:         %[[P0:.*]] = cir.get_member %[[S]][0]
+// CHECK:         %[[P0:.*]] = cir.get_member inbounds nuw %[[S]][0]
 // CHECK:         cir.store %[[F0]], %[[P0]] : !s64i, !cir.ptr<!s64i>
-// CHECK:         %[[P1:.*]] = cir.get_member %[[S]][1]
+// CHECK:         %[[P1:.*]] = cir.get_member inbounds nuw %[[S]][1]
 // CHECK:         cir.store %[[F1]], %[[P1]] : !s64i, !cir.ptr<!s64i>
 
 // The block arg has no spill store (e.g. DCE removed it): the signature is

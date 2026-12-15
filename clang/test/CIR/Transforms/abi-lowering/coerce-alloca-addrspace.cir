@@ -89,9 +89,9 @@ cir.func @takes_dim3(%arg0: !rec_Dim3)
 
 // CHECK:      cir.func{{.*}} @takes_dim3(%[[D0:.*]]: !s64i, %[[D1:.*]]: !s32i)
 // CHECK:        %[[FSLOT:.*]] = cir.alloca "coerce" {{.*}} : !cir.ptr<{{.*}}, target_address_space(5)>
-// CHECK:        %[[P0:.*]] = cir.get_member %[[FSLOT]][0] {{.*}} -> !cir.ptr<!s64i, target_address_space(5)>
+// CHECK:        %[[P0:.*]] = cir.get_member inbounds nuw %[[FSLOT]][0] {{.*}} -> !cir.ptr<!s64i, target_address_space(5)>
 // CHECK:        cir.store %[[D0]], %[[P0]] : !s64i, !cir.ptr<!s64i, target_address_space(5)>
-// CHECK:        %[[P1:.*]] = cir.get_member %[[FSLOT]][1] {{.*}} -> !cir.ptr<!s32i, target_address_space(5)>
+// CHECK:        %[[P1:.*]] = cir.get_member inbounds nuw %[[FSLOT]][1] {{.*}} -> !cir.ptr<!s32i, target_address_space(5)>
 // CHECK:        cir.store %[[D1]], %[[P1]] : !s32i, !cir.ptr<!s32i, target_address_space(5)>
 // CHECK:        cir.cast bitcast %[[FSLOT]] : !cir.ptr<{{.*}}, target_address_space(5)> -> !cir.ptr<!rec_Dim3, target_address_space(5)>
 // CHECK-NOT:    cir.load {{.*}}!rec_Dim3
@@ -105,9 +105,9 @@ cir.func @call_dim3() requires_call_conv_lowering attributes { test_classify = #
 
 // CHECK:      cir.func{{.*}} @call_dim3()
 // CHECK:        %[[SLOT:.*]] = cir.alloca "coerce" {{.*}} : !cir.ptr<{{.*}}, target_address_space(5)>
-// CHECK:        %[[P0:.*]] = cir.get_member %[[SLOT]][0] {{.*}} -> !cir.ptr<!s64i, target_address_space(5)>
+// CHECK:        %[[P0:.*]] = cir.get_member inbounds nuw %[[SLOT]][0] {{.*}} -> !cir.ptr<!s64i, target_address_space(5)>
 // CHECK:        %[[E0:.*]] = cir.load %[[P0]] : !cir.ptr<!s64i, target_address_space(5)>, !s64i
-// CHECK:        %[[P1:.*]] = cir.get_member %[[SLOT]][1] {{.*}} -> !cir.ptr<!s32i, target_address_space(5)>
+// CHECK:        %[[P1:.*]] = cir.get_member inbounds nuw %[[SLOT]][1] {{.*}} -> !cir.ptr<!s32i, target_address_space(5)>
 // CHECK:        %[[E1:.*]] = cir.load %[[P1]] : !cir.ptr<!s32i, target_address_space(5)>, !s32i
 // CHECK:        cir.call @takes_dim3(%[[E0]], %[[E1]]) : (!s64i, !s32i) -> ()
 
@@ -122,9 +122,9 @@ cir.func @takes_two_long(%arg0: !rec_TwoLong)
 
 // CHECK:      cir.func{{.*}} @takes_two_long(%[[F0:.*]]: !s64i, %[[F1:.*]]: !s64i)
 // CHECK:        %[[P:.*]] = cir.alloca "p" {{.*}} : !cir.ptr<!rec_TwoLong, target_address_space(5)>
-// CHECK:        %[[P0:.*]] = cir.get_member %[[P]][0] {{.*}} -> !cir.ptr<!s64i, target_address_space(5)>
+// CHECK:        %[[P0:.*]] = cir.get_member inbounds nuw %[[P]][0] {{.*}} -> !cir.ptr<!s64i, target_address_space(5)>
 // CHECK:        cir.store %[[F0]], %[[P0]] : !s64i, !cir.ptr<!s64i, target_address_space(5)>
-// CHECK:        %[[P1:.*]] = cir.get_member %[[P]][1] {{.*}} -> !cir.ptr<!s64i, target_address_space(5)>
+// CHECK:        %[[P1:.*]] = cir.get_member inbounds nuw %[[P]][1] {{.*}} -> !cir.ptr<!s64i, target_address_space(5)>
 // CHECK:        cir.store %[[F1]], %[[P1]] : !s64i, !cir.ptr<!s64i, target_address_space(5)>
 
 }

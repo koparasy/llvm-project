@@ -68,7 +68,7 @@ auto use() {
 union outer_aggregate{int S::*m; int i; } outer_a1 = { p };
 // CIR-BEFORE-LABEL:   cir.global external @outer_a1 = #cir.const_record<{#cir.data_member<null> : !cir.data_member<!s32i in !rec_S>}> : !rec_outer_aggregate ctor {
 // CIR-BEFORE:     %[[GET_GLOB:.*]] = cir.get_global @outer_a1 : !cir.ptr<!rec_outer_aggregate>
-// CIR-BEFORE:     %[[GET_MEM:.*]] = cir.get_member %[[GET_GLOB]][0] {name = "m"} : !cir.ptr<!rec_outer_aggregate> -> !cir.ptr<!cir.data_member<!s32i in !rec_S>>
+// CIR-BEFORE:     %[[GET_MEM:.*]] = cir.get_member inbounds nuw %[[GET_GLOB]][0] {name = "m"} : !cir.ptr<!rec_outer_aggregate> -> !cir.ptr<!cir.data_member<!s32i in !rec_S>>
 // CIR-BEFORE:     %[[GET_P:.*]] = cir.get_global @p : !cir.ptr<!cir.data_member<!s32i in !rec_S>>
 // CIR-BEFORE:     %[[LOAD_P:.*]] = cir.load align(8) %[[GET_P]] : !cir.ptr<!cir.data_member<!s32i in !rec_S>>, !cir.data_member<!s32i in !rec_S>
 // CIR-BEFORE:     cir.store {{.*}}%[[LOAD_P]], %[[GET_MEM]] : !cir.data_member<!s32i in !rec_S>, !cir.ptr<!cir.data_member<!s32i in !rec_S>>
@@ -77,7 +77,7 @@ union outer_aggregate{int S::*m; int i; } outer_a1 = { p };
 // CIR-AFTER-LABEL: cir.global external @outer_a1 = #cir.const_record<{#cir.int<-1> : !s64i}> : !rec_outer_aggregate
 // CIR-AFTER-LABEL: cir.func internal private @__cxx_global_var_init(){{.*}} {
 // CIR-AFTER:   %[[GET_GLOB:.*]] = cir.get_global @outer_a1 : !cir.ptr<!rec_outer_aggregate>
-// CIR-AFTER:   %[[GET_MEM:.*]] = cir.get_member %[[GET_GLOB]][0] {name = "m"} : !cir.ptr<!rec_outer_aggregate> -> !cir.ptr<!s64i>
+// CIR-AFTER:   %[[GET_MEM:.*]] = cir.get_member inbounds nuw %[[GET_GLOB]][0] {name = "m"} : !cir.ptr<!rec_outer_aggregate> -> !cir.ptr<!s64i>
 // CIR-AFTER:   %[[GET_P:.*]] = cir.get_global @p : !cir.ptr<!s64i>
 // CIR-AFTER:   %[[LOAD_P:.*]] = cir.load {{.*}}%[[GET_P]] : !cir.ptr<!s64i>, !s64i
 // CIR-AFTER:   cir.store {{.*}}%[[LOAD_P]], %[[GET_MEM]] : !s64i, !cir.ptr<!s64i>
@@ -106,8 +106,8 @@ void f() {
 // CIR-LABEL: cir.func {{.*}}@_Z1fv()
 // CIR:          %[[A1_ALLOCA:.*]] = cir.alloca "inner_a1" {{.*}}init : !cir.ptr<!rec_inner_aggregate>
 // CIR:          %[[A2_ALLOCA:.*]] = cir.alloca "inner_a2" {{.*}}init : !cir.ptr<!rec_inner_aggregate2>
-// CIR-BEFORE:   %[[GET_A1_M:.*]] = cir.get_member %[[A1_ALLOCA]][0] {name = "m"} : !cir.ptr<!rec_inner_aggregate> -> !cir.ptr<!cir.data_member<!s32i in !rec_S>>
-// CIR-AFTER:    %[[GET_A1_M:.*]] = cir.get_member %[[A1_ALLOCA]][0] {name = "m"} : !cir.ptr<!rec_inner_aggregate> -> !cir.ptr<!s64i>
+// CIR-BEFORE:   %[[GET_A1_M:.*]] = cir.get_member inbounds nuw %[[A1_ALLOCA]][0] {name = "m"} : !cir.ptr<!rec_inner_aggregate> -> !cir.ptr<!cir.data_member<!s32i in !rec_S>>
+// CIR-AFTER:    %[[GET_A1_M:.*]] = cir.get_member inbounds nuw %[[A1_ALLOCA]][0] {name = "m"} : !cir.ptr<!rec_inner_aggregate> -> !cir.ptr<!s64i>
 // CIR-BEFORE:   %[[GET_P:.*]] = cir.get_global @p : !cir.ptr<!cir.data_member<!s32i in !rec_S>>
 // CIR-AFTER:    %[[GET_P:.*]] = cir.get_global @p : !cir.ptr<!s64i>
 // CIR-BEFORE:   %[[LOAD_P:.*]] = cir.load {{.*}}%[[GET_P]] : !cir.ptr<!cir.data_member<!s32i in !rec_S>>, !cir.data_member<!s32i in !rec_S>

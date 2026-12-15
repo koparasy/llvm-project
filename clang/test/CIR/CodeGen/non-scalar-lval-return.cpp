@@ -27,7 +27,7 @@ extern "C" void use() {
   // CIR: cir.store{{.*}} %[[GET_STRUCT_CALL]], %[[COERCE]] : !s32i, !cir.ptr<!s32i>
   // CIR: %[[COERCE_REC:.*]] = cir.cast bitcast %[[COERCE]] : !cir.ptr<!s32i> -> !cir.ptr<!rec_Struct>
   // CIR: cir.copy %[[COERCE_REC]] align(4) to %[[TEMP_ALLOCA]] align(4) : !cir.ptr<!rec_Struct>
-  // CIR: %[[GET_MEMBER:.*]] = cir.get_member %[[TEMP_ALLOCA]][0] {name = "member"}
+  // CIR: %[[GET_MEMBER:.*]] = cir.get_member inbounds nuw %[[TEMP_ALLOCA]][0] {name = "member"}
   // CIR: %[[LOAD_MEM:.*]] = cir.load{{.*}}%[[GET_MEMBER]]
   // CIR: cir.store{{.*}} %[[LOAD_MEM]], %[[G_ALLOCA]] : !s32i, !cir.ptr<!s32i>
   //

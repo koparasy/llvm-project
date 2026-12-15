@@ -16,7 +16,7 @@ __int128 varargs_int128(int count, ...) {
 // __int128 spans two INTEGER eightbytes, so it needs two integer registers
 // rather than one, which lowers the gate and doubles the bump.
 // CIR-LABEL: cir.func {{.*}} @varargs_int128(
-// CIR:   %[[GP_OFFSET_P:.+]] = cir.get_member %{{.+}}[0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:   %[[GP_OFFSET_P:.+]] = cir.get_member inbounds nuw %{{.+}}[0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:   %[[GP_OFFSET:.+]] = cir.load %[[GP_OFFSET_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:   %[[GP_LIMIT:.+]] = cir.const #cir.int<32> : !u32i
 // CIR:   %[[FITS_GP:.+]] = cir.cmp le %[[GP_OFFSET]], %[[GP_LIMIT]] : !u32i

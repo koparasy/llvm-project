@@ -82,11 +82,11 @@ int use_global_anon_union() { return gy; }
 
 // CIR-BEFORE-LABEL: cir.func {{.*}}@_Z21use_global_anon_unionv()
 // CIR-BEFORE: %[[GET_GLOB:.*]] = cir.get_global @_Z2gx : !cir.ptr<!rec_anon2E3>
-// CIR-BEFORE: cir.get_member %[[GET_GLOB]][1] {name = "gy"} : !cir.ptr<!rec_anon2E3> -> !cir.ptr<!cir.float>
+// CIR-BEFORE: cir.get_member inbounds nuw %[[GET_GLOB]][1] {name = "gy"} : !cir.ptr<!rec_anon2E3> -> !cir.ptr<!cir.float>
 
 // CIR-AFTER-LABEL: cir.func {{.*}}@_Z21use_global_anon_unionv()
 // CIR-AFTER: %[[GET_GLOB:.*]] = cir.get_global @_Z2gx : !cir.ptr<!rec_anon2E3>
-// CIR-AFTER: cir.get_member %[[GET_GLOB]][1] {name = "gy"} : !cir.ptr<!rec_anon2E3> -> !cir.ptr<!cir.float>
+// CIR-AFTER: cir.get_member inbounds nuw %[[GET_GLOB]][1] {name = "gy"} : !cir.ptr<!rec_anon2E3> -> !cir.ptr<!cir.float>
 
 // LLVM-LABEL: define {{.*}}i32 @_Z21use_global_anon_unionv()
 // LLVM: load float, ptr @_Z2gx, align 4

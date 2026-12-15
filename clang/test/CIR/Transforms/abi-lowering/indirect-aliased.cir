@@ -39,7 +39,7 @@ module attributes {
     %0 = cir.alloca "arg0" align(8) init
         : !cir.ptr<!rec_Big, target_address_space(5)>
     cir.store %arg0, %0 : !rec_Big, !cir.ptr<!rec_Big, target_address_space(5)>
-    %1 = cir.get_member %0[0] {name = "a"}
+    %1 = cir.get_member inbounds nuw %0[0] {name = "a"}
         : !cir.ptr<!rec_Big, target_address_space(5)>
         -> !cir.ptr<!s64i, target_address_space(5)>
     %2 = cir.load %1 : !cir.ptr<!s64i, target_address_space(5)>, !s64i
@@ -52,7 +52,7 @@ module attributes {
   // CHECK-NOT:    cir.store
   // CHECK:        cir.copy %[[PTR]] align(8) to %[[SLOT]] align(8)
   // CHECK-SAME:     : !cir.ptr<!rec_Big, target_address_space(4)>, !cir.ptr<!rec_Big, target_address_space(5)>
-  // CHECK:        cir.get_member %[[SLOT]][0]
+  // CHECK:        cir.get_member inbounds nuw %[[SLOT]][0]
 
   // A parameter the body never reads gets nothing at entry.
   cir.func @kernel_unused(%arg0: !rec_Big) -> !s32i requires_call_conv_lowering

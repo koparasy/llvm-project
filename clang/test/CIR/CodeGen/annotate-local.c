@@ -20,7 +20,7 @@ struct S {
 int read_field(struct S *s) { return s->v; }
 
 // CIR-LABEL: cir.func {{.*}} @read_field
-// CIR:   %[[V:.*]] = cir.get_member %{{.*}}[0] {name = "v"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+// CIR:   %[[V:.*]] = cir.get_member inbounds nuw %{{.*}}[0] {name = "v"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
 // CIR:   %[[ANN:.*]] = cir.ptr_annotation %[[V]] [#cir.annotation<"on_field">] : !cir.ptr<!s32i>
 // CIR:   cir.load {{.*}} %[[ANN]] : !cir.ptr<!s32i>, !s32i
 

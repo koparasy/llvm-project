@@ -1219,7 +1219,7 @@ void while_cond_var_extended_init_list() {
 // CIR-NEXT:        } cleanup eh {
 // The whole array is destroyed if the rest of the initialization throws.
 // CIR:           cir.cleanup.scope {
-// CIR:             cir.get_member {{.*}} {name = "n"}
+// CIR:             cir.get_member inbounds nuw {{.*}} {name = "n"}
 // CIR:           } cleanup eh {
 // CIR:           %[[TRUE:.*]] = cir.const #true
 // CIR-NEXT:      cir.store %[[TRUE]], %[[FLAG]]
@@ -1432,7 +1432,7 @@ void while_cond_var_extended_subobject() {
 // CIR-NEXT:      cir.store %[[FALSE]], %[[FLAG]]
 // CIR-NEXT:      cir.call @_Z5makePv(%[[TMP]])
 // CIR-NEXT:      cir.cleanup.scope {
-// CIR-NEXT:        cir.get_member %[[TMP]][0] {name = "x"}
+// CIR-NEXT:        cir.get_member inbounds nuw %[[TMP]][0] {name = "x"}
 // CIR:           } cleanup eh {
 // CIR-NEXT:        cir.call @_ZN1PD1Ev(%[[TMP]]) nothrow
 // CIR:           %[[TRUE:.*]] = cir.const #true

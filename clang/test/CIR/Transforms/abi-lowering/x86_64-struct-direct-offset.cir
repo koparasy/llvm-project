@@ -25,7 +25,7 @@ module attributes {
   cir.func @take_hiword(%arg0: !rec_HiWord) -> !s64i requires_call_conv_lowering {
     %0 = cir.alloca "h" align(8) : !cir.ptr<!rec_HiWord>
     cir.store %arg0, %0 : !rec_HiWord, !cir.ptr<!rec_HiWord>
-    %1 = cir.get_member %0[1] {name = "hi"} : !cir.ptr<!rec_HiWord> -> !cir.ptr<!s64i>
+    %1 = cir.get_member inbounds nuw %0[1] {name = "hi"} : !cir.ptr<!rec_HiWord> -> !cir.ptr<!s64i>
     %2 = cir.load %1 : !cir.ptr<!s64i>, !s64i
     cir.return %2 : !s64i
   }
@@ -126,7 +126,7 @@ module attributes {
     %0 = cir.call @give_hiword() : () -> !rec_HiWord
     %1 = cir.alloca "r" align(8) : !cir.ptr<!rec_HiWord>
     cir.store %0, %1 : !rec_HiWord, !cir.ptr<!rec_HiWord>
-    %2 = cir.get_member %1[1] {name = "hi"} : !cir.ptr<!rec_HiWord> -> !cir.ptr<!s64i>
+    %2 = cir.get_member inbounds nuw %1[1] {name = "hi"} : !cir.ptr<!rec_HiWord> -> !cir.ptr<!s64i>
     %3 = cir.load %2 : !cir.ptr<!s64i>, !s64i
     cir.return %3 : !s64i
   }
@@ -165,7 +165,7 @@ module attributes {
   cir.func @take_lead_pad(%arg0: !rec_LeadPad) -> !s32i requires_call_conv_lowering {
     %0 = cir.alloca "l" align(4) : !cir.ptr<!rec_LeadPad>
     cir.store %arg0, %0 : !rec_LeadPad, !cir.ptr<!rec_LeadPad>
-    %1 = cir.get_member %0[1] {name = "data"} : !cir.ptr<!rec_LeadPad> -> !cir.ptr<!s32i>
+    %1 = cir.get_member inbounds nuw %0[1] {name = "data"} : !cir.ptr<!rec_LeadPad> -> !cir.ptr<!s32i>
     %2 = cir.load %1 : !cir.ptr<!s32i>, !s32i
     cir.return %2 : !s32i
   }

@@ -136,7 +136,7 @@ int getLeading() { return lead.x; }
 
 // CIR:  cir.func{{.*}} @_Z10getLeadingv()
 // CIR:    %[[L:.*]] = cir.get_global @lead : !cir.ptr<!rec_Leading>
-// CIR:    %{{.*}} = cir.get_member %[[L]][1] {name = "x"} : !cir.ptr<!rec_Leading> -> !cir.ptr<!s32i>
+// CIR:    %{{.*}} = cir.get_member inbounds nuw %[[L]][1] {name = "x"} : !cir.ptr<!rec_Leading> -> !cir.ptr<!s32i>
 // LLVM: define dso_local noundef i32 @_Z10getLeadingv()
 // LLVM:   load i32, ptr getelementptr inbounds nuw (i8, ptr @lead, i64 4), align 4
 
@@ -146,7 +146,7 @@ int getTrailing() { return trail.x; }
 
 // CIR:  cir.func{{.*}} @_Z11getTrailingv()
 // CIR:    %[[T:.*]] = cir.get_global @trail : !cir.ptr<!rec_Trailing>
-// CIR:    %{{.*}} = cir.get_member %[[T]][0] {name = "x"} : !cir.ptr<!rec_Trailing> -> !cir.ptr<!s32i>
+// CIR:    %{{.*}} = cir.get_member inbounds nuw %[[T]][0] {name = "x"} : !cir.ptr<!rec_Trailing> -> !cir.ptr<!s32i>
 // LLVM: define dso_local noundef i32 @_Z11getTrailingv()
 // LLVM:   load i32, ptr @trail, align 4
 
@@ -155,7 +155,7 @@ int getMiddle() { return mid.b; }
 
 // CIR:  cir.func{{.*}} @_Z9getMiddlev()
 // CIR:    %[[M:.*]] = cir.get_global @mid : !cir.ptr<!rec_Middle>
-// CIR:    %{{.*}} = cir.get_member %[[M]][2] {name = "b"} : !cir.ptr<!rec_Middle> -> !cir.ptr<!s32i>
+// CIR:    %{{.*}} = cir.get_member inbounds nuw %[[M]][2] {name = "b"} : !cir.ptr<!rec_Middle> -> !cir.ptr<!s32i>
 // LLVM: define dso_local noundef i32 @_Z9getMiddlev()
 // LLVM:   load i32, ptr getelementptr inbounds nuw (i8, ptr @mid, i64 8), align 4
 
@@ -165,7 +165,7 @@ int getLeadingOver() { return leadOver.x; }
 
 // CIR:  cir.func{{.*}} @_Z14getLeadingOverv()
 // CIR:    %[[O:.*]] = cir.get_global @leadOver : !cir.ptr<!rec_LeadingOver>
-// CIR:    %{{.*}} = cir.get_member %[[O]][1] {name = "x"} : !cir.ptr<!rec_LeadingOver> -> !cir.ptr<!s32i>
+// CIR:    %{{.*}} = cir.get_member inbounds nuw %[[O]][1] {name = "x"} : !cir.ptr<!rec_LeadingOver> -> !cir.ptr<!s32i>
 // LLVM: define dso_local noundef i32 @_Z14getLeadingOverv()
 // LLVM:   load i32, ptr getelementptr inbounds nuw (i8, ptr @leadOver, i64 16), align 16
 
@@ -174,7 +174,7 @@ int getLeadingZeroBitfield() { return leadZero.x; }
 
 // CIR:  cir.func{{.*}} @_Z22getLeadingZeroBitfieldv()
 // CIR:    %[[Z:.*]] = cir.get_global @leadZero : !cir.ptr<!rec_LeadingZeroBitfield>
-// CIR:    %{{.*}} = cir.get_member %[[Z]][1] {name = "x"} : !cir.ptr<!rec_LeadingZeroBitfield> -> !cir.ptr<!s32i>
+// CIR:    %{{.*}} = cir.get_member inbounds nuw %[[Z]][1] {name = "x"} : !cir.ptr<!rec_LeadingZeroBitfield> -> !cir.ptr<!s32i>
 // LLVM: define dso_local noundef i32 @_Z22getLeadingZeroBitfieldv()
 // LLVM:   load i32, ptr getelementptr inbounds nuw (i8, ptr @leadZero, i64 4), align 4
 
@@ -184,6 +184,6 @@ int getArray() { return leadArr[1].x; }
 // CIR:  cir.func{{.*}} @_Z8getArrayv()
 // CIR:    %[[A:.*]] = cir.get_global @leadArr : !cir.ptr<!cir.array<!rec_Leading x 2>>
 // CIR:    %[[E:.*]] = cir.get_element inbounds %[[A]][%{{.*}} : !s64i] : !cir.ptr<!cir.array<!rec_Leading x 2>> -> !cir.ptr<!rec_Leading>
-// CIR:    %{{.*}} = cir.get_member %[[E]][1] {name = "x"} : !cir.ptr<!rec_Leading> -> !cir.ptr<!s32i>
+// CIR:    %{{.*}} = cir.get_member inbounds nuw %[[E]][1] {name = "x"} : !cir.ptr<!rec_Leading> -> !cir.ptr<!s32i>
 // LLVM: define dso_local noundef i32 @_Z8getArrayv()
 // LLVM:   load i32, ptr getelementptr inbounds nuw (i8, ptr @leadArr, i64 12), align 4

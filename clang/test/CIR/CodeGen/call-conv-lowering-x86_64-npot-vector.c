@@ -60,11 +60,11 @@ union UF uf;
 // LLVM-DAG: %union.UF = type { <3 x float> }
 
 // CIR-LABEL: cir.func{{.*}} @member_after_vec3(
-// CIR: cir.get_member %{{.+}}[1] {name = "x"} : !cir.ptr<!rec_S> -> !cir.ptr<!cir.float>
+// CIR: cir.get_member inbounds nuw %{{.+}}[1] {name = "x"} : !cir.ptr<!rec_S> -> !cir.ptr<!cir.float>
 // CIR-LABEL: cir.func{{.*}} @member_after_vec3_array(
-// CIR: cir.get_member %{{.+}}[1] {name = "x"} : !cir.ptr<!rec_T> -> !cir.ptr<!s32i>
+// CIR: cir.get_member inbounds nuw %{{.+}}[1] {name = "x"} : !cir.ptr<!rec_T> -> !cir.ptr<!s32i>
 // CIR-LABEL: cir.func{{.*}} @member_after_nested(
-// CIR: cir.get_member %{{.+}}[1] {name = "y"} : !cir.ptr<!rec_N> -> !cir.ptr<!cir.float>
+// CIR: cir.get_member inbounds nuw %{{.+}}[1] {name = "y"} : !cir.ptr<!rec_N> -> !cir.ptr<!cir.float>
 // LLVM-LABEL: define dso_local float @member_after_vec3(
 // LLVM: getelementptr inbounds nuw i8, ptr %{{.+}}, i64 16
 // LLVM-NEXT: load float, ptr %{{.+}}, align 16

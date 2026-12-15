@@ -47,7 +47,7 @@ test_buffer_rsrc_store(__amdgpu_buffer_rsrc_t *p, __amdgpu_buffer_rsrc_t rsrc) {
 }
 
 // CIR-LABEL: cir.func {{.*}}test_struct_member
-// CIR: cir.get_member {{.*}} {name = "r"} {{.*}} -> !cir.ptr<!cir.ptr<!void, target_address_space(8)>>
+// CIR: cir.get_member inbounds nuw {{.*}} {name = "r"} {{.*}} -> !cir.ptr<!cir.ptr<!void, target_address_space(8)>>
 // CIR: cir.load {{.*}} : !cir.ptr<!cir.ptr<!void, target_address_space(8)>>, !cir.ptr<!void, target_address_space(8)>
 // LLVM-LABEL: define{{.*}} ptr addrspace(8) @{{.*}}test_struct_member
 __device__ __amdgpu_buffer_rsrc_t test_struct_member(BufferResourceHolder *a) {
@@ -70,7 +70,7 @@ __device__ __amdgpu_buffer_rsrc_t test_call_returns_resource() {
 }
 
 // CIR-LABEL: cir.func {{.*}}test_return_struct
-// CIR: cir.get_member {{.*}} {name = "r"} {{.*}} -> !cir.ptr<!cir.ptr<!void, target_address_space(8)>>
+// CIR: cir.get_member inbounds nuw {{.*}} {name = "r"} {{.*}} -> !cir.ptr<!cir.ptr<!void, target_address_space(8)>>
 // LLVM-LABEL: define{{.*}}@{{.*}}test_return_struct
 __device__ BufferResourceHolder test_return_struct(__amdgpu_buffer_rsrc_t rsrc) {
   BufferResourceHolder a;

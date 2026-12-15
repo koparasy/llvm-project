@@ -1,0 +1,22 @@
+// RUN: cir-opt %s | FileCheck %s
+
+!s32i = !cir.int<s, 32>
+!rec_S = !cir.struct<"S" {data !s32i, data !s32i}>
+
+module {
+  cir.func @get_member(%arg0: !cir.ptr<!rec_S>) {
+    %0 = cir.get_member %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+    %1 = cir.get_member inbounds %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+    %2 = cir.get_member nuw %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+    %3 = cir.get_member inbounds nuw %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+    cir.return
+  }
+}
+
+// CHECK: cir.func{{.*}} @get_member(%arg0: !cir.ptr<!rec_S>) {
+// CHECK:   %0 = cir.get_member %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+// CHECK:   %1 = cir.get_member inbounds %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+// CHECK:   %2 = cir.get_member nuw %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+// CHECK:   %3 = cir.get_member inbounds nuw %arg0[1] {name = "b"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+// CHECK:   cir.return
+// CHECK: }

@@ -443,7 +443,7 @@ module attributes {cir.triple = "x86_64-unknown-linux-gnu"} {
   cir.func @get_member_language_address_space(%ptr: !cir.ptr<!record>) {
     // expected-error @below {{ClangIR lowering NYI: cannot convert '!cir.struct<{data !cir.ptr<!cir.int<s, 32>, lang_address_space(offload_global)>}>'}}
     // expected-error @below {{failed to legalize operation 'cir.get_member'}}
-    %0 = cir.get_member %ptr[0] {name = "p"} : !cir.ptr<!record> -> !cir.ptr<!langptr>
+    %0 = cir.get_member inbounds nuw %ptr[0] {name = "p"} : !cir.ptr<!record> -> !cir.ptr<!langptr>
     cir.return
   }
 }

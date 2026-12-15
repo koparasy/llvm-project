@@ -116,7 +116,7 @@ ld1 arg_ld1(int n, ...) {
 }
 
 // CIR-LABEL: cir.func {{.*}}@arg_ld1(
-// CIR: %[[FP_OFFSET_P:.+]] = cir.get_member %{{.+}}[1] {name = "fp_offset"}
+// CIR: %[[FP_OFFSET_P:.+]] = cir.get_member inbounds nuw %{{.+}}[1] {name = "fp_offset"}
 // CIR: %[[FP_OFFSET:.+]] = cir.load %[[FP_OFFSET_P]]
 // CIR: %[[FP_LIMIT:.+]] = cir.const #cir.int<160> : !u32i
 // CIR: cir.cmp le %[[FP_OFFSET]], %[[FP_LIMIT]] : !u32i

@@ -156,7 +156,7 @@ void A::set_x(int val) volatile {
 }
 
 // CIR: cir.func {{.*}} @_ZNV1A5set_xEi
-// CIR:   %[[MEMBER_ADDR:.*]] = cir.get_member %{{.*}}[0] {name = "x"}
+// CIR:   %[[MEMBER_ADDR:.*]] = cir.get_member inbounds nuw %{{.*}}[0] {name = "x"}
 // CIR:   cir.store volatile {{.*}} %{{.*}}, %[[MEMBER_ADDR]]
 
 // LLVM: define {{.*}} void @_ZNV1A5set_xEi
@@ -172,7 +172,7 @@ int A::get_x() volatile {
 }
 
 // CIR: cir.func {{.*}} @_ZNV1A5get_xEv
-// CIR:   %[[MEMBER_ADDR:.*]] = cir.get_member %{{.*}}[0] {name = "x"}
+// CIR:   %[[MEMBER_ADDR:.*]] = cir.get_member inbounds nuw %{{.*}}[0] {name = "x"}
 // CIR:   cir.load volatile {{.*}} %[[MEMBER_ADDR]]
 
 // LLVM: define {{.*}} i32 @_ZNV1A5get_xEv

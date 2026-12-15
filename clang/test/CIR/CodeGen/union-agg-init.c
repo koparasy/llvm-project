@@ -71,14 +71,14 @@ typedef union vec3 {
 vec3 ret_vec3() {
   // CIR-LABEL: cir.func {{.*}} @ret_vec3
   // CIR-SAME: (%[[RET_ALLOCA:.*]]: !cir.ptr<!rec_vec3> {{.*}}llvm.sret = !rec_vec3{{.*}})
-  // CIR: %[[GET_ANON:.*]] = cir.get_member %[[RET_ALLOCA]][0] {name = ""}
-  // CIR: %[[GET_X:.*]] = cir.get_member %[[GET_ANON]][0] {name = "x"}
+  // CIR: %[[GET_ANON:.*]] = cir.get_member inbounds nuw %[[RET_ALLOCA]][0] {name = ""}
+  // CIR: %[[GET_X:.*]] = cir.get_member inbounds nuw %[[GET_ANON]][0] {name = "x"}
   // CIR: %[[FIVE:.*]] = cir.const #cir.fp<5.{{.*}}> : !cir.double
   // CIR: cir.store{{.*}} %[[FIVE]], %[[GET_X]]
-  // CIR: %[[GET_Y:.*]] = cir.get_member %[[GET_ANON]][1] {name = "y"}
+  // CIR: %[[GET_Y:.*]] = cir.get_member inbounds nuw %[[GET_ANON]][1] {name = "y"}
   // CIR: %[[ZERO:.*]] = cir.const #cir.fp<0.{{.*}}> : !cir.double
   // CIR: cir.store{{.*}} %[[ZERO]], %[[GET_Y]]
-  // CIR: %[[GET_Z:.*]] = cir.get_member %[[GET_ANON]][2] {name = "z"}
+  // CIR: %[[GET_Z:.*]] = cir.get_member inbounds nuw %[[GET_ANON]][2] {name = "z"}
   // CIR: %[[ZERO:.*]] = cir.const #cir.fp<0.{{.*}}> : !cir.double
   // CIR: cir.store{{.*}} %[[ZERO]], %[[GET_Z]]
 

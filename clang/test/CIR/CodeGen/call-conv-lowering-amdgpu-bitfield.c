@@ -24,13 +24,13 @@ void arg_bf(bf_t s) {}
 
 // CIR:      cir.func{{.*}} @arg_bf(%[[A:[^:]+]]: !s32i loc{{.*}}, %[[B:[^:]+]]: !s32i loc{{.*}}, %[[UNIT:[^:]+]]: !u32i loc{{.*}}, %[[C:[^:]+]]: !s8i loc{{.*}})
 // CIR-NEXT:   %[[COERCE:.*]] = cir.alloca "coerce" align(4) : !cir.ptr<![[FLAT]], target_address_space(5)>
-// CIR-NEXT:   %[[F0:.*]] = cir.get_member %[[COERCE]][0] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
+// CIR-NEXT:   %[[F0:.*]] = cir.get_member inbounds nuw %[[COERCE]][0] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[A]], %[[F0]] : !s32i, !cir.ptr<!s32i, target_address_space(5)>
-// CIR-NEXT:   %[[F1:.*]] = cir.get_member %[[COERCE]][1] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
+// CIR-NEXT:   %[[F1:.*]] = cir.get_member inbounds nuw %[[COERCE]][1] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[B]], %[[F1]] : !s32i, !cir.ptr<!s32i, target_address_space(5)>
-// CIR-NEXT:   %[[F2:.*]] = cir.get_member %[[COERCE]][2] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!u32i, target_address_space(5)>
+// CIR-NEXT:   %[[F2:.*]] = cir.get_member inbounds nuw %[[COERCE]][2] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!u32i, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[UNIT]], %[[F2]] : !u32i, !cir.ptr<!u32i, target_address_space(5)>
-// CIR-NEXT:   %[[F3:.*]] = cir.get_member %[[COERCE]][3] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s8i, target_address_space(5)>
+// CIR-NEXT:   %[[F3:.*]] = cir.get_member inbounds nuw %[[COERCE]][3] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s8i, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[C]], %[[F3]] : !s8i, !cir.ptr<!s8i, target_address_space(5)>
 // CIR-NEXT:   %[[AS_BF:.*]] = cir.cast bitcast %[[COERCE]] : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!rec_bf_t, target_address_space(5)>
 // CIR-NEXT:   %[[S:.*]] = cir.alloca "s" align(4) init : !cir.ptr<!rec_bf_t, target_address_space(5)>
@@ -51,13 +51,13 @@ void call_bf(bf_t *p) { arg_bf(*p); }
 // CIR-NEXT:   %[[SRC:.*]] = cir.load deref align(8) %[[P_VIEW]] : !cir.ptr<!cir.ptr<!rec_bf_t>>, !cir.ptr<!rec_bf_t>
 // CIR-NEXT:   cir.copy %[[SRC]] align(4) to %[[COERCE]] align(4) : !cir.ptr<!rec_bf_t>, !cir.ptr<!rec_bf_t, target_address_space(5)>
 // CIR-NEXT:   %[[AS_FLAT:.*]] = cir.cast bitcast %[[COERCE]] : !cir.ptr<!rec_bf_t, target_address_space(5)> -> !cir.ptr<![[FLAT]], target_address_space(5)>
-// CIR-NEXT:   %[[F0:.*]] = cir.get_member %[[AS_FLAT]][0] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
+// CIR-NEXT:   %[[F0:.*]] = cir.get_member inbounds nuw %[[AS_FLAT]][0] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
 // CIR-NEXT:   %[[A:.*]] = cir.load %[[F0]] : !cir.ptr<!s32i, target_address_space(5)>, !s32i
-// CIR-NEXT:   %[[F1:.*]] = cir.get_member %[[AS_FLAT]][1] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
+// CIR-NEXT:   %[[F1:.*]] = cir.get_member inbounds nuw %[[AS_FLAT]][1] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
 // CIR-NEXT:   %[[B:.*]] = cir.load %[[F1]] : !cir.ptr<!s32i, target_address_space(5)>, !s32i
-// CIR-NEXT:   %[[F2:.*]] = cir.get_member %[[AS_FLAT]][2] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!u32i, target_address_space(5)>
+// CIR-NEXT:   %[[F2:.*]] = cir.get_member inbounds nuw %[[AS_FLAT]][2] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!u32i, target_address_space(5)>
 // CIR-NEXT:   %[[UNIT:.*]] = cir.load %[[F2]] : !cir.ptr<!u32i, target_address_space(5)>, !u32i
-// CIR-NEXT:   %[[F3:.*]] = cir.get_member %[[AS_FLAT]][3] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s8i, target_address_space(5)>
+// CIR-NEXT:   %[[F3:.*]] = cir.get_member inbounds nuw %[[AS_FLAT]][3] {name = ""} : !cir.ptr<![[FLAT]], target_address_space(5)> -> !cir.ptr<!s8i, target_address_space(5)>
 // CIR-NEXT:   %[[C:.*]] = cir.load %[[F3]] : !cir.ptr<!s8i, target_address_space(5)>, !s8i
 // CIR-NEXT:   cir.call @arg_bf(%[[A]], %[[B]], %[[UNIT]], %[[C]]) {convergent} : (!s32i, !s32i, !u32i, !s8i) -> ()
 // CIR-NEXT:   cir.return

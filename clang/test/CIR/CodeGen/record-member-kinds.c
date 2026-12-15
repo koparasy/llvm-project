@@ -122,6 +122,6 @@ int getAlignedTailI(void) { return gAlignedTail.i; }
 
 // CIR: cir.func{{.*}} @getAlignedTailI()
 // CIR:   %[[G:.*]] = cir.get_global @gAlignedTail : !cir.ptr<!rec_AlignedTail>
-// CIR:   %{{.*}} = cir.get_member %[[G]][2] {name = "i"} : !cir.ptr<!rec_AlignedTail> -> !cir.ptr<!s32i>
+// CIR:   %{{.*}} = cir.get_member inbounds nuw %[[G]][2] {name = "i"} : !cir.ptr<!rec_AlignedTail> -> !cir.ptr<!s32i>
 // LLVM: define dso_local i32 @getAlignedTailI()
 // LLVM:   load i32, ptr getelementptr inbounds nuw (i8, ptr @gAlignedTail, i64 8), align 8

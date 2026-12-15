@@ -18,7 +18,7 @@ long double varargs_long_double(int count, ...) {
 // CIR-SAME: -> !cir.long_double<!cir.f80>
 // CIR:   cir.va_start %{{.+}} : !cir.ptr<!rec___va_list_tag>
 // CIR:   %[[VA_PTR:.+]] = cir.cast array_to_ptrdecay %{{.+}} : !cir.ptr<!cir.array<!rec___va_list_tag x 1>> -> !cir.ptr<!rec___va_list_tag>
-// CIR:   %[[OVERFLOW_P:.+]] = cir.get_member %[[VA_PTR]][2] {name = "overflow_arg_area"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!cir.ptr<!void>>
+// CIR:   %[[OVERFLOW_P:.+]] = cir.get_member inbounds nuw %[[VA_PTR]][2] {name = "overflow_arg_area"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!cir.ptr<!void>>
 // CIR:   %[[OVERFLOW:.+]] = cir.load %[[OVERFLOW_P]] : !cir.ptr<!cir.ptr<!void>>, !cir.ptr<!void>
 // CIR:   %[[OVERFLOW_B:.+]] = cir.cast bitcast %[[OVERFLOW]] : !cir.ptr<!void> -> !cir.ptr<!u8i>
 // CIR:   %[[BUMP:.+]] = cir.const #cir.int<15> : !s32i

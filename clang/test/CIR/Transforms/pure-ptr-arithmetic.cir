@@ -16,7 +16,7 @@ module {
 // CHECK-LABEL: @dead_get_member
 // CHECK-NOT:     cir.get_member
 cir.func @dead_get_member(%arg0: !cir.ptr<!rec_S>) {
-  %0 = cir.get_member %arg0[1] {name = "y"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+  %0 = cir.get_member inbounds nuw %arg0[1] {name = "y"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
   cir.return
 }
 

@@ -39,15 +39,15 @@ int call_scalar(Pair2 p, int a, double d) { return vf(p, a, d); }
 int call_small(Pair2 p, Pair16 q) { return vf(p, q); }
 
 // CIR-LABEL: cir.func {{.*}}@call_small(%arg0: !u64i loc({{.+}}), %arg1: !s64i loc({{.+}}), %arg2: !s64i loc({{.+}})) -> !s32i
-// CIR:         %[[IN0:[0-9]+]] = cir.get_member %[[IN:[0-9]+]][0] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
+// CIR:         %[[IN0:[0-9]+]] = cir.get_member inbounds nuw %[[IN:[0-9]+]][0] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
 // CIR:         cir.store %arg1, %[[IN0]] : !s64i, !cir.ptr<!s64i>
-// CIR:         %[[IN1:[0-9]+]] = cir.get_member %[[IN]][1] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
+// CIR:         %[[IN1:[0-9]+]] = cir.get_member inbounds nuw %[[IN]][1] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
 // CIR:         cir.store %arg2, %[[IN1]] : !s64i, !cir.ptr<!s64i>
 // CIR:         %[[PV:[0-9]+]] = cir.load align(4) %{{[0-9]+}} : !cir.ptr<!u64i>, !u64i
 // CIR:         %[[OUT:[0-9]+]] = cir.cast bitcast %{{[0-9]+}} : !cir.ptr<!rec_Pair16> -> !cir.ptr<!rec_anon_struct>
-// CIR:         %[[OUT0:[0-9]+]] = cir.get_member %[[OUT]][0] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
+// CIR:         %[[OUT0:[0-9]+]] = cir.get_member inbounds nuw %[[OUT]][0] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
 // CIR:         %[[Q0:[0-9]+]] = cir.load align(8) %[[OUT0]] : !cir.ptr<!s64i>, !s64i
-// CIR:         %[[OUT1:[0-9]+]] = cir.get_member %[[OUT]][1] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
+// CIR:         %[[OUT1:[0-9]+]] = cir.get_member inbounds nuw %[[OUT]][1] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!s64i>
 // CIR:         %[[Q1:[0-9]+]] = cir.load align(8) %[[OUT1]] : !cir.ptr<!s64i>, !s64i
 // CIR:         cir.call @vf(%[[PV]], %[[Q0]], %[[Q1]]) : (!u64i, !s64i, !s64i) -> !s32i
 
@@ -234,14 +234,14 @@ int ell_bitint48(Pair2 p, _BitInt(48) b) { return vf(p, b); }
 int ell_bitint96(Pair2 p, _BitInt(96) b) { return vf(p, b); }
 
 // CIR-LABEL: cir.func {{.*}}@ell_bitint96(%arg0: !u64i loc({{.+}}), %arg1: !u64i {llvm.noundef} loc({{.+}}), %arg2: !u64i {llvm.noundef} loc({{.+}})) -> !s32i
-// CIR:         %[[IN0:[0-9]+]] = cir.get_member %[[IN:[0-9]+]][0] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!u64i>
+// CIR:         %[[IN0:[0-9]+]] = cir.get_member inbounds nuw %[[IN:[0-9]+]][0] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!u64i>
 // CIR:         cir.store %arg1, %[[IN0]] : !u64i, !cir.ptr<!u64i>
-// CIR:         %[[IN1:[0-9]+]] = cir.get_member %[[IN]][1] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!u64i>
+// CIR:         %[[IN1:[0-9]+]] = cir.get_member inbounds nuw %[[IN]][1] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!u64i>
 // CIR:         cir.store %arg2, %[[IN1]] : !u64i, !cir.ptr<!u64i>
 // CIR:         %[[PV:[0-9]+]] = cir.load align(4) %{{[0-9]+}} : !cir.ptr<!u64i>, !u64i
-// CIR:         %[[OUT0:[0-9]+]] = cir.get_member %[[OUT:[0-9]+]][0] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!u64i>
+// CIR:         %[[OUT0:[0-9]+]] = cir.get_member inbounds nuw %[[OUT:[0-9]+]][0] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!u64i>
 // CIR:         %[[B0:[0-9]+]] = cir.load %[[OUT0]] : !cir.ptr<!u64i>, !u64i
-// CIR:         %[[OUT1:[0-9]+]] = cir.get_member %[[OUT]][1] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!u64i>
+// CIR:         %[[OUT1:[0-9]+]] = cir.get_member inbounds nuw %[[OUT]][1] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!u64i>
 // CIR:         %[[B1:[0-9]+]] = cir.load %[[OUT1]] : !cir.ptr<!u64i>, !u64i
 // CIR:         cir.call @vf(%[[PV]], %[[B0]], %[[B1]]) : (!u64i, !u64i {llvm.noundef}, !u64i {llvm.noundef}) -> !s32i
 

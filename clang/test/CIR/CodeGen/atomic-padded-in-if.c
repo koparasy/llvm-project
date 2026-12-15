@@ -20,7 +20,7 @@ void to_atomic(int c, struct T v) {
 // CIR:   cir.if %{{.*}} {
 // CIR:     %[[A:.*]] = cir.alloca "a" {{.*}} : !cir.ptr<!rec_anon_struct>
 // CIR:     cir.libc.memset {{.*}} : !cir.ptr<!void>, !u8i, !u64i
-// CIR:     %[[VALUE:.*]] = cir.get_member %[[A]][0] {name = "value_addr"} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!rec_T>
+// CIR:     %[[VALUE:.*]] = cir.get_member inbounds nuw %[[A]][0] {name = "value_addr"} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!rec_T>
 // CIR:     cir.copy %[[V]] align(1) to %[[VALUE]] align(4) : !cir.ptr<!rec_T>
 
 // LLVM-LABEL: define dso_local void @to_atomic(
@@ -42,7 +42,7 @@ void from_atomic(int c, _Atomic(struct T) *p, struct T *r) {
 // CIR:     %[[ATOMIC:.*]] = cir.load {{.*}} atomic(seq_cst) %{{.*}} : !cir.ptr<!u32i>, !u32i
 // CIR:     %[[TMP_U32:.*]] = cir.cast bitcast %[[TMP]] : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u32i>
 // CIR:     cir.store {{.*}} %[[ATOMIC]], %[[TMP_U32]] : !u32i, !cir.ptr<!u32i>
-// CIR:     %[[VALUE:.*]] = cir.get_member %[[TMP]][0] {name = "value_addr"} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!rec_T>
+// CIR:     %[[VALUE:.*]] = cir.get_member inbounds nuw %[[TMP]][0] {name = "value_addr"} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!rec_T>
 // CIR:     cir.copy %[[VALUE]] align(4) to %[[R]] align(1) : !cir.ptr<!rec_T>
 
 // LLVM-LABEL: define dso_local void @from_atomic(
@@ -63,7 +63,7 @@ void atomic_init(int c, _Atomic(struct T) *p, struct T v) {
 // CIR:   cir.if %{{.*}} {
 // CIR:     %[[P:.*]] = cir.load {{.*}} : !cir.ptr<!cir.ptr<!rec_anon_struct>>, !cir.ptr<!rec_anon_struct>
 // CIR:     cir.libc.memset {{.*}} : !cir.ptr<!void>, !u8i, !u64i
-// CIR:     %[[VALUE:.*]] = cir.get_member %[[P]][0] {name = "value"} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!rec_T>
+// CIR:     %[[VALUE:.*]] = cir.get_member inbounds nuw %[[P]][0] {name = "value"} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!rec_T>
 // CIR:     cir.copy %[[V]] align(1) to %[[VALUE]] align(4) : !cir.ptr<!rec_T>
 
 // LLVM-LABEL: define dso_local void @atomic_init(

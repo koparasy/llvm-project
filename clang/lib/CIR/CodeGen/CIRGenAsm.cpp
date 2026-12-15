@@ -612,7 +612,8 @@ mlir::LogicalResult CIRGenFunction::emitAsmStmt(const AsmStmt &s) {
         cir::PointerType typ = builder.getPointerTo(
             resultRegTypes[i],
             mlir::cast<cir::PointerType>(dest.getType()).getAddrSpace());
-        cir::GetMemberOp ptr = builder.createGetMember(loc, typ, dest, "", i);
+        cir::GetMemberOp ptr = builder.createGetMember(
+            loc, typ, dest, "", i, cir::PtrOffsetFlags::InBoundsNUW);
         cir::LoadOp tmp = builder.createLoad(loc, Address(ptr, alignment));
         regResults.push_back(tmp);
       }

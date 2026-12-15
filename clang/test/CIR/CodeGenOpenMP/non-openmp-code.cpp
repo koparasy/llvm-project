@@ -31,7 +31,7 @@ void scalar_ops(S *s, int v) {
 // CIR:   %[[G2:.*]] = cir.load{{.*}} %[[G_PTR]] : !cir.ptr<!s32i>, !s32i
 // CIR:   %[[INC:.*]] = cir.inc nsw %[[G2]] : !s32i
 // CIR:   cir.store{{.*}} %[[INC]], %[[G_PTR]] : !s32i, !cir.ptr<!s32i>
-// CIR:   %[[X:.*]] = cir.get_member %{{.*}}[0] {name = "x"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+// CIR:   %[[X:.*]] = cir.get_member inbounds nuw %{{.*}}[0] {name = "x"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
 // CIR:   cir.store{{.*}} %{{.*}}, %[[X]] : !s32i, !cir.ptr<!s32i>
 
 // LLVM: @[[G:_ZZ10scalar_opsP1SiE1g]] = internal global i32 0

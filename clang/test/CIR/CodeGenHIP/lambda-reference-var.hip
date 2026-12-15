@@ -149,7 +149,7 @@ void host_lambda_ref(int *out) {
 // HOST: store i32 %[[VAL]], ptr %[[CAP]]
 // CIR-DEV-LABEL: cir.func {{.*}} @_ZZ28dev_capture_host_ref_by_copyPiENKUlvE_clEv(
 // CIR-DEV-NOT:     cir.global_view<@global_host_var>
-// CIR-DEV:         %[[CAP:.*]] = cir.get_member %{{.*}}[1]
+// CIR-DEV:         %[[CAP:.*]] = cir.get_member inbounds nuw %{{.*}}[1]
 // CIR-DEV:         %[[VAL:.*]] = cir.load {{.*}}%[[CAP]] : !cir.ptr<!s32i>, !s32i
 // CIR-DEV:         cir.store {{.*}}%[[VAL]]
 // DEV-LABEL: define internal void @_ZZ28dev_capture_host_ref_by_copyPiENKUlvE_clEv(

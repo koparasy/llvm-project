@@ -322,9 +322,9 @@ const char *takeU2(union U2 u) { return u.v.p; }
 
 // CIR-LABEL: cir.func {{.*}} @takeU2(%arg0: !u64i loc({{[^)]+}}), %arg1: !u64i loc({{[^)]+}})) -> !cir.ptr<!s8i>
 // CIR:   %[[SLOT:.+]] = cir.alloca "coerce" align(16) : !cir.ptr<!rec_anon_struct>
-// CIR:   %[[LOP:.+]] = cir.get_member %[[SLOT]][0] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
+// CIR:   %[[LOP:.+]] = cir.get_member inbounds nuw %[[SLOT]][0] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
 // CIR:   cir.store %arg0, %[[LOP]] : !u64i, !cir.ptr<!u64i>
-// CIR:   %[[HIP:.+]] = cir.get_member %[[SLOT]][1] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
+// CIR:   %[[HIP:.+]] = cir.get_member inbounds nuw %[[SLOT]][1] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
 // CIR:   cir.store %arg1, %[[HIP]] : !u64i, !cir.ptr<!u64i>
 // CIR:   %[[VIEW:.+]] = cir.cast bitcast %[[SLOT]] : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!rec_U2>
 // CIR:   %[[U:.+]] = cir.alloca "u" align(16) init : !cir.ptr<!rec_U2>
@@ -377,9 +377,9 @@ const char *passU2(const union U2 *p) { return takeU2(*p); }
 // CIR:   %[[TMP:.+]] = cir.alloca "coerce" align(16) : !cir.ptr<!rec_U2>
 // CIR:   cir.copy %{{[^ ]+}} align(16) to %[[TMP]] align(16) : !cir.ptr<!rec_U2>
 // CIR:   %[[VIEW:.+]] = cir.cast bitcast %[[TMP]] : !cir.ptr<!rec_U2> -> !cir.ptr<!rec_anon_struct>
-// CIR:   %[[LOP:.+]] = cir.get_member %[[VIEW]][0] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
+// CIR:   %[[LOP:.+]] = cir.get_member inbounds nuw %[[VIEW]][0] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
 // CIR:   %[[LO:.+]] = cir.load %[[LOP]] : !cir.ptr<!u64i>, !u64i
-// CIR:   %[[HIP:.+]] = cir.get_member %[[VIEW]][1] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
+// CIR:   %[[HIP:.+]] = cir.get_member inbounds nuw %[[VIEW]][1] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
 // CIR:   %[[HI:.+]] = cir.load %[[HIP]] : !cir.ptr<!u64i>, !u64i
 // CIR:   cir.call @takeU2(%[[LO]], %[[HI]]) : (!u64i, !u64i) -> !cir.ptr<!s8i>
 
@@ -473,9 +473,9 @@ union VI passVI(const union VI *p) { return takeVI(*p); }
 // CIR:   %[[RETVAL:.+]] = cir.alloca "" align(16) return_slot : !cir.ptr<!rec_VI>
 // CIR:   cir.copy %{{[^ ]+}} align(16) to %[[TMP]] align(16) : !cir.ptr<!rec_VI>
 // CIR:   %[[VIEW:.+]] = cir.cast bitcast %[[TMP]] : !cir.ptr<!rec_VI> -> !cir.ptr<!rec_anon_struct1>
-// CIR:   %[[LOP:.+]] = cir.get_member %[[VIEW]][0] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!u64i>
+// CIR:   %[[LOP:.+]] = cir.get_member inbounds nuw %[[VIEW]][0] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!u64i>
 // CIR:   %[[LO:.+]] = cir.load %[[LOP]] : !cir.ptr<!u64i>, !u64i
-// CIR:   %[[HIP:.+]] = cir.get_member %[[VIEW]][1] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!cir.double>
+// CIR:   %[[HIP:.+]] = cir.get_member inbounds nuw %[[VIEW]][1] {name = ""} : !cir.ptr<!rec_anon_struct1> -> !cir.ptr<!cir.double>
 // CIR:   %[[HI:.+]] = cir.load %[[HIP]] : !cir.ptr<!cir.double>, !cir.double
 // CIR:   %[[RES:.+]] = cir.call @takeVI(%[[LO]], %[[HI]]) : (!u64i, !cir.double) -> !rec_anon_struct1
 // CIR:   cir.store %[[RES]], %[[RSLOT]] : !rec_anon_struct1, !cir.ptr<!rec_anon_struct1>
@@ -597,9 +597,9 @@ void passS16(struct S16 *p) {
 // CIR:   %[[S:.+]] = cir.alloca "s" align(4) init : !cir.ptr<!rec_S16>
 // CIR:   cir.copy %{{[^ ]+}} align(4) to %[[S]] align(4) : !cir.ptr<!rec_S16>
 // CIR:   %[[VIEW:.+]] = cir.cast bitcast %[[S]] : !cir.ptr<!rec_S16> -> !cir.ptr<!rec_anon_struct>
-// CIR:   %[[LOP:.+]] = cir.get_member %[[VIEW]][0] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
+// CIR:   %[[LOP:.+]] = cir.get_member inbounds nuw %[[VIEW]][0] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
 // CIR:   %[[LO:.+]] = cir.load align(4) %[[LOP]] : !cir.ptr<!u64i>, !u64i
-// CIR:   %[[HIP:.+]] = cir.get_member %[[VIEW]][1] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
+// CIR:   %[[HIP:.+]] = cir.get_member inbounds nuw %[[VIEW]][1] {name = ""} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
 // CIR:   %[[HI:.+]] = cir.load align(4) %[[HIP]] : !cir.ptr<!u64i>, !u64i
 // CIR:   cir.call @takeS16(%[[LO]], %[[HI]]) : (!u64i, !u64i) -> ()
 

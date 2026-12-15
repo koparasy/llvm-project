@@ -19,7 +19,7 @@ extern void a(const char *);
 
 // CIR-LABEL: cir.func {{.*}}@test_intel()
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_VENDOR:.*]] = cir.get_member %[[GET_MODEL]][0] {name = "__cpu_vendor"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_VENDOR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][0] {name = "__cpu_vendor"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_VENDOR:.*]] = cir.load {{.*}}%[[GET_VENDOR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<1> : !u32i
 // CIR: cir.cmp eq %[[LOAD_VENDOR]], %[[MASK]] : !u32i
@@ -31,7 +31,7 @@ TEST_CPU_IS(intel, "intel")
 
 // CIR-LABEL: cir.func {{.*}}@test_amd()
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_VENDOR:.*]] = cir.get_member %[[GET_MODEL]][0] {name = "__cpu_vendor"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_VENDOR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][0] {name = "__cpu_vendor"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_VENDOR:.*]] = cir.load {{.*}}%[[GET_VENDOR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<2> : !u32i
 // CIR: cir.cmp eq %[[LOAD_VENDOR]], %[[MASK]] : !u32i
@@ -43,7 +43,7 @@ TEST_CPU_IS(amd, "amd")
 
 // CIR-LABEL: cir.func {{.*}}@test_other()
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_VENDOR:.*]] = cir.get_member %[[GET_MODEL]][0] {name = "__cpu_vendor"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_VENDOR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][0] {name = "__cpu_vendor"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_VENDOR:.*]] = cir.load {{.*}}%[[GET_VENDOR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<5> : !u32i
 // CIR: cir.cmp eq %[[LOAD_VENDOR]], %[[MASK]] : !u32i

@@ -71,9 +71,9 @@ module attributes {
   // CHECK-NEXT:    %[[SLOT:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<!rec_SF>
   // CHECK-NEXT:    cir.copy %arg0 align(8) to %[[SLOT]] align(8) volatile : !cir.ptr<!rec_SF>
   // CHECK-NEXT:    %[[VIEW:.*]] = cir.cast bitcast %[[SLOT]] : !cir.ptr<!rec_SF> -> !cir.ptr<![[PAIR:rec_anon_struct[0-9]*]]>
-  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member %[[VIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!s64i>
+  // CHECK-NEXT:    %[[LOP:.*]] = cir.get_member inbounds nuw %[[VIEW]][0] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!s64i>
   // CHECK-NEXT:    %[[LO:.*]] = cir.load %[[LOP]] : !cir.ptr<!s64i>, !s64i
-  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member %[[VIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!s32i>
+  // CHECK-NEXT:    %[[HIP:.*]] = cir.get_member inbounds nuw %[[VIEW]][1] {name = ""} : !cir.ptr<![[PAIR]]> -> !cir.ptr<!s32i>
   // CHECK-NEXT:    %[[HI:.*]] = cir.load %[[HIP]] : !cir.ptr<!s32i>, !s32i
   // CHECK-NEXT:    cir.call @take_sf(%[[LO]], %[[HI]]) : (!s64i, !s32i) -> ()
 

@@ -81,9 +81,9 @@ cir.func @takes_two_long(%arg0: !rec_TwoLong)
 // CHECK:        %[[FSLOT:.*]] = cir.alloca "coerce"
 // CHECK-NOT:    cir.alloca "coerce"
 // Store each field block arg into the slot.
-// CHECK:        %[[P0:.*]] = cir.get_member %[[FSLOT]][0]
+// CHECK:        %[[P0:.*]] = cir.get_member inbounds nuw %[[FSLOT]][0]
 // CHECK:        cir.store %[[F0]], %[[P0]] : !s64i, !cir.ptr<!s64i>
-// CHECK:        %[[P1:.*]] = cir.get_member %[[FSLOT]][1]
+// CHECK:        %[[P1:.*]] = cir.get_member inbounds nuw %[[FSLOT]][1]
 // CHECK:        cir.store %[[F1]], %[[P1]] : !s64i, !cir.ptr<!s64i>
 // The spill of the parameter is a copy out of the slot viewed as TwoLong.
 // CHECK:        %[[TVIEW:.*]] = cir.cast bitcast %[[FSLOT]] : !cir.ptr<{{.*}}> -> !cir.ptr<!rec_TwoLong>
@@ -113,9 +113,9 @@ cir.func @caller_two_long() requires_call_conv_lowering attributes { test_classi
 // CHECK:        %[[S:.*]] = cir.alloca "s"
 // CHECK-NOT:    cir.alloca "coerce"
 // CHECK:        %[[CAST:.*]] = cir.cast bitcast %[[S]] : !cir.ptr<!rec_TwoLong> -> !cir.ptr<{{.*}}>
-// CHECK:        %[[P0:.*]] = cir.get_member %[[CAST]][0] {{.*}} -> !cir.ptr<!s64i>
+// CHECK:        %[[P0:.*]] = cir.get_member inbounds nuw %[[CAST]][0] {{.*}} -> !cir.ptr<!s64i>
 // CHECK:        %[[F0:.*]] = cir.load align(8) %[[P0]] : !cir.ptr<!s64i>, !s64i
-// CHECK:        %[[P1:.*]] = cir.get_member %[[CAST]][1] {{.*}} -> !cir.ptr<!s64i>
+// CHECK:        %[[P1:.*]] = cir.get_member inbounds nuw %[[CAST]][1] {{.*}} -> !cir.ptr<!s64i>
 // CHECK:        %[[F1:.*]] = cir.load align(8) %[[P1]] : !cir.ptr<!s64i>, !s64i
 // CHECK:        cir.call @takes_two_long(%[[F0]], %[[F1]]) : (!s64i, !s64i) -> ()
 
@@ -130,11 +130,11 @@ cir.func @takes_three_int(%arg0: !rec_ThreeInt)
 // CHECK:      cir.func{{.*}} @takes_three_int(%[[A:.*]]: !s32i, %[[B:.*]]: !s32i, %[[C:.*]]: !s32i)
 // CHECK:        cir.alloca "coerce"
 // CHECK-NOT:    cir.alloca "coerce"
-// CHECK:        %[[PA:.*]] = cir.get_member %{{.*}}[0]
+// CHECK:        %[[PA:.*]] = cir.get_member inbounds nuw %{{.*}}[0]
 // CHECK:        cir.store %[[A]], %[[PA]] : !s32i, !cir.ptr<!s32i>
-// CHECK:        %[[PB:.*]] = cir.get_member %{{.*}}[1]
+// CHECK:        %[[PB:.*]] = cir.get_member inbounds nuw %{{.*}}[1]
 // CHECK:        cir.store %[[B]], %[[PB]] : !s32i, !cir.ptr<!s32i>
-// CHECK:        %[[PC:.*]] = cir.get_member %{{.*}}[2]
+// CHECK:        %[[PC:.*]] = cir.get_member inbounds nuw %{{.*}}[2]
 // CHECK:        cir.store %[[C]], %[[PC]] : !s32i, !cir.ptr<!s32i>
 
 cir.func @caller_three_int() requires_call_conv_lowering attributes { test_classify = #passthrough } {
@@ -148,11 +148,11 @@ cir.func @caller_three_int() requires_call_conv_lowering attributes { test_class
 // CHECK:        %[[S:.*]] = cir.alloca "s"
 // CHECK-NOT:    cir.alloca "coerce"
 // CHECK:        %[[CAST:.*]] = cir.cast bitcast %[[S]] : !cir.ptr<!rec_ThreeInt> -> !cir.ptr<{{.*}}>
-// CHECK:        %[[P0:.*]] = cir.get_member %[[CAST]][0] {{.*}} -> !cir.ptr<!s32i>
+// CHECK:        %[[P0:.*]] = cir.get_member inbounds nuw %[[CAST]][0] {{.*}} -> !cir.ptr<!s32i>
 // CHECK:        %[[F0:.*]] = cir.load align(4) %[[P0]] : !cir.ptr<!s32i>, !s32i
-// CHECK:        %[[P1:.*]] = cir.get_member %[[CAST]][1] {{.*}} -> !cir.ptr<!s32i>
+// CHECK:        %[[P1:.*]] = cir.get_member inbounds nuw %[[CAST]][1] {{.*}} -> !cir.ptr<!s32i>
 // CHECK:        %[[F1:.*]] = cir.load align(4) %[[P1]] : !cir.ptr<!s32i>, !s32i
-// CHECK:        %[[P2:.*]] = cir.get_member %[[CAST]][2] {{.*}} -> !cir.ptr<!s32i>
+// CHECK:        %[[P2:.*]] = cir.get_member inbounds nuw %[[CAST]][2] {{.*}} -> !cir.ptr<!s32i>
 // CHECK:        %[[F2:.*]] = cir.load align(4) %[[P2]] : !cir.ptr<!s32i>, !s32i
 // CHECK:        cir.call @takes_three_int(%[[F0]], %[[F1]], %[[F2]]) : (!s32i, !s32i, !s32i) -> ()
 
@@ -168,9 +168,9 @@ cir.func @takes_dim3(%arg0: !rec_Dim3)
 // CHECK:      cir.func{{.*}} @takes_dim3(%[[D0:.*]]: !s64i, %[[D1:.*]]: !s32i)
 // CHECK:        cir.alloca "coerce"
 // CHECK-NOT:    cir.alloca "coerce"
-// CHECK:        %{{.*}} = cir.get_member %{{.*}}[0]
+// CHECK:        %{{.*}} = cir.get_member inbounds nuw %{{.*}}[0]
 // CHECK:        cir.store %[[D0]], %{{.*}} : !s64i
-// CHECK:        %{{.*}} = cir.get_member %{{.*}}[1]
+// CHECK:        %{{.*}} = cir.get_member inbounds nuw %{{.*}}[1]
 // CHECK:        cir.store %[[D1]], %{{.*}} : !s32i
 
 cir.func @caller_dim3() requires_call_conv_lowering attributes { test_classify = #passthrough } {
@@ -188,9 +188,9 @@ cir.func @caller_dim3() requires_call_conv_lowering attributes { test_classify =
 // CHECK:        %[[D:.*]] = cir.alloca "d"
 // CHECK:        %[[CAST:.*]] = cir.cast bitcast %[[COERCE]] : {{.*}} -> !cir.ptr<!rec_Dim3>
 // CHECK:        cir.copy %[[D]] align(4) to %[[CAST]] align(8) : !cir.ptr<!rec_Dim3>
-// CHECK:        %[[P0:.*]] = cir.get_member %[[COERCE]][0] {{.*}} -> !cir.ptr<!s64i>
+// CHECK:        %[[P0:.*]] = cir.get_member inbounds nuw %[[COERCE]][0] {{.*}} -> !cir.ptr<!s64i>
 // CHECK:        %[[E0:.*]] = cir.load %[[P0]] : !cir.ptr<!s64i>, !s64i
-// CHECK:        %[[P1:.*]] = cir.get_member %[[COERCE]][1] {{.*}} -> !cir.ptr<!s32i>
+// CHECK:        %[[P1:.*]] = cir.get_member inbounds nuw %[[COERCE]][1] {{.*}} -> !cir.ptr<!s32i>
 // CHECK:        %[[E1:.*]] = cir.load %[[P1]] : !cir.ptr<!s32i>, !s32i
 // CHECK:        cir.call @takes_dim3(%[[E0]], %[[E1]]) : (!s64i, !s32i) -> ()
 
@@ -226,9 +226,9 @@ cir.func @takes_self_flat(%arg0: !rec_coerced_two)
 // it with no bitcast -- the arg type already equals the coerced struct type,
 // so there is no back-coercion.
 // CHECK:        %[[SLOT:.*]] = cir.alloca "coerce"
-// CHECK:        %[[P0:.*]] = cir.get_member %[[SLOT]][0]
+// CHECK:        %[[P0:.*]] = cir.get_member inbounds nuw %[[SLOT]][0]
 // CHECK:        cir.store %[[A]], %[[P0]] : !s64i, !cir.ptr<!s64i>
-// CHECK:        %[[P1:.*]] = cir.get_member %[[SLOT]][1]
+// CHECK:        %[[P1:.*]] = cir.get_member inbounds nuw %[[SLOT]][1]
 // CHECK:        cir.store %[[B]], %[[P1]] : !s64i, !cir.ptr<!s64i>
 // CHECK:        %[[P:.*]] = cir.alloca "p"
 // CHECK:        cir.copy %[[SLOT]] align(8) to %[[P]] align(8) : !cir.ptr<!rec_anon_struct>
@@ -246,9 +246,9 @@ cir.func @caller_self_flat() requires_call_conv_lowering attributes { test_class
 // field is read with get_member + load straight from that alloca; the
 // whole-struct load is erased and there is no coerce-slot round-trip.
 // CHECK-NOT:    cir.alloca "coerce"
-// CHECK:        %[[P0:.*]] = cir.get_member %[[A]][0] {{.*}} -> !cir.ptr<!s64i>
+// CHECK:        %[[P0:.*]] = cir.get_member inbounds nuw %[[A]][0] {{.*}} -> !cir.ptr<!s64i>
 // CHECK:        %[[F0:.*]] = cir.load %[[P0]] : !cir.ptr<!s64i>, !s64i
-// CHECK:        %[[P1:.*]] = cir.get_member %[[A]][1] {{.*}} -> !cir.ptr<!s64i>
+// CHECK:        %[[P1:.*]] = cir.get_member inbounds nuw %[[A]][1] {{.*}} -> !cir.ptr<!s64i>
 // CHECK:        %[[F1:.*]] = cir.load %[[P1]] : !cir.ptr<!s64i>, !s64i
 // CHECK:        cir.call @takes_self_flat(%[[F0]], %[[F1]]) : (!s64i, !s64i) -> ()
 

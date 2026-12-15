@@ -167,10 +167,10 @@ module attributes {
   // CHECK-SAME:    -> !cir.int<s, 65, bitint>
   // CHECK-NEXT:    %[[VALSLOT:[0-9]+]] = cir.alloca "coerce" align(8)
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct>
-  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member %[[VALSLOT]][0]
+  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member inbounds nuw %[[VALSLOT]][0]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg0, %[[E0]] : !u64i, !cir.ptr<!u64i>
-  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member %[[VALSLOT]][1]
+  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member inbounds nuw %[[VALSLOT]][1]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg1, %[[E1]] : !u64i, !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[VALVIEW:[0-9]+]] = cir.cast bitcast %[[VALSLOT]]
@@ -201,10 +201,10 @@ module attributes {
   // CHECK-SAME:    -> !cir.int<u, 65, bitint>
   // CHECK-NEXT:    %[[VALSLOT:[0-9]+]] = cir.alloca "coerce" align(8)
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct>
-  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member %[[VALSLOT]][0]
+  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member inbounds nuw %[[VALSLOT]][0]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg0, %[[E0]] : !u64i, !cir.ptr<!u64i>
-  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member %[[VALSLOT]][1]
+  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member inbounds nuw %[[VALSLOT]][1]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg1, %[[E1]] : !u64i, !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[VALVIEW:[0-9]+]] = cir.cast bitcast %[[VALSLOT]]
@@ -235,10 +235,10 @@ module attributes {
   // CHECK-SAME:    -> !cir.int<s, 127, bitint>
   // CHECK-NEXT:    %[[VALSLOT:[0-9]+]] = cir.alloca "coerce" align(8)
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct>
-  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member %[[VALSLOT]][0]
+  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member inbounds nuw %[[VALSLOT]][0]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg0, %[[E0]] : !u64i, !cir.ptr<!u64i>
-  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member %[[VALSLOT]][1]
+  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member inbounds nuw %[[VALSLOT]][1]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg1, %[[E1]] : !u64i, !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[VALVIEW:[0-9]+]] = cir.cast bitcast %[[VALSLOT]]
@@ -317,10 +317,10 @@ module attributes {
   // CHECK-SAME:    -> !cir.int<s, 65, bitint>
   // CHECK-NEXT:    %[[INSLOT:[0-9]+]] = cir.alloca "coerce" align(8)
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct>
-  // CHECK-NEXT:    %[[I0:[0-9]+]] = cir.get_member %[[INSLOT]][0]
+  // CHECK-NEXT:    %[[I0:[0-9]+]] = cir.get_member inbounds nuw %[[INSLOT]][0]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg0, %[[I0]] : !u64i, !cir.ptr<!u64i>
-  // CHECK-NEXT:    %[[I1:[0-9]+]] = cir.get_member %[[INSLOT]][1]
+  // CHECK-NEXT:    %[[I1:[0-9]+]] = cir.get_member inbounds nuw %[[INSLOT]][1]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg1, %[[I1]] : !u64i, !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[INVIEW:[0-9]+]] = cir.cast bitcast %[[INSLOT]]
@@ -333,10 +333,10 @@ module attributes {
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!cir.int<s, 65, bitint>>
   // CHECK-NEXT:    cir.store %[[VAL]], %[[ARGVIEW]]
   // CHECK-SAME:      : !cir.int<s, 65, bitint>, !cir.ptr<!cir.int<s, 65, bitint>>
-  // CHECK-NEXT:    %[[A0P:[0-9]+]] = cir.get_member %[[ARGSLOT]][0]
+  // CHECK-NEXT:    %[[A0P:[0-9]+]] = cir.get_member inbounds nuw %[[ARGSLOT]][0]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[A0:[0-9]+]] = cir.load %[[A0P]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[A1P:[0-9]+]] = cir.get_member %[[ARGSLOT]][1]
+  // CHECK-NEXT:    %[[A1P:[0-9]+]] = cir.get_member inbounds nuw %[[ARGSLOT]][1]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[A1:[0-9]+]] = cir.load %[[A1P]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NEXT:    %[[RES:[0-9]+]] = cir.call @ret_b65(%[[A0]], %[[A1]])
@@ -375,10 +375,10 @@ module attributes {
   // CHECK-SAME:      : !cir.ptr<!cir.int<s, 33, bitint>>, !cir.int<s, 33, bitint>
   // CHECK-NEXT:    %[[P65SLOT:[0-9]+]] = cir.alloca "coerce" align(8)
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct>
-  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member %[[P65SLOT]][0]
+  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member inbounds nuw %[[P65SLOT]][0]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg1, %[[E0]] : !u64i, !cir.ptr<!u64i>
-  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member %[[P65SLOT]][1]
+  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member inbounds nuw %[[P65SLOT]][1]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg2, %[[E1]] : !u64i, !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[P65VIEW:[0-9]+]] = cir.cast bitcast %[[P65SLOT]]
@@ -426,10 +426,10 @@ module attributes {
   // CHECK-SAME:      : !cir.ptr<!cir.int<s, 33, bitint>>, !cir.int<s, 33, bitint>
   // CHECK-NEXT:    %[[V65SLOT:[0-9]+]] = cir.alloca "coerce" align(8)
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct>
-  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member %[[V65SLOT]][0]
+  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member inbounds nuw %[[V65SLOT]][0]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg1, %[[E0]] : !u64i, !cir.ptr<!u64i>
-  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member %[[V65SLOT]][1]
+  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member inbounds nuw %[[V65SLOT]][1]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg2, %[[E1]] : !u64i, !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[V65VIEW:[0-9]+]] = cir.cast bitcast %[[V65SLOT]]
@@ -443,10 +443,10 @@ module attributes {
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!cir.int<s, 65, bitint>>
   // CHECK-NEXT:    cir.store %[[V65]], %[[PAIRVIEW]]
   // CHECK-SAME:      : !cir.int<s, 65, bitint>, !cir.ptr<!cir.int<s, 65, bitint>>
-  // CHECK-NEXT:    %[[A1P:[0-9]+]] = cir.get_member %[[PAIRSLOT]][0]
+  // CHECK-NEXT:    %[[A1P:[0-9]+]] = cir.get_member inbounds nuw %[[PAIRSLOT]][0]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[A1:[0-9]+]] = cir.load %[[A1P]] : !cir.ptr<!u64i>, !u64i
-  // CHECK-NEXT:    %[[A2P:[0-9]+]] = cir.get_member %[[PAIRSLOT]][1]
+  // CHECK-NEXT:    %[[A2P:[0-9]+]] = cir.get_member inbounds nuw %[[PAIRSLOT]][1]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    %[[A2:[0-9]+]] = cir.load %[[A2P]] : !cir.ptr<!u64i>, !u64i
   // CHECK-NEXT:    %[[W33VIEW:[0-9]+]] = cir.cast bitcast %[[W33SLOT]]
@@ -545,10 +545,10 @@ module attributes {
   // CHECK-LABEL: cir.func{{.*}} @take_p(%arg0: !u64i, %arg1: !u64i)
   // CHECK-NEXT:    %[[VALSLOT:[0-9]+]] = cir.alloca "coerce" align(8)
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct>
-  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member %[[VALSLOT]][0]
+  // CHECK-NEXT:    %[[E0:[0-9]+]] = cir.get_member inbounds nuw %[[VALSLOT]][0]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg0, %[[E0]] : !u64i, !cir.ptr<!u64i>
-  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member %[[VALSLOT]][1]
+  // CHECK-NEXT:    %[[E1:[0-9]+]] = cir.get_member inbounds nuw %[[VALSLOT]][1]
   // CHECK-SAME:      : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!u64i>
   // CHECK-NEXT:    cir.store %arg1, %[[E1]] : !u64i, !cir.ptr<!u64i>
   // CHECK-NEXT:    %{{[0-9]+}} = cir.cast bitcast %[[VALSLOT]]

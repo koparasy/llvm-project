@@ -150,7 +150,7 @@ UPadded ret_union_padded(int b) {
 
 // CIR: cir.func {{.*}}@ret_union_padded(%arg0: !s32i {llvm.noundef}{{.*}}) -> ![[I64PTR]]
 // CIR:   %[[U:.+]] = cir.alloca "" align(8) return_slot : !cir.ptr<!rec_UPadded>
-// CIR:   %[[P:.+]] = cir.get_member %{{.+}}[2] {name = "p"} : !cir.ptr<!rec_IntIntPtr> -> !cir.ptr<!cir.ptr<!void>>
+// CIR:   %[[P:.+]] = cir.get_member inbounds nuw %{{.+}}[2] {name = "p"} : !cir.ptr<!rec_IntIntPtr> -> !cir.ptr<!cir.ptr<!void>>
 // CIR-NEXT:   cir.store align(8) %{{.+}}, %[[P]] : !cir.ptr<!void>, !cir.ptr<!cir.ptr<!void>>
 // CIR-NEXT:   %[[VIEW:.+]] = cir.cast bitcast %[[U]] : !cir.ptr<!rec_UPadded> -> !cir.ptr<![[I64PTR]]>
 // CIR-NEXT:   %[[RET:.+]] = cir.load align(8) %[[VIEW]] : !cir.ptr<![[I64PTR]]>, ![[I64PTR]]

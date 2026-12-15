@@ -41,7 +41,7 @@ module attributes {
     %0 = cir.call @returns_pair() : () -> !rec_Pair
     %1 = cir.alloca "r" align(4) : !cir.ptr<!rec_Pair>
     cir.store %0, %1 : !rec_Pair, !cir.ptr<!rec_Pair>
-    %2 = cir.get_member %1[0] {name = "first"} : !cir.ptr<!rec_Pair> -> !cir.ptr<!s32i>
+    %2 = cir.get_member inbounds nuw %1[0] {name = "first"} : !cir.ptr<!rec_Pair> -> !cir.ptr<!s32i>
     %3 = cir.load %2 : !cir.ptr<!s32i>, !s32i
     cir.return %3 : !s32i
   }
@@ -53,6 +53,6 @@ module attributes {
   // CHECK:        %[[RCAST:.*]] = cir.cast bitcast %{{.*}} : !cir.ptr<!s64i> -> !cir.ptr<!rec_Pair>
   // CHECK:        %[[R:.*]] = cir.alloca "r" {{.*}} : !cir.ptr<!rec_Pair>
   // CHECK:        cir.copy %[[RCAST]] align(8) to %[[R]] align(4) : !cir.ptr<!rec_Pair>
-  // CHECK:        %[[MEMBER:.*]] = cir.get_member %{{.*}}[0] {name = "first"} : !cir.ptr<!rec_Pair> -> !cir.ptr<!s32i>
+  // CHECK:        %[[MEMBER:.*]] = cir.get_member inbounds nuw %{{.*}}[0] {name = "first"} : !cir.ptr<!rec_Pair> -> !cir.ptr<!s32i>
 
 }

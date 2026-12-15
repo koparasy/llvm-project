@@ -259,7 +259,7 @@ public:
 
           Address valueAddr = cgf.getBuilder().createGetMember(
               loc, valueDest.getAddress(), "value_addr", 0,
-              cgf.cgm.getDataLayout());
+              cgf.cgm.getDataLayout(), cir::PtrOffsetFlags::InBoundsNUW);
 
           assert(!cir::MissingFeatures::aggValueSlotGC());
           valueDest = AggValueSlot::forAddr(
@@ -279,7 +279,7 @@ public:
 
       Address valueAddr = cgf.getBuilder().createGetMember(
           loc, atomicSlot.getAddress(), "value_addr", 0,
-          cgf.cgm.getDataLayout());
+          cgf.cgm.getDataLayout(), cir::PtrOffsetFlags::InBoundsNUW);
       RValue rvalue = RValue::getAggregate(valueAddr, atomicSlot.isVolatile());
       return emitFinalDestCopy(valueType, rvalue);
     }

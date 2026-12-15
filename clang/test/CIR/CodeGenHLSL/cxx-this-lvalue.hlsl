@@ -25,7 +25,7 @@ export int testGet() {
 // CIR-LABEL: cir.func {{.*}} @_ZN1S4getAEv
 // CIR:   %[[THIS_ADDR:.*]] = cir.alloca "this" {{.*}} : !cir.ptr<!cir.ptr<!rec_S>>
 // CIR:   %[[THIS:.*]] = cir.load %[[THIS_ADDR]] : !cir.ptr<!cir.ptr<!rec_S>>, !cir.ptr<!rec_S>
-// CIR:   %[[MEMBER:.*]] = cir.get_member %[[THIS]][0] {name = "a"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+// CIR:   %[[MEMBER:.*]] = cir.get_member inbounds nuw %[[THIS]][0] {name = "a"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
 // CIR:   %[[VAL:.*]] = cir.load {{.*}} %[[MEMBER]] : !cir.ptr<!s32i>, !s32i
 // CIR:   cir.store %[[VAL]], %[[RETVAL:.*]] : !s32i, !cir.ptr<!s32i>
 // CIR:   cir.return {{.*}} : !s32i
@@ -47,7 +47,7 @@ export void testSet(int v) {
 // CIR-LABEL: cir.func {{.*}} @_ZN1S4setAEi
 // CIR:   %[[THIS_ADDR:.*]] = cir.alloca "this" {{.*}} : !cir.ptr<!cir.ptr<!rec_S>>
 // CIR:   %[[THIS:.*]] = cir.load %[[THIS_ADDR]] : !cir.ptr<!cir.ptr<!rec_S>>, !cir.ptr<!rec_S>
-// CIR:   %[[MEMBER:.*]] = cir.get_member %[[THIS]][0] {name = "a"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
+// CIR:   %[[MEMBER:.*]] = cir.get_member inbounds nuw %[[THIS]][0] {name = "a"} : !cir.ptr<!rec_S> -> !cir.ptr<!s32i>
 // CIR:   cir.store align(1) {{.*}}, %[[MEMBER]] : !s32i, !cir.ptr<!s32i>
 // CIR:   cir.return
 

@@ -131,9 +131,10 @@ public:
     assert(lvalue.isSimple());
     Address addr = getAtomicAddress();
     if (hasPadding())
-      addr = cgf.getBuilder().createGetMember(loc, addr, /*name=*/"value",
-                                              /*index=*/0,
-                                              cgf.cgm.getDataLayout());
+      addr =
+          cgf.getBuilder().createGetMember(loc, addr, /*name=*/"value",
+                                           /*index=*/0, cgf.cgm.getDataLayout(),
+                                           cir::PtrOffsetFlags::InBoundsNUW);
 
     return LValue::makeAddr(addr, getValueType(), lvalue.getBaseInfo(),
                             lvalue.getTBAAInfo());

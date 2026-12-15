@@ -18,7 +18,7 @@ struct O { [[no_unique_address]] B b; char d; };
 int field(AS1 S *s) { return s->a; }
 
 // CIR-LABEL: cir.func {{.*}}@_Z5fieldPU3AS11S
-// CIR: cir.get_member %{{.*}}[0] {name = "a"} : !cir.ptr<!rec_S, target_address_space(1)> -> !cir.ptr<!s32i, target_address_space(1)>
+// CIR: cir.get_member inbounds nuw %{{.*}}[0] {name = "a"} : !cir.ptr<!rec_S, target_address_space(1)> -> !cir.ptr<!s32i, target_address_space(1)>
 
 // LLVM-LABEL: define {{.*}}@_Z5fieldPU3AS11S
 // LLVM: %[[A:.*]] = getelementptr inbounds nuw i8, ptr addrspace(1) %{{.*}}, i64 0
@@ -31,7 +31,7 @@ int field(AS1 S *s) { return s->a; }
 void bitfield(AS1 S *s) { s->b = 2; }
 
 // CIR-LABEL: cir.func {{.*}}@_Z8bitfieldPU3AS11S
-// CIR: cir.get_member %{{.*}}[1] {name = "b"} : !cir.ptr<!rec_S, target_address_space(1)> -> !cir.ptr<!u8i, target_address_space(1)>
+// CIR: cir.get_member inbounds nuw %{{.*}}[1] {name = "b"} : !cir.ptr<!rec_S, target_address_space(1)> -> !cir.ptr<!u8i, target_address_space(1)>
 
 // LLVM-LABEL: define {{.*}}@_Z8bitfieldPU3AS11S
 // LLVM: %[[B:.*]] = getelementptr inbounds nuw i8, ptr addrspace(1) %{{.*}}, i64 4
@@ -44,7 +44,7 @@ void bitfield(AS1 S *s) { s->b = 2; }
 float union_member(AS1 U *u) { return u->f; }
 
 // CIR-LABEL: cir.func {{.*}}@_Z12union_memberPU3AS11U
-// CIR: cir.get_member %{{.*}}[1] {name = "f"} : !cir.ptr<!rec_U, target_address_space(1)> -> !cir.ptr<!cir.float, target_address_space(1)>
+// CIR: cir.get_member inbounds nuw %{{.*}}[1] {name = "f"} : !cir.ptr<!rec_U, target_address_space(1)> -> !cir.ptr<!cir.float, target_address_space(1)>
 
 // LLVM-LABEL: define {{.*}}@_Z12union_memberPU3AS11U
 // LLVM: %[[U:.*]] = load ptr addrspace(1), ptr
@@ -57,7 +57,7 @@ float union_member(AS1 U *u) { return u->f; }
 int overlapping(AS1 O *o) { return o->b.i; }
 
 // CIR-LABEL: cir.func {{.*}}@_Z11overlappingPU3AS11O
-// CIR: %[[BASE:.*]] = cir.get_member %{{.*}}[0] {name = "b"} : !cir.ptr<!rec_O, target_address_space(1)> -> !cir.ptr<!rec_B2Ebase, target_address_space(1)>
+// CIR: %[[BASE:.*]] = cir.get_member inbounds nuw %{{.*}}[0] {name = "b"} : !cir.ptr<!rec_O, target_address_space(1)> -> !cir.ptr<!rec_B2Ebase, target_address_space(1)>
 // CIR: cir.cast bitcast %[[BASE]] : !cir.ptr<!rec_B2Ebase, target_address_space(1)> -> !cir.ptr<!rec_B, target_address_space(1)>
 
 // LLVM-LABEL: define {{.*}}@_Z11overlappingPU3AS11O

@@ -44,7 +44,7 @@ void init_mostly_zero(int v) { Big b = {v}; }
 // CIR-NEXT:    %[[ZERO:.*]] = cir.const #cir.int<0> : !u8i
 // CIR-NEXT:    %[[SIZE:.*]] = cir.const #cir.int<272> : !u64i
 // CIR-NEXT:    cir.libc.memset %[[SIZE]] bytes at %[[VOID]] align(8) to %[[ZERO]]
-// CIR-NEXT:    %[[A:.*]] = cir.get_member %[[B]][0] {name = "a"}
+// CIR-NEXT:    %[[A:.*]] = cir.get_member inbounds nuw %[[B]][0] {name = "a"}
 // CIR-NEXT:    %[[V:.*]] = cir.load {{.*}} : !cir.ptr<!s32i>, !s32i
 // CIR-NEXT:    cir.store {{.*}} %[[V]], %[[A]]
 // CIR-NOT:     cir.store
@@ -65,7 +65,7 @@ void init_small(long v) { Small s = {v}; }
 
 // CIR-LABEL: cir.func {{.*}} @_Z10init_smalll
 // CIR-NOT:     cir.libc.memset
-// CIR:         %[[Y:.*]] = cir.get_member %{{.*}}[1] {name = "y"}
+// CIR:         %[[Y:.*]] = cir.get_member inbounds nuw %{{.*}}[1] {name = "y"}
 // CIR-NEXT:    %[[ZERO:.*]] = cir.const #cir.int<0> : !s64i
 // CIR-NEXT:    cir.store {{.*}} %[[ZERO]], %[[Y]]
 // CIR:         cir.return

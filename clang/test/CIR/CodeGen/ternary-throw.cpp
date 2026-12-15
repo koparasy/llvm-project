@@ -227,7 +227,7 @@ int test_agg_cond_throw_false(bool flag, struct s6 a1, struct s6 a2) {
 // CIR:   cir.throw %[[EXC]] : !cir.ptr<!s32i>, @_ZTIi
 // CIR:   cir.unreachable
 // CIR: }) : (!cir.bool) -> !cir.ptr<!rec_s6>
-// CIR: %[[F0:.*]] = cir.get_member %[[COND_RES]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
+// CIR: %[[F0:.*]] = cir.get_member inbounds nuw %[[COND_RES]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
 // CIR: %[[LOAD:.*]] = cir.load{{.*}} %[[F0]] : !cir.ptr<!s32i>, !s32i
 // CIR: cir.return %{{.*}} : !s32i
 
@@ -290,7 +290,7 @@ int test_agg_cond_throw_true(bool flag, struct s6 a1, struct s6 a2) {
 // CIR: }, false {
 // CIR:   cir.yield %[[A1]] : !cir.ptr<!rec_s6>
 // CIR: }) : (!cir.bool) -> !cir.ptr<!rec_s6>
-// CIR: %[[F0:.*]] = cir.get_member %[[COND_RES]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
+// CIR: %[[F0:.*]] = cir.get_member inbounds nuw %[[COND_RES]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
 // CIR: %[[LOAD:.*]] = cir.load{{.*}} %[[F0]] : !cir.ptr<!s32i>, !s32i
 // CIR: cir.return %{{.*}} : !s32i
 
@@ -344,7 +344,7 @@ const int test_agg_cond_const_true_throw_false(struct s6 a1, struct s6 a2) {
 // CIR: %[[A2:.*]] = cir.alloca "a2" {{.*}} init : !cir.ptr<!rec_s6>
 // CIR-NOT: cir.ternary
 // CIR-NOT: cir.throw
-// CIR: %[[F0:.*]] = cir.get_member %[[A1]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
+// CIR: %[[F0:.*]] = cir.get_member inbounds nuw %[[A1]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
 // CIR: %[[LOAD:.*]] = cir.load{{.*}} %[[F0]] : !cir.ptr<!s32i>, !s32i
 // CIR: cir.return %{{.*}} : !s32i
 
@@ -385,7 +385,7 @@ const int test_agg_cond_const_true_throw_true(struct s6 a1, struct s6 a2) {
 // CIR: cir.unreachable
 // CIR: ^[[NO_PRED:.*]]:
 // CIR: %[[NULL_REC:.*]] = cir.const #cir.ptr<null> : !cir.ptr<!rec_s6>
-// CIR: %[[F0:.*]] = cir.get_member %[[NULL_REC]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
+// CIR: %[[F0:.*]] = cir.get_member inbounds nuw %[[NULL_REC]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
 // CIR: %[[LOAD:.*]] = cir.load{{.*}} %[[F0]] : !cir.ptr<!s32i>, !s32i
 // CIR: cir.return %{{.*}} : !s32i
 
@@ -425,7 +425,7 @@ const int test_agg_cond_const_false_throw_false(struct s6 a1, struct s6 a2) {
 // CIR: cir.unreachable
 // CIR: ^[[NO_PRED:.*]]:
 // CIR: %[[NULL_REC:.*]] = cir.const #cir.ptr<null> : !cir.ptr<!rec_s6>
-// CIR: %[[F0:.*]] = cir.get_member %[[NULL_REC]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
+// CIR: %[[F0:.*]] = cir.get_member inbounds nuw %[[NULL_REC]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
 // CIR: %[[LOAD:.*]] = cir.load{{.*}} %[[F0]] : !cir.ptr<!s32i>, !s32i
 // CIR: cir.return %{{.*}} : !s32i
 
@@ -460,7 +460,7 @@ const int test_agg_cond_const_false_throw_true(struct s6 a1, struct s6 a2) {
 // CIR: %[[A2:.*]] = cir.alloca "a2" {{.*}} init : !cir.ptr<!rec_s6>
 // CIR-NOT: cir.ternary
 // CIR-NOT: cir.throw
-// CIR: %[[F0:.*]] = cir.get_member %[[A1]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
+// CIR: %[[F0:.*]] = cir.get_member inbounds nuw %[[A1]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
 // CIR: %[[LOAD:.*]] = cir.load{{.*}} %[[F0]] : !cir.ptr<!s32i>, !s32i
 // CIR: cir.return %{{.*}} : !s32i
 
@@ -507,10 +507,10 @@ void test_agg_throw_true(bool flag) {
 // CIR:     cir.throw %[[EXC]] : !cir.ptr<!s32i>, @_ZTIi
 // CIR:     cir.unreachable
 // CIR-NEXT:   } else {
-// CIR:     %[[X:.*]] = cir.get_member %[[A]][0] {name = "x"} : !cir.ptr<!rec_Agg> -> !cir.ptr<!s32i>
+// CIR:     %[[X:.*]] = cir.get_member inbounds nuw %[[A]][0] {name = "x"} : !cir.ptr<!rec_Agg> -> !cir.ptr<!s32i>
 // CIR:     %[[ONE:.*]] = cir.const #cir.int<1> : !s32i
 // CIR:     cir.store{{.*}} %[[ONE]], %[[X]] : !s32i, !cir.ptr<!s32i>
-// CIR:     %[[Y:.*]] = cir.get_member %[[A]][1] {name = "y"} : !cir.ptr<!rec_Agg> -> !cir.ptr<!s32i>
+// CIR:     %[[Y:.*]] = cir.get_member inbounds nuw %[[A]][1] {name = "y"} : !cir.ptr<!rec_Agg> -> !cir.ptr<!s32i>
 // CIR:     %[[TWO:.*]] = cir.const #cir.int<2> : !s32i
 // CIR:     cir.store{{.*}} %[[TWO]], %[[Y]] : !s32i, !cir.ptr<!s32i>
 // CIR:   }
@@ -563,10 +563,10 @@ void test_agg_throw_false(bool flag) {
 // CIR:   %[[A:.*]] = cir.alloca "a"
 // CIR:   %[[FLAG_VAL:.*]] = cir.load{{.*}} %[[FLAG]] : !cir.ptr<!cir.bool>, !cir.bool
 // CIR:   cir.if %[[FLAG_VAL]] {
-// CIR:     %[[X:.*]] = cir.get_member %[[A]][0] {name = "x"} : !cir.ptr<!rec_Agg> -> !cir.ptr<!s32i>
+// CIR:     %[[X:.*]] = cir.get_member inbounds nuw %[[A]][0] {name = "x"} : !cir.ptr<!rec_Agg> -> !cir.ptr<!s32i>
 // CIR:     %[[ONE:.*]] = cir.const #cir.int<1> : !s32i
 // CIR:     cir.store{{.*}} %[[ONE]], %[[X]] : !s32i, !cir.ptr<!s32i>
-// CIR:     %[[Y:.*]] = cir.get_member %[[A]][1] {name = "y"} : !cir.ptr<!rec_Agg> -> !cir.ptr<!s32i>
+// CIR:     %[[Y:.*]] = cir.get_member inbounds nuw %[[A]][1] {name = "y"} : !cir.ptr<!rec_Agg> -> !cir.ptr<!s32i>
 // CIR:     %[[TWO:.*]] = cir.const #cir.int<2> : !s32i
 // CIR:     cir.store{{.*}} %[[TWO]], %[[Y]] : !s32i, !cir.ptr<!s32i>
 // CIR:   } else {
@@ -792,7 +792,7 @@ int &test_member_cond_throw(bool c, struct s6 *p) {
 // CIR:   %[[P_ADDR:.*]] = cir.alloca "p" {{.*}} : !cir.ptr<!cir.ptr<!rec_s6>>
 // CIR:   %[[RES:.*]] = cir.ternary(%{{.*}}, true {
 // CIR:     %[[P:.*]] = cir.load{{.*}} %[[P_ADDR]] : !cir.ptr<!cir.ptr<!rec_s6>>, !cir.ptr<!rec_s6>
-// CIR:     %[[F0:.*]] = cir.get_member %[[P]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
+// CIR:     %[[F0:.*]] = cir.get_member inbounds nuw %[[P]][0] {name = "f0"} : !cir.ptr<!rec_s6> -> !cir.ptr<!s32i>
 // CIR:     cir.yield %[[F0]] : !cir.ptr<!s32i>
 // CIR-NEXT:   }, false {
 // CIR:     cir.throw {{.*}} @_ZTIi
@@ -840,17 +840,17 @@ void test_agg_init_normal(bool c) {
 // CIR:   %[[A:.*]] = cir.alloca "a" {{.*}} init : !cir.ptr<!rec_Agg>
 // CIR:   %[[C_VAL:.*]] = cir.load{{.*}} %[[C]] : !cir.ptr<!cir.bool>, !cir.bool
 // CIR:   cir.if %[[C_VAL]] {
-// CIR:     %[[X:.*]] = cir.get_member %[[A]][0] {name = "x"}
+// CIR:     %[[X:.*]] = cir.get_member inbounds nuw %[[A]][0] {name = "x"}
 // CIR:     %[[ONE:.*]] = cir.const #cir.int<1> : !s32i
 // CIR:     cir.store{{.*}} %[[ONE]], %[[X]]
-// CIR:     %[[Y:.*]] = cir.get_member %[[A]][1] {name = "y"}
+// CIR:     %[[Y:.*]] = cir.get_member inbounds nuw %[[A]][1] {name = "y"}
 // CIR:     %[[TWO:.*]] = cir.const #cir.int<2> : !s32i
 // CIR:     cir.store{{.*}} %[[TWO]], %[[Y]]
 // CIR-NEXT:   } else {
-// CIR:     %[[X2:.*]] = cir.get_member %[[A]][0] {name = "x"}
+// CIR:     %[[X2:.*]] = cir.get_member inbounds nuw %[[A]][0] {name = "x"}
 // CIR:     %[[THREE:.*]] = cir.const #cir.int<3> : !s32i
 // CIR:     cir.store{{.*}} %[[THREE]], %[[X2]]
-// CIR:     %[[Y2:.*]] = cir.get_member %[[A]][1] {name = "y"}
+// CIR:     %[[Y2:.*]] = cir.get_member inbounds nuw %[[A]][1] {name = "y"}
 // CIR:     %[[FOUR:.*]] = cir.const #cir.int<4> : !s32i
 // CIR:     cir.store{{.*}} %[[FOUR]], %[[Y2]]
 // CIR-NEXT:   }
@@ -885,8 +885,8 @@ void test_agg_assign_throw(bool c, Agg &a) {
 // CIR:     cir.throw %[[EXC]] : !cir.ptr<!s32i>, @_ZTIi
 // CIR:     cir.unreachable
 // CIR-NEXT:   } else {
-// CIR:     cir.get_member %[[TMP]][0] {name = "x"}
-// CIR:     cir.get_member %[[TMP]][1] {name = "y"}
+// CIR:     cir.get_member inbounds nuw %[[TMP]][0] {name = "x"}
+// CIR:     cir.get_member inbounds nuw %[[TMP]][1] {name = "y"}
 // CIR:   }
 // CIR:   %[[A_VAL:.*]] = cir.load %[[A_REF]]
 // CIR:   cir.call @_ZN3AggaSEOS_(%[[A_VAL]], %[[TMP]])
@@ -932,12 +932,12 @@ void test_agg_nested_throw(bool c1, bool c2) {
 // CIR:       cir.throw %[[EXC]] : !cir.ptr<!s32i>, @_ZTIi
 // CIR:       cir.unreachable
 // CIR-NEXT:     } else {
-// CIR:       cir.get_member %[[A]][0] {name = "x"}
-// CIR:       cir.get_member %[[A]][1] {name = "y"}
+// CIR:       cir.get_member inbounds nuw %[[A]][0] {name = "x"}
+// CIR:       cir.get_member inbounds nuw %[[A]][1] {name = "y"}
 // CIR:     }
 // CIR:   } else {
-// CIR:     cir.get_member %[[A]][0] {name = "x"}
-// CIR:     cir.get_member %[[A]][1] {name = "y"}
+// CIR:     cir.get_member inbounds nuw %[[A]][0] {name = "x"}
+// CIR:     cir.get_member inbounds nuw %[[A]][1] {name = "y"}
 // CIR:   }
 // CIR:   cir.return
 
@@ -967,8 +967,8 @@ void test_agg_arg_throw(bool c) {
 // CIR:     cir.throw %[[EXC]] : !cir.ptr<!s32i>, @_ZTIi
 // CIR:     cir.unreachable
 // CIR-NEXT:   } else {
-// CIR:     cir.get_member %[[TMP]][0] {name = "x"}
-// CIR:     cir.get_member %[[TMP]][1] {name = "y"}
+// CIR:     cir.get_member inbounds nuw %[[TMP]][0] {name = "x"}
+// CIR:     cir.get_member inbounds nuw %[[TMP]][1] {name = "y"}
 // CIR:   }
 // CIR:   %[[TMP_PTR:.*]] = cir.cast bitcast %[[TMP]] : !cir.ptr<!rec_Agg> -> !cir.ptr<!u64i>
 // CIR:   %[[ARG:.*]] = cir.load align(4) %[[TMP_PTR]] : !cir.ptr<!u64i>, !u64i

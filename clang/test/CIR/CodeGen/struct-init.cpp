@@ -111,10 +111,10 @@ void init_var(int a, int b) {
 // CIR:   %[[S:.*]] = cir.alloca "s" {{.*}} init : !cir.ptr<!rec_S>
 // CIR:   cir.store{{.*}} %[[A_ARG]], %[[A_PTR]]
 // CIR:   cir.store{{.*}} %[[B_ARG]], %[[B_PTR]]
-// CIR:   %[[S_A:.*]] = cir.get_member %[[S]][0] {name = "a"}
+// CIR:   %[[S_A:.*]] = cir.get_member inbounds nuw %[[S]][0] {name = "a"}
 // CIR:   %[[A:.*]] = cir.load{{.*}} %[[A_PTR]]
 // CIR:   cir.store{{.*}} %[[A]], %[[S_A]]
-// CIR:   %[[S_B:.*]] = cir.get_member %[[S]][1] {name = "b"}
+// CIR:   %[[S_B:.*]] = cir.get_member inbounds nuw %[[S]][1] {name = "b"}
 // CIR:   %[[B:.*]] = cir.load{{.*}} %[[B_PTR]]
 // CIR:   cir.store{{.*}} %[[B]], %[[S_B]]
 // CIR:   cir.return
@@ -161,17 +161,17 @@ void init_expr(int a, int b, int c) {
 // CIR:   cir.store{{.*}} %[[A_ARG]], %[[A_PTR]]
 // CIR:   cir.store{{.*}} %[[B_ARG]], %[[B_PTR]]
 // CIR:   cir.store{{.*}} %[[C_ARG]], %[[C_PTR]]
-// CIR:   %[[S_A:.*]] = cir.get_member %[[S]][0] {name = "a"}
+// CIR:   %[[S_A:.*]] = cir.get_member inbounds nuw %[[S]][0] {name = "a"}
 // CIR:   %[[A:.*]] = cir.load{{.*}} %[[A_PTR]]
 // CIR:   %[[ONE:.*]] = cir.const #cir.int<1>
 // CIR:   %[[A_PLUS_ONE:.*]] = cir.add nsw %[[A]], %[[ONE]]
 // CIR:   cir.store{{.*}} %[[A_PLUS_ONE]], %[[S_A]]
-// CIR:   %[[S_B:.*]] = cir.get_member %[[S]][1] {name = "b"}
+// CIR:   %[[S_B:.*]] = cir.get_member inbounds nuw %[[S]][1] {name = "b"}
 // CIR:   %[[B:.*]] = cir.load{{.*}} %[[B_PTR]]
 // CIR:   %[[TWO:.*]] = cir.const #cir.int<2>
 // CIR:   %[[B_PLUS_TWO:.*]] = cir.add nsw %[[B]], %[[TWO]] : !s32i
 // CIR:   cir.store{{.*}} %[[B_PLUS_TWO]], %[[S_B]]
-// CIR:   %[[S_C:.*]] = cir.get_member %[[S]][2] {name = "c"}
+// CIR:   %[[S_C:.*]] = cir.get_member inbounds nuw %[[S]][2] {name = "c"}
 // CIR:   %[[C:.*]] = cir.load{{.*}} %[[C_PTR]]
 // CIR:   %[[THREE:.*]] = cir.const #cir.int<3>
 // CIR:   %[[C_PLUS_THREE:.*]] = cir.add nsw %[[C]], %[[THREE]] : !s32i
@@ -231,7 +231,7 @@ void cxx_default_init_with_struct_field() {
 }
 
 // CIR: %[[P_ADDR:.*]] = cir.alloca "p" {{.*}} init : !cir.ptr<!rec_Parent>
-// CIR: %[[P_ELEM_0_PTR:.*]] = cir.get_member %[[P_ADDR]][0] {name = "a"} : !cir.ptr<!rec_Parent> -> !cir.ptr<!s32i>
+// CIR: %[[P_ELEM_0_PTR:.*]] = cir.get_member inbounds nuw %[[P_ADDR]][0] {name = "a"} : !cir.ptr<!rec_Parent> -> !cir.ptr<!s32i>
 // CIR: %[[METHOD_CALL:.*]] = cir.call @_ZZ34cxx_default_init_with_struct_fieldvEN6Parent4getAEv(%[[P_ADDR]]) : (!cir.ptr<!rec_Parent>{{.*}}) -> (!s32i {llvm.noundef})
 // CIR: cir.store{{.*}} %[[METHOD_CALL]], %[[P_ELEM_0_PTR]] : !s32i, !cir.ptr<!s32i>
 

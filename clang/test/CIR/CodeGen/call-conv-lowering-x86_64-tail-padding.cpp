@@ -19,7 +19,7 @@ C::C() : b(makeB()) {}
 
 // CIR-LABEL: cir.func {{.*}} @_ZN1CC2Ev(
 // CIR:         %[[SLOT:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<!u64i>
-// CIR:         %[[B:.*]] = cir.get_member %{{.*}}[1] {name = "b"}
+// CIR:         %[[B:.*]] = cir.get_member inbounds nuw %{{.*}}[1] {name = "b"}
 // CIR:         %[[BPTR:.*]] = cir.cast bitcast %[[B]] : !cir.ptr<!rec_B2Ebase> -> !cir.ptr<!rec_B>
 // CIR:         %[[RES:.*]] = cir.call @_Z5makeBv() : () -> !u64i
 // CIR:         cir.store %[[RES]], %[[SLOT]] : !u64i, !cir.ptr<!u64i>

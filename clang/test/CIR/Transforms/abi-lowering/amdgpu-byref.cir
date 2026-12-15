@@ -19,7 +19,7 @@ module attributes {
   cir.func @kern_pair(%arg0: !rec_Pair) -> !s32i cc(amdgpu_kernel) requires_call_conv_lowering {
     %0 = cir.alloca "p" align(4) init : !cir.ptr<!rec_Pair, target_address_space(5)>
     cir.store %arg0, %0 : !rec_Pair, !cir.ptr<!rec_Pair, target_address_space(5)>
-    %1 = cir.get_member %0[1] {name = "b"}
+    %1 = cir.get_member inbounds nuw %0[1] {name = "b"}
         : !cir.ptr<!rec_Pair, target_address_space(5)>
         -> !cir.ptr<!s32i, target_address_space(5)>
     %2 = cir.load %1 : !cir.ptr<!s32i, target_address_space(5)>, !s32i
@@ -29,7 +29,7 @@ module attributes {
   // CHECK: cir.func{{.*}} @kern_pair(%[[PTR:.*]]: !cir.ptr<!rec_Pair, target_address_space(4)> {llvm.align = 4 : i64, llvm.byref = !rec_Pair, llvm.noundef}) -> !s32i cc(amdgpu_kernel) {
   // CHECK-NEXT: %[[SLOT:.*]] = cir.alloca "p" align(4) init : !cir.ptr<!rec_Pair, target_address_space(5)>
   // CHECK-NEXT: cir.copy %[[PTR]] align(4) to %[[SLOT]] align(4) : !cir.ptr<!rec_Pair, target_address_space(4)>, !cir.ptr<!rec_Pair, target_address_space(5)>
-  // CHECK-NEXT: %[[B_PTR:.*]] = cir.get_member %[[SLOT]][1] {name = "b"} : !cir.ptr<!rec_Pair, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
+  // CHECK-NEXT: %[[B_PTR:.*]] = cir.get_member inbounds nuw %[[SLOT]][1] {name = "b"} : !cir.ptr<!rec_Pair, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
   // CHECK-NEXT: %[[B:.*]] = cir.load %[[B_PTR]] : !cir.ptr<!s32i, target_address_space(5)>, !s32i
   // CHECK-NEXT: cir.return %[[B]] : !s32i
 

@@ -21,7 +21,7 @@ void func_single_array_element_struct_arg(single_array_element_struct_arg_t arg1
 
 // CIR:      cir.func{{.*}} @func_single_array_element_struct_arg(%[[ARG:.*]]: !cir.array<!s32i x 4>)
 // CIR-NEXT:   %[[COERCE:.*]] = cir.alloca "coerce" align(4) : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)>
-// CIR-NEXT:   %[[FIELD:.*]] = cir.get_member %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)> -> !cir.ptr<!cir.array<!s32i x 4>, target_address_space(5)>
+// CIR-NEXT:   %[[FIELD:.*]] = cir.get_member inbounds nuw %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)> -> !cir.ptr<!cir.array<!s32i x 4>, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[ARG]], %[[FIELD]] : !cir.array<!s32i x 4>, !cir.ptr<!cir.array<!s32i x 4>, target_address_space(5)>
 // CIR-NEXT:   %[[ARG1:.*]] = cir.alloca "arg1" align(4) init : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)>
 // CIR-NEXT:   %[[ARG1_VIEW:.*]] = cir.cast address_space %[[ARG1]] : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)> -> !cir.ptr<!rec_single_array_element_struct_arg_t>
@@ -35,7 +35,7 @@ void arg_cdwrap(cdwrap_t w) {}
 
 // CIR:      cir.func{{.*}} @arg_cdwrap(%[[ARG:.*]]: !cir.complex<!cir.double>)
 // CIR-NEXT:   %[[COERCE:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<!rec_cdwrap_t, target_address_space(5)>
-// CIR-NEXT:   %[[FIELD:.*]] = cir.get_member %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_cdwrap_t, target_address_space(5)> -> !cir.ptr<!cir.complex<!cir.double>, target_address_space(5)>
+// CIR-NEXT:   %[[FIELD:.*]] = cir.get_member inbounds nuw %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_cdwrap_t, target_address_space(5)> -> !cir.ptr<!cir.complex<!cir.double>, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[ARG]], %[[FIELD]] : !cir.complex<!cir.double>, !cir.ptr<!cir.complex<!cir.double>, target_address_space(5)>
 // CIR-NEXT:   %[[W:.*]] = cir.alloca "w" align(8) init : !cir.ptr<!rec_cdwrap_t, target_address_space(5)>
 // CIR-NEXT:   %[[W_VIEW:.*]] = cir.cast address_space %[[W]] : !cir.ptr<!rec_cdwrap_t, target_address_space(5)> -> !cir.ptr<!rec_cdwrap_t>
@@ -49,7 +49,7 @@ void arg_nestwrap(nestwrap_t w) {}
 
 // CIR:      cir.func{{.*}} @arg_nestwrap(%[[ARG:.*]]: ![[ANON]])
 // CIR-NEXT:   %[[COERCE:.*]] = cir.alloca "coerce" align(4) : !cir.ptr<!rec_nestwrap_t, target_address_space(5)>
-// CIR-NEXT:   %[[FIELD:.*]] = cir.get_member %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_nestwrap_t, target_address_space(5)> -> !cir.ptr<![[ANON]], target_address_space(5)>
+// CIR-NEXT:   %[[FIELD:.*]] = cir.get_member inbounds nuw %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_nestwrap_t, target_address_space(5)> -> !cir.ptr<![[ANON]], target_address_space(5)>
 // CIR-NEXT:   cir.store %[[ARG]], %[[FIELD]] : ![[ANON]], !cir.ptr<![[ANON]], target_address_space(5)>
 // CIR-NEXT:   %[[W:.*]] = cir.alloca "w" align(4) init : !cir.ptr<!rec_nestwrap_t, target_address_space(5)>
 // CIR-NEXT:   %[[W_VIEW:.*]] = cir.cast address_space %[[W]] : !cir.ptr<!rec_nestwrap_t, target_address_space(5)> -> !cir.ptr<!rec_nestwrap_t>
@@ -63,11 +63,11 @@ void arg_triple(triple_t w) {}
 
 // CIR:      cir.func{{.*}} @arg_triple(%[[A:[^:]+]]: !s32i, %[[B:[^:]+]]: !s32i, %[[C:[^:]+]]: !s32i)
 // CIR-NEXT:   %[[COERCE:.*]] = cir.alloca "coerce" align(4) : !cir.ptr<!rec_triple_t, target_address_space(5)>
-// CIR-NEXT:   %[[A_PTR:.*]] = cir.get_member %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_triple_t, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
+// CIR-NEXT:   %[[A_PTR:.*]] = cir.get_member inbounds nuw %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_triple_t, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[A]], %[[A_PTR]] : !s32i, !cir.ptr<!s32i, target_address_space(5)>
-// CIR-NEXT:   %[[B_PTR:.*]] = cir.get_member %[[COERCE]][1] {name = ""} : !cir.ptr<!rec_triple_t, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
+// CIR-NEXT:   %[[B_PTR:.*]] = cir.get_member inbounds nuw %[[COERCE]][1] {name = ""} : !cir.ptr<!rec_triple_t, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[B]], %[[B_PTR]] : !s32i, !cir.ptr<!s32i, target_address_space(5)>
-// CIR-NEXT:   %[[C_PTR:.*]] = cir.get_member %[[COERCE]][2] {name = ""} : !cir.ptr<!rec_triple_t, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
+// CIR-NEXT:   %[[C_PTR:.*]] = cir.get_member inbounds nuw %[[COERCE]][2] {name = ""} : !cir.ptr<!rec_triple_t, target_address_space(5)> -> !cir.ptr<!s32i, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[C]], %[[C_PTR]] : !s32i, !cir.ptr<!s32i, target_address_space(5)>
 // CIR-NEXT:   %[[W:.*]] = cir.alloca "w" align(4) init : !cir.ptr<!rec_triple_t, target_address_space(5)>
 // CIR-NEXT:   %[[W_VIEW:.*]] = cir.cast address_space %[[W]] : !cir.ptr<!rec_triple_t, target_address_space(5)> -> !cir.ptr<!rec_triple_t>
@@ -83,12 +83,12 @@ void call_single_array(single_array_element_struct_arg_t a) {
 
 // CIR:      cir.func{{.*}} @call_single_array(%[[ARG:.*]]: !cir.array<!s32i x 4>)
 // CIR-NEXT:   %[[COERCE:.*]] = cir.alloca "coerce" align(4) : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)>
-// CIR-NEXT:   %[[FIELD:.*]] = cir.get_member %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)> -> !cir.ptr<!cir.array<!s32i x 4>, target_address_space(5)>
+// CIR-NEXT:   %[[FIELD:.*]] = cir.get_member inbounds nuw %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)> -> !cir.ptr<!cir.array<!s32i x 4>, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[ARG]], %[[FIELD]] : !cir.array<!s32i x 4>, !cir.ptr<!cir.array<!s32i x 4>, target_address_space(5)>
 // CIR-NEXT:   %[[A:.*]] = cir.alloca "a" align(4) init : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)>
 // CIR-NEXT:   %[[A_VIEW:.*]] = cir.cast address_space %[[A]] : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)> -> !cir.ptr<!rec_single_array_element_struct_arg_t>
 // CIR-NEXT:   cir.copy %[[COERCE]] align(4) to %[[A_VIEW]] align(4) : !cir.ptr<!rec_single_array_element_struct_arg_t, target_address_space(5)>, !cir.ptr<!rec_single_array_element_struct_arg_t>
-// CIR-NEXT:   %[[A_FIELD:.*]] = cir.get_member %[[A_VIEW]][0] {name = ""} : !cir.ptr<!rec_single_array_element_struct_arg_t> -> !cir.ptr<!cir.array<!s32i x 4>>
+// CIR-NEXT:   %[[A_FIELD:.*]] = cir.get_member inbounds nuw %[[A_VIEW]][0] {name = ""} : !cir.ptr<!rec_single_array_element_struct_arg_t> -> !cir.ptr<!cir.array<!s32i x 4>>
 // CIR-NEXT:   %[[A_ARR:.*]] = cir.load %[[A_FIELD]] : !cir.ptr<!cir.array<!s32i x 4>>, !cir.array<!s32i x 4>
 // CIR-NEXT:   cir.call @func_single_array_element_struct_arg(%[[A_ARR]]) {convergent} : (!cir.array<!s32i x 4>) -> ()
 // CIR-NEXT:   cir.return
@@ -102,7 +102,7 @@ cdwrap_t ret_cdwrap(cdwrap_t w) { return w; }
 
 // CIR:      cir.func{{.*}} @ret_cdwrap(%[[ARG:.*]]: !cir.complex<!cir.double>) -> !rec_cdwrap_t
 // CIR-NEXT:   %[[COERCE:.*]] = cir.alloca "coerce" align(8) : !cir.ptr<!rec_cdwrap_t, target_address_space(5)>
-// CIR-NEXT:   %[[FIELD:.*]] = cir.get_member %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_cdwrap_t, target_address_space(5)> -> !cir.ptr<!cir.complex<!cir.double>, target_address_space(5)>
+// CIR-NEXT:   %[[FIELD:.*]] = cir.get_member inbounds nuw %[[COERCE]][0] {name = ""} : !cir.ptr<!rec_cdwrap_t, target_address_space(5)> -> !cir.ptr<!cir.complex<!cir.double>, target_address_space(5)>
 // CIR-NEXT:   cir.store %[[ARG]], %[[FIELD]] : !cir.complex<!cir.double>, !cir.ptr<!cir.complex<!cir.double>, target_address_space(5)>
 // CIR-NEXT:   %[[RETVAL:.*]] = cir.alloca "" align(8) return_slot : !cir.ptr<!rec_cdwrap_t, target_address_space(5)>
 // CIR-NEXT:   %[[W:.*]] = cir.alloca "w" align(8) init : !cir.ptr<!rec_cdwrap_t, target_address_space(5)>

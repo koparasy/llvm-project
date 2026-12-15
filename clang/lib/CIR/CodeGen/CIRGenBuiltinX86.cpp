@@ -1145,7 +1145,8 @@ mlir::Value CIRGenFunction::emitX86CpuIs(mlir::Location loc, StringRef cpuStr) {
   // fields, so we don't have to worry about it being the array field.  So we
   // can continue assuming everything is an int.
   cir::GetMemberOp cpuValuePtr = builder.createGetMember(
-      loc, builder.getPointerTo(u32), getCpuModel, fieldName, index);
+      loc, builder.getPointerTo(u32), getCpuModel, fieldName, index,
+      cir::PtrOffsetFlags::InBoundsNUW);
   cir::LoadOp getVal = builder.createAlignedLoad(loc, u32, cpuValuePtr,
                                                  CharUnits::fromQuantity(4));
 
@@ -1194,7 +1195,8 @@ CIRGenFunction::emitX86CpuSupports(mlir::Location loc,
 
     // Pick out the __cpu_features field, the 4th field in the struct.
     cir::GetMemberOp cpuFeatArrPtr = builder.createGetMember(
-        loc, builder.getPointerTo(arrTy), getCpuModel, "__cpu_features", 3);
+        loc, builder.getPointerTo(arrTy), getCpuModel, "__cpu_features", 3,
+        cir::PtrOffsetFlags::InBoundsNUW);
 
     mlir::Value cpuFeatVal = builder.getArrayElement(
         loc, loc, cpuFeatArrPtr, arrTy,

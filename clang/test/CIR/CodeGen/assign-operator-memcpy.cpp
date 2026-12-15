@@ -24,17 +24,17 @@ struct ContainsNonTrivial {
 // CIR-LABEL: cir.func {{.*}} @_ZN18ContainsNonTrivialaSERKS_(
 // CIR:         %[[NT_THIS:.*]] = cir.load deref %{{.*}} : !cir.ptr<!cir.ptr<!rec_ContainsNonTrivial>>
 // CIR:         cir.call @_ZN21HasNonTrivialAssignOpaSERKS_(
-// CIR-NEXT:    %[[NT_I_DST:.*]] = cir.get_member %[[NT_THIS]][2] {name = "i"}
+// CIR-NEXT:    %[[NT_I_DST:.*]] = cir.get_member inbounds nuw %[[NT_THIS]][2] {name = "i"}
 // CIR-NEXT:    %[[NT_OTHER_I:.*]] = cir.load align(8) %{{.*}} : !cir.ptr<!cir.ptr<!rec_ContainsNonTrivial>>
-// CIR-NEXT:    %[[NT_I_SRC:.*]] = cir.get_member %[[NT_OTHER_I]][2] {name = "i"}
+// CIR-NEXT:    %[[NT_I_SRC:.*]] = cir.get_member inbounds nuw %[[NT_OTHER_I]][2] {name = "i"}
 // CIR-NEXT:    %[[NT_SIZE_IJ:.*]] = cir.const #cir.int<12> : !u64i
 // CIR-NEXT:    %[[NT_I_DST_VOID:.*]] = cir.cast bitcast %[[NT_I_DST]] : !cir.ptr<!s32i> -> !cir.ptr<!void>
 // CIR-NEXT:    %[[NT_I_SRC_VOID:.*]] = cir.cast bitcast %[[NT_I_SRC]] : !cir.ptr<!s32i> -> !cir.ptr<!void>
 // CIR-NEXT:    cir.libc.memcpy %[[NT_SIZE_IJ]] bytes from %[[NT_I_SRC_VOID]] align(4) to %[[NT_I_DST_VOID]] align(4)
 // CIR:         cir.call @_ZN21HasNonTrivialAssignOpaSERKS_(
-// CIR-NEXT:    %[[NT_K_DST:.*]] = cir.get_member %[[NT_THIS]][5] {name = "k"}
+// CIR-NEXT:    %[[NT_K_DST:.*]] = cir.get_member inbounds nuw %[[NT_THIS]][5] {name = "k"}
 // CIR-NEXT:    %[[NT_OTHER_K:.*]] = cir.load align(8) %{{.*}} : !cir.ptr<!cir.ptr<!rec_ContainsNonTrivial>>
-// CIR-NEXT:    %[[NT_K_SRC:.*]] = cir.get_member %[[NT_OTHER_K]][5] {name = "k"}
+// CIR-NEXT:    %[[NT_K_SRC:.*]] = cir.get_member inbounds nuw %[[NT_OTHER_K]][5] {name = "k"}
 // CIR-NEXT:    %[[NT_SIZE_KLM:.*]] = cir.const #cir.int<2> : !u64i
 // CIR-NEXT:    %[[NT_K_DST_VOID:.*]] = cir.cast bitcast %[[NT_K_DST]] : !cir.ptr<!u16i> -> !cir.ptr<!void>
 // CIR-NEXT:    %[[NT_K_SRC_VOID:.*]] = cir.cast bitcast %[[NT_K_SRC]] : !cir.ptr<!u16i> -> !cir.ptr<!void>
@@ -110,9 +110,9 @@ void copyTrivial(Trivial &a, Trivial &b) { a = b; }
 
 // CIR-LABEL: cir.func {{.*}} @_ZN7TrivialaSERKS_(
 // CIR:         %[[TR_THIS:.*]] = cir.load deref %{{.*}} : !cir.ptr<!cir.ptr<!rec_Trivial>>
-// CIR-NEXT:    %[[TR_DST:.*]] = cir.get_member %[[TR_THIS]][0] {name = "i"}
+// CIR-NEXT:    %[[TR_DST:.*]] = cir.get_member inbounds nuw %[[TR_THIS]][0] {name = "i"}
 // CIR-NEXT:    %[[TR_OTHER:.*]] = cir.load align(8) %{{.*}} : !cir.ptr<!cir.ptr<!rec_Trivial>>
-// CIR-NEXT:    %[[TR_SRC:.*]] = cir.get_member %[[TR_OTHER]][0] {name = "i"}
+// CIR-NEXT:    %[[TR_SRC:.*]] = cir.get_member inbounds nuw %[[TR_OTHER]][0] {name = "i"}
 // CIR-NEXT:    %[[TR_SIZE:.*]] = cir.const #cir.int<36> : !u64i
 // CIR-NEXT:    %[[TR_DST_VOID:.*]] = cir.cast bitcast %[[TR_DST]] : !cir.ptr<!s32i> -> !cir.ptr<!void>
 // CIR-NEXT:    %[[TR_SRC_VOID:.*]] = cir.cast bitcast %[[TR_SRC]] : !cir.ptr<!s32i> -> !cir.ptr<!void>
@@ -139,13 +139,13 @@ struct ContainsTrivial {
 
 // CIR-LABEL: cir.func {{.*}} @_ZN15ContainsTrivialaSERKS_(
 // CIR:         %[[CTR_THIS:.*]] = cir.load deref %{{.*}} : !cir.ptr<!cir.ptr<!rec_ContainsTrivial>>
-// CIR-NEXT:    %[[CTR_T1_DST:.*]] = cir.get_member %[[CTR_THIS]][0] {name = "t1"}
+// CIR-NEXT:    %[[CTR_T1_DST:.*]] = cir.get_member inbounds nuw %[[CTR_THIS]][0] {name = "t1"}
 // CIR-NEXT:    %[[CTR_OTHER1:.*]] = cir.load %{{.*}} : !cir.ptr<!cir.ptr<!rec_ContainsTrivial>>
-// CIR-NEXT:    %[[CTR_T1_SRC:.*]] = cir.get_member %[[CTR_OTHER1]][0] {name = "t1"}
+// CIR-NEXT:    %[[CTR_T1_SRC:.*]] = cir.get_member inbounds nuw %[[CTR_OTHER1]][0] {name = "t1"}
 // CIR-NEXT:    cir.call @_ZN7TrivialaSERKS_(%[[CTR_T1_DST]], %[[CTR_T1_SRC]])
-// CIR-NEXT:    %[[CTR_T2_DST:.*]] = cir.get_member %[[CTR_THIS]][1] {name = "t2"}
+// CIR-NEXT:    %[[CTR_T2_DST:.*]] = cir.get_member inbounds nuw %[[CTR_THIS]][1] {name = "t2"}
 // CIR-NEXT:    %[[CTR_OTHER2:.*]] = cir.load %{{.*}} : !cir.ptr<!cir.ptr<!rec_ContainsTrivial>>
-// CIR-NEXT:    %[[CTR_T2_SRC:.*]] = cir.get_member %[[CTR_OTHER2]][1] {name = "t2"}
+// CIR-NEXT:    %[[CTR_T2_SRC:.*]] = cir.get_member inbounds nuw %[[CTR_OTHER2]][1] {name = "t2"}
 // CIR-NEXT:    cir.call @_ZN7TrivialaSERKS_(%[[CTR_T2_DST]], %[[CTR_T2_SRC]])
 // CIR-NOT:     cir.libc.memcpy
 // CIR:         cir.return
@@ -179,10 +179,10 @@ struct ContainsTrivialArray {
 
 // CIR-LABEL: cir.func {{.*}} @_ZN20ContainsTrivialArrayaSERKS_(
 // CIR:         %[[ARR_THIS:.*]] = cir.load deref %{{.*}} : !cir.ptr<!cir.ptr<!rec_ContainsTrivialArray>>
-// CIR-NEXT:    %[[ARR_DST:.*]] = cir.get_member %[[ARR_THIS]][0] {name = "arr"}
+// CIR-NEXT:    %[[ARR_DST:.*]] = cir.get_member inbounds nuw %[[ARR_THIS]][0] {name = "arr"}
 // CIR-NEXT:    %[[ARR_DST_VOID:.*]] = cir.cast bitcast %[[ARR_DST]] : {{.*}} -> !cir.ptr<!void>
 // CIR-NEXT:    %[[ARR_OTHER:.*]] = cir.load %{{.*}} : !cir.ptr<!cir.ptr<!rec_ContainsTrivialArray>>
-// CIR-NEXT:    %[[ARR_SRC:.*]] = cir.get_member %[[ARR_OTHER]][0] {name = "arr"}
+// CIR-NEXT:    %[[ARR_SRC:.*]] = cir.get_member inbounds nuw %[[ARR_OTHER]][0] {name = "arr"}
 // CIR-NEXT:    %[[ARR_SRC_VOID:.*]] = cir.cast bitcast %[[ARR_SRC]] : {{.*}} -> !cir.ptr<!void>
 // CIR-NEXT:    %[[ARR_SIZE:.*]] = cir.const #cir.int<80> : !u64i
 // CIR-NEXT:    cir.libc.memcpy %[[ARR_SIZE]] bytes from %[[ARR_SRC_VOID]] align(8) to %[[ARR_DST_VOID]] align(8)
@@ -223,9 +223,9 @@ struct HasPadding {
 
 // CIR-LABEL: cir.func {{.*}} @_ZN10HasPaddingaSEOS_(
 // CIR:         %[[HP_THIS:.*]] = cir.load deref %{{.*}} : !cir.ptr<!cir.ptr<!rec_HasPadding>>
-// CIR-NEXT:    %[[HP_DST:.*]] = cir.get_member %[[HP_THIS]][0] {name = "a"}
+// CIR-NEXT:    %[[HP_DST:.*]] = cir.get_member inbounds nuw %[[HP_THIS]][0] {name = "a"}
 // CIR-NEXT:    %[[HP_OTHER:.*]] = cir.load align(8) %{{.*}} : !cir.ptr<!cir.ptr<!rec_HasPadding>>
-// CIR-NEXT:    %[[HP_SRC:.*]] = cir.get_member %[[HP_OTHER]][0] {name = "a"}
+// CIR-NEXT:    %[[HP_SRC:.*]] = cir.get_member inbounds nuw %[[HP_OTHER]][0] {name = "a"}
 // CIR-NEXT:    %[[HP_SIZE:.*]] = cir.const #cir.int<268> : !u64i
 // CIR-NEXT:    %[[HP_DST_VOID:.*]] = cir.cast bitcast %[[HP_DST]] : !cir.ptr<!s32i> -> !cir.ptr<!void>
 // CIR-NEXT:    %[[HP_SRC_VOID:.*]] = cir.cast bitcast %[[HP_SRC]] : !cir.ptr<!s32i> -> !cir.ptr<!void>

@@ -621,7 +621,8 @@ public:
   using CIRBaseBuilderTy::createGetMember;
   Address createGetMember(mlir::Location loc, Address base,
                           llvm::StringRef name, unsigned index,
-                          const cir::CIRDataLayout &layout) {
+                          const cir::CIRDataLayout &layout,
+                          cir::PtrOffsetFlags flags) {
     auto recordTy = mlir::cast<cir::RecordType>(base.getElementType());
 
     assert(index < recordTy.getMembers().size() &&
@@ -632,8 +633,8 @@ public:
     auto memberOffset = CharUnits::fromQuantity(
         recordTy.getElementOffset(layout.layout, index));
 
-    mlir::Value memberPtr =
-        createGetMember(loc, memberPtrTy, base.getBasePointer(), name, index);
+    mlir::Value memberPtr = createGetMember(
+        loc, memberPtrTy, base.getBasePointer(), name, index, flags);
     return Address(memberPtr, memberTy,
                    base.getAlignment().alignmentAtOffset(memberOffset),
                    base.isKnownNonNull());

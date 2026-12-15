@@ -36,7 +36,7 @@ EmptyLow varargs_empty_low(int count, ...) {
 }
 
 // CIR-LABEL: cir.func {{.*}} @_Z17varargs_empty_lowiz(
-// CIR:   %[[GP_P:.+]] = cir.get_member %{{.+}}[0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:   %[[GP_P:.+]] = cir.get_member inbounds nuw %{{.+}}[0] {name = "gp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:   %[[GP:.+]] = cir.load %[[GP_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:   %[[LIMIT:.+]] = cir.const #cir.int<40> : !u32i
 // CIR:   %[[FITS:.+]] = cir.cmp le %[[GP]], %[[LIMIT]] : !u32i
@@ -96,7 +96,7 @@ double varargs_empty_low_sse(int count, ...) {
 // The same offset applies when the carrying register is SSE, so the fetch
 // gates on fp_offset and still lands the value at byte 8.
 // CIR-LABEL: cir.func {{.*}} @_Z21varargs_empty_low_sseiz(
-// CIR:   %[[FP_P:.+]] = cir.get_member %{{.+}}[1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
+// CIR:   %[[FP_P:.+]] = cir.get_member inbounds nuw %{{.+}}[1] {name = "fp_offset"} : !cir.ptr<!rec___va_list_tag> -> !cir.ptr<!u32i>
 // CIR:   %[[FP:.+]] = cir.load %[[FP_P]] : !cir.ptr<!u32i>, !u32i
 // CIR:   %[[LIMIT:.+]] = cir.const #cir.int<160> : !u32i
 // CIR:   %[[FITS:.+]] = cir.cmp le %[[FP]], %[[LIMIT]] : !u32i

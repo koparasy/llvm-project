@@ -18,7 +18,7 @@ extern void a(const char *);
 
 // CIR-LABEL: cir.func{{.*}}@test_bonnell(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<1> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -30,7 +30,7 @@ TEST_CPU_IS(bonnell, "bonnell")
 
 // CIR-LABEL: cir.func{{.*}}@test_core2(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<2> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -42,7 +42,7 @@ TEST_CPU_IS(core2, "core2")
 
 // CIR-LABEL: cir.func{{.*}}@test_corei7(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<3> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -54,7 +54,7 @@ TEST_CPU_IS(corei7, "corei7")
 
 // CIR-LABEL: cir.func{{.*}}@test_amdfam10h(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<4> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -66,7 +66,7 @@ TEST_CPU_IS(amdfam10h, "amdfam10h")
 
 // CIR-LABEL: cir.func{{.*}}@test_amdfam15h(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<5> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -78,7 +78,7 @@ TEST_CPU_IS(amdfam15h, "amdfam15h")
 
 // CIR-LABEL: cir.func{{.*}}@test_silvermont(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<6> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -90,7 +90,7 @@ TEST_CPU_IS(silvermont, "silvermont")
 
 // CIR-LABEL: cir.func{{.*}}@test_knl(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<7> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -102,7 +102,7 @@ TEST_CPU_IS(knl, "knl")
 
 // CIR-LABEL: cir.func{{.*}}@test_btver1(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<8> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -114,7 +114,7 @@ TEST_CPU_IS(btver1, "btver1")
 
 // CIR-LABEL: cir.func{{.*}}@test_btver2(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<9> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -126,7 +126,7 @@ TEST_CPU_IS(btver2, "btver2")
 
 // CIR-LABEL: cir.func{{.*}}@test_amdfam17h(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<10> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -138,7 +138,7 @@ TEST_CPU_IS(amdfam17h, "amdfam17h")
 
 // CIR-LABEL: cir.func{{.*}}@test_knm(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<11> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -150,7 +150,7 @@ TEST_CPU_IS(knm, "knm")
 
 // CIR-LABEL: cir.func{{.*}}@test_goldmont(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<12> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -162,7 +162,7 @@ TEST_CPU_IS(goldmont, "goldmont")
 
 // CIR-LABEL: cir.func{{.*}}@test_goldmont_plus(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<13> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -174,7 +174,7 @@ TEST_CPU_IS(goldmont_plus, "goldmont-plus")
 
 // CIR-LABEL: cir.func{{.*}}@test_tremont(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<14> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -186,7 +186,7 @@ TEST_CPU_IS(tremont, "tremont")
 
 // CIR-LABEL: cir.func{{.*}}@test_amdfam19h(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<15> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -198,7 +198,7 @@ TEST_CPU_IS(amdfam19h, "amdfam19h")
 
 // CIR-LABEL: cir.func{{.*}}@test_zhaoxin_fam7h(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<16> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -210,7 +210,7 @@ TEST_CPU_IS(zhaoxin_fam7h, "zhaoxin_fam7h")
 
 // CIR-LABEL: cir.func{{.*}}@test_sierraforest(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<17> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -222,7 +222,7 @@ TEST_CPU_IS(sierraforest, "sierraforest")
 
 // CIR-LABEL: cir.func{{.*}}@test_grandridge(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<18> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -234,7 +234,7 @@ TEST_CPU_IS(grandridge, "grandridge")
 
 // CIR-LABEL: cir.func{{.*}}@test_clearwaterforest(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<19> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -246,7 +246,7 @@ TEST_CPU_IS(clearwaterforest, "clearwaterforest")
 
 // CIR-LABEL: cir.func{{.*}}@test_amdfam1ah(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<20> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -258,7 +258,7 @@ TEST_CPU_IS(amdfam1ah, "amdfam1ah")
 
 // CIR-LABEL: cir.func{{.*}}@test_hygonfam18h(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<21> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -272,7 +272,7 @@ TEST_CPU_IS(hygonfam18h, "hygonfam18h")
 
 // CIR-LABEL: cir.func{{.*}}@test_atom(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<1> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -284,7 +284,7 @@ TEST_CPU_IS(atom, "atom")
 
 // CIR-LABEL: cir.func{{.*}}@test_amdfam10(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<4> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -296,7 +296,7 @@ TEST_CPU_IS(amdfam10, "amdfam10")
 
 // CIR-LABEL: cir.func{{.*}}@test_amdfam15(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<5> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -308,7 +308,7 @@ TEST_CPU_IS(amdfam15, "amdfam15")
 
 // CIR-LABEL: cir.func{{.*}}@test_slm(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<6> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i
@@ -320,7 +320,7 @@ TEST_CPU_IS(slm, "slm")
 
 // CIR-LABEL: cir.func{{.*}}@test_amdfam1a(
 // CIR: %[[GET_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<![[MODEL_TY]]>
-// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
+// CIR: %[[GET_MEM_PTR:.*]] = cir.get_member inbounds nuw %[[GET_MODEL]][1] {name = "__cpu_type"} : !cir.ptr<![[MODEL_TY]]> -> !cir.ptr<!u32i>
 // CIR: %[[LOAD_TYPE:.*]]  = cir.load {{.*}}%[[GET_MEM_PTR]] : !cir.ptr<!u32i>, !u32i
 // CIR: %[[MASK:.*]] = cir.const #cir.int<20> : !u32i
 // CIR: cir.cmp eq %[[LOAD_TYPE]], %[[MASK]] : !u32i

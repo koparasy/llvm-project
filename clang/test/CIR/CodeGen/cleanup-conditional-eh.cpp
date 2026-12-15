@@ -801,7 +801,7 @@ void struct_ternary(bool b, bool c) {
 // CIR-LABEL: cir.func {{.*}} @_Z14struct_ternarybb(
 // CIR:         %[[P:.*]] = cir.alloca "p"
 // CIR:         %[[ACTIVE:.*]] = cir.alloca "cleanup.isactive"
-// CIR:         %[[A:.*]] = cir.get_member %[[P]][0] {name = "a"}
+// CIR:         %[[A:.*]] = cir.get_member inbounds nuw %[[P]][0] {name = "a"}
 // CIR:         cir.call @_ZN3ObjC1Ec(%[[A]],
 // CIR-NEXT:    %[[TRUE:.*]] = cir.const #true
 // CIR-NEXT:    cir.store %[[TRUE]], %[[ACTIVE]]
@@ -834,7 +834,7 @@ void logical_and(bool b, bool c) {
 // CIR-LABEL: cir.func {{.*}} @_Z11logical_andbb(
 // CIR:         %[[P:.*]] = cir.alloca "p"
 // CIR:         %[[ACTIVE:.*]] = cir.alloca "cleanup.isactive"
-// CIR:         %[[A:.*]] = cir.get_member %[[P]][0] {name = "a"}
+// CIR:         %[[A:.*]] = cir.get_member inbounds nuw %[[P]][0] {name = "a"}
 // CIR:         cir.store %{{.*}}, %[[ACTIVE]]
 // CIR-NEXT:    cir.cleanup.scope {
 // CIR:           cir.ternary
@@ -869,7 +869,7 @@ void aggregate(bool b) {
 // CIR:         %[[PAIR:.*]] = cir.alloca "ref.tmp0" {{.*}} : !cir.ptr<!rec_Pair>
 // CIR:         %[[TMP:.*]] = cir.alloca "ref.tmp1" {{.*}} : !cir.ptr<!rec_Obj>
 // CIR:         %[[ACTIVE:.*]] = cir.alloca "cleanup.isactive" {{.*}} : !cir.ptr<!cir.bool>
-// CIR:         %[[A:.*]] = cir.get_member %[[PAIR]][0] {name = "a"}
+// CIR:         %[[A:.*]] = cir.get_member inbounds nuw %[[PAIR]][0] {name = "a"}
 // CIR:         cir.call @_ZN3ObjC1Ec(%[[A]], %{{.*}})
 // CIR-NEXT:    %[[TRUE:.*]] = cir.const #true
 // CIR-NEXT:    cir.store %[[TRUE]], %[[ACTIVE]] : !cir.bool, !cir.ptr<!cir.bool>
@@ -942,7 +942,7 @@ void array_new(bool b) {
 // CIR:         %[[COND:.*]] = cir.alloca "cleanup.cond" {{.*}} : !cir.ptr<!cir.bool>
 // CIR:         %[[ACTIVE:.*]] = cir.alloca "cleanup.isactive" {{.*}} : !cir.ptr<!cir.bool>
 // CIR:         %[[ARRAY:.*]] = cir.cast bitcast %{{.*}} : !cir.ptr<!void> -> !cir.ptr<!rec_Agg>
-// CIR:         %[[A:.*]] = cir.get_member %[[ARRAY]][0] {name = "o"}
+// CIR:         %[[A:.*]] = cir.get_member inbounds nuw %[[ARRAY]][0] {name = "o"}
 // CIR:         cir.call @_ZN3ObjC1Ec(%[[A]], %{{.*}})
 // CIR-NEXT:    %[[TRUE:.*]] = cir.const #true
 // CIR-NEXT:    cir.store %[[TRUE]], %[[ACTIVE]] : !cir.bool, !cir.ptr<!cir.bool>
@@ -1048,7 +1048,7 @@ void init_capture(bool b) {
 // CIR:         %[[LAMBDA:.*]] = cir.alloca "ref.tmp0"
 // CIR:         %[[TMP:.*]] = cir.alloca "ref.tmp1" {{.*}} : !cir.ptr<!rec_Obj>
 // CIR:         %[[ACTIVE:.*]] = cir.alloca "cleanup.isactive" {{.*}} : !cir.ptr<!cir.bool>
-// CIR:         %[[O:.*]] = cir.get_member %[[LAMBDA]][0] {name = "o"}
+// CIR:         %[[O:.*]] = cir.get_member inbounds nuw %[[LAMBDA]][0] {name = "o"}
 // CIR:         cir.call @_ZN3ObjC1Ec(%[[O]], %{{.*}})
 // CIR-NEXT:    %[[TRUE:.*]] = cir.const #true
 // CIR-NEXT:    cir.store %[[TRUE]], %[[ACTIVE]] : !cir.bool, !cir.ptr<!cir.bool>

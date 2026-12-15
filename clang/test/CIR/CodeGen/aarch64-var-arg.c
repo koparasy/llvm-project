@@ -18,7 +18,7 @@ int va_int(int count, ...) {
 // CIR-LABEL: cir.func {{.*}} @va_int(
 // CIR:   %[[ARGS:.*]] = cir.alloca "args" align(8) : !cir.ptr<!rec___va_list>
 // CIR:   cir.va_start %[[ARGS]]
-// CIR:   %[[GR_OFFS_P:.*]] = cir.get_member %[[ARGS]][3] {name = "__gr_offs"} : !cir.ptr<!rec___va_list> -> !cir.ptr<!s32i>
+// CIR:   %[[GR_OFFS_P:.*]] = cir.get_member inbounds nuw %[[ARGS]][3] {name = "__gr_offs"} : !cir.ptr<!rec___va_list> -> !cir.ptr<!s32i>
 // CIR:   %[[GR_OFFS:.*]] = cir.load align(8) %[[GR_OFFS_P]] : !cir.ptr<!s32i>, !s32i
 // CIR:   %[[ZERO:.*]] = cir.const #cir.int<0> : !s32i
 // CIR:   %[[ON_STACK:.*]] = cir.cmp ge %[[GR_OFFS]], %[[ZERO]] : !s32i
@@ -33,13 +33,13 @@ int va_int(int count, ...) {
 // CIR:     cir.yield %[[FITS]] : !cir.bool
 // CIR:   }) : (!cir.bool) -> !cir.bool
 // CIR:   %[[ADDR:.*]] = cir.ternary(%[[IN_REGS]], true {
-// CIR:     %[[GR_TOP_P:.*]] = cir.get_member %[[ARGS]][1] {name = "__gr_top"} : !cir.ptr<!rec___va_list> -> !cir.ptr<!cir.ptr<!void>>
+// CIR:     %[[GR_TOP_P:.*]] = cir.get_member inbounds nuw %[[ARGS]][1] {name = "__gr_top"} : !cir.ptr<!rec___va_list> -> !cir.ptr<!cir.ptr<!void>>
 // CIR:     %[[GR_TOP:.*]] = cir.load %[[GR_TOP_P]] : !cir.ptr<!cir.ptr<!void>>, !cir.ptr<!void>
 // CIR:     %[[GR_TOP_B:.*]] = cir.cast bitcast %[[GR_TOP]] : !cir.ptr<!void> -> !cir.ptr<!u8i>
 // CIR:     %[[REG_ADDR:.*]] = cir.ptr_stride inbounds %[[GR_TOP_B]], %[[GR_OFFS]] : (!cir.ptr<!u8i>, !s32i) -> !cir.ptr<!u8i>
 // CIR:     cir.yield %[[REG_ADDR]] : !cir.ptr<!u8i>
 // CIR:   }, false {
-// CIR:     %[[STACK_P:.*]] = cir.get_member %[[ARGS]][0] {name = "__stack"} : !cir.ptr<!rec___va_list> -> !cir.ptr<!cir.ptr<!void>>
+// CIR:     %[[STACK_P:.*]] = cir.get_member inbounds nuw %[[ARGS]][0] {name = "__stack"} : !cir.ptr<!rec___va_list> -> !cir.ptr<!cir.ptr<!void>>
 // CIR:     %[[STACK:.*]] = cir.load %[[STACK_P]] : !cir.ptr<!cir.ptr<!void>>, !cir.ptr<!void>
 // CIR:     %[[STACK_B:.*]] = cir.cast bitcast %[[STACK]] : !cir.ptr<!void> -> !cir.ptr<!u8i>
 // CIR:     %[[STACK_SIZE:.*]] = cir.const #cir.int<8> : !s64i
@@ -81,12 +81,12 @@ double va_double(int count, ...) {
 }
 
 // CIR-LABEL: cir.func {{.*}} @va_double(
-// CIR:   %[[VR_OFFS_P:.*]] = cir.get_member %{{.*}}[4] {name = "__vr_offs"} : !cir.ptr<!rec___va_list> -> !cir.ptr<!s32i>
+// CIR:   %[[VR_OFFS_P:.*]] = cir.get_member inbounds nuw %{{.*}}[4] {name = "__vr_offs"} : !cir.ptr<!rec___va_list> -> !cir.ptr<!s32i>
 // CIR:   %[[VR_OFFS:.*]] = cir.load align(4) %[[VR_OFFS_P]] : !cir.ptr<!s32i>, !s32i
 // CIR:   %[[REG_SIZE:.*]] = cir.const #cir.int<16> : !s32i
 // CIR:   %{{.*}} = cir.add %[[VR_OFFS]], %[[REG_SIZE]] : !s32i
-// CIR:   cir.get_member %{{.*}}[2] {name = "__vr_top"}
-// CIR:   cir.get_member %{{.*}}[0] {name = "__stack"}
+// CIR:   cir.get_member inbounds nuw %{{.*}}[2] {name = "__vr_top"}
+// CIR:   cir.get_member inbounds nuw %{{.*}}[0] {name = "__stack"}
 // CIR:   %{{.*}} = cir.const #cir.int<8> : !s64i
 // CIR:   cir.load align(8) %{{.*}} : !cir.ptr<!cir.double>, !cir.double
 
@@ -117,13 +117,13 @@ struct HFA va_hfa(int count, ...) {
 }
 
 // CIR-LABEL: cir.func {{.*}} @va_hfa(
-// CIR:   %[[VR_OFFS_P:.*]] = cir.get_member %{{.*}}[4] {name = "__vr_offs"}
+// CIR:   %[[VR_OFFS_P:.*]] = cir.get_member inbounds nuw %{{.*}}[4] {name = "__vr_offs"}
 // CIR:   %[[VR_OFFS:.*]] = cir.load align(4) %[[VR_OFFS_P]] : !cir.ptr<!s32i>, !s32i
 // CIR:   %[[REG_SIZE:.*]] = cir.const #cir.int<48> : !s32i
 // CIR:   %{{.*}} = cir.add %[[VR_OFFS]], %[[REG_SIZE]] : !s32i
 // CIR:   %[[HFA_TMP:.*]] = cir.alloca "vaarg.hfa" align(4) : !cir.ptr<!cir.array<!cir.float x 3>>
 // CIR:   %[[ADDR:.*]] = cir.ternary(%{{.*}}, true {
-// CIR:     %[[VR_TOP_P:.*]] = cir.get_member %{{.*}}[2] {name = "__vr_top"}
+// CIR:     %[[VR_TOP_P:.*]] = cir.get_member inbounds nuw %{{.*}}[2] {name = "__vr_top"}
 // CIR:     %[[VR_TOP:.*]] = cir.load %[[VR_TOP_P]]
 // CIR:     %[[VR_TOP_B:.*]] = cir.cast bitcast %[[VR_TOP]] : !cir.ptr<!void> -> !cir.ptr<!u8i>
 // CIR:     %[[REG_ADDR:.*]] = cir.ptr_stride inbounds %[[VR_TOP_B]], %[[VR_OFFS]] : (!cir.ptr<!u8i>, !s32i) -> !cir.ptr<!u8i>
@@ -152,7 +152,7 @@ struct HFA va_hfa(int count, ...) {
 // CIR:     %[[TMP_B:.*]] = cir.cast bitcast %[[HFA_TMP]] : !cir.ptr<!cir.array<!cir.float x 3>> -> !cir.ptr<!u8i>
 // CIR:     cir.yield %[[TMP_B]] : !cir.ptr<!u8i>
 // CIR:   }, false {
-// CIR:     cir.get_member %{{.*}}[0] {name = "__stack"}
+// CIR:     cir.get_member inbounds nuw %{{.*}}[0] {name = "__stack"}
 // CIR:     %{{.*}} = cir.const #cir.int<16> : !s64i
 // CIR:   }) : (!cir.bool) -> !cir.ptr<!u8i>
 // CIR:   %[[ADDR_R:.*]] = cir.cast bitcast %[[ADDR]] : !cir.ptr<!u8i> -> !cir.ptr<!rec_HFA>
@@ -203,9 +203,9 @@ struct Align16 va_align16(int count, ...) {
 // CIR:   %[[REG_SIZE:.*]] = cir.const #cir.int<16> : !s32i
 // CIR:   %{{.*}} = cir.add %[[ALIGNED]], %[[REG_SIZE]] : !s32i
 // CIR:   cir.ternary
-// CIR:     cir.get_member %{{.*}}[1] {name = "__gr_top"}
+// CIR:     cir.get_member inbounds nuw %{{.*}}[1] {name = "__gr_top"}
 // CIR:     cir.ptr_stride inbounds %{{.*}}, %[[ALIGNED]] : (!cir.ptr<!u8i>, !s32i) -> !cir.ptr<!u8i>
-// CIR:     cir.get_member %{{.*}}[0] {name = "__stack"}
+// CIR:     cir.get_member inbounds nuw %{{.*}}[0] {name = "__stack"}
 // CIR:     %[[STACK_MASK:.*]] = cir.const #cir.int<-16> : !s64i
 // CIR:     %[[STACK_ALIGNED:.*]] = cir.ptr_mask %{{.*}}, %[[STACK_MASK]] : (!cir.ptr<!u8i>, !s64i) -> !cir.ptr<!u8i>
 // CIR:     %[[STACK_SIZE:.*]] = cir.const #cir.int<16> : !s64i
@@ -242,9 +242,9 @@ struct Big va_big(int count, ...) {
 }
 
 // CIR-LABEL: cir.func {{.*}} @va_big(
-// CIR:   cir.get_member %{{.*}}[3] {name = "__gr_offs"}
+// CIR:   cir.get_member inbounds nuw %{{.*}}[3] {name = "__gr_offs"}
 // CIR:   %{{.*}} = cir.const #cir.int<8> : !s32i
-// CIR:   cir.get_member %{{.*}}[0] {name = "__stack"}
+// CIR:   cir.get_member inbounds nuw %{{.*}}[0] {name = "__stack"}
 // CIR:   %{{.*}} = cir.const #cir.int<8> : !s64i
 // CIR:   }) : (!cir.bool) -> !cir.ptr<!u8i>
 // CIR:   %[[ADDR_P:.*]] = cir.cast bitcast %{{.*}} : !cir.ptr<!u8i> -> !cir.ptr<!cir.ptr<!rec_Big>>

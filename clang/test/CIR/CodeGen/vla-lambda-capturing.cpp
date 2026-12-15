@@ -30,11 +30,11 @@ void g(intptr_t n) {
 // CIR: %[[N_CAST:.+]] = cir.cast integral %[[N_LOAD]] : !s64i -> !u64i
 // CIR: cir.stacksave
 // CIR: %[[BUF_TEMP:.+]] = cir.alloca "buffer" {{.*}} size(%[[N_CAST]])
-// CIR: %[[VLA_SIZE:.+]] = cir.get_member %[[LAMBDA_TEMP]][0] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE1]]> -> !cir.ptr<!u64i>
+// CIR: %[[VLA_SIZE:.+]] = cir.get_member inbounds nuw %[[LAMBDA_TEMP]][0] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE1]]> -> !cir.ptr<!u64i>
 // CIR: cir.store align(8) %[[N_CAST]], %[[VLA_SIZE]] : !u64i, !cir.ptr<!u64i>
-// CIR: %[[BUF_CAP:.+]] = cir.get_member %[[LAMBDA_TEMP]][1] {name = "buffer"} : !cir.ptr<![[CAP_TYPE1]]> -> !cir.ptr<!cir.ptr<!s64i>>
+// CIR: %[[BUF_CAP:.+]] = cir.get_member inbounds nuw %[[LAMBDA_TEMP]][1] {name = "buffer"} : !cir.ptr<![[CAP_TYPE1]]> -> !cir.ptr<!cir.ptr<!s64i>>
 // CIR: cir.store align(8) %[[BUF_TEMP]], %[[BUF_CAP]] : !cir.ptr<!s64i>, !cir.ptr<!cir.ptr<!s64i>>
-// CIR: %[[N_CAP:.+]] = cir.get_member %[[LAMBDA_TEMP]][2] {name = "n"} : !cir.ptr<![[CAP_TYPE1]]> -> !cir.ptr<!cir.ptr<!s64i>>
+// CIR: %[[N_CAP:.+]] = cir.get_member inbounds nuw %[[LAMBDA_TEMP]][2] {name = "n"} : !cir.ptr<![[CAP_TYPE1]]> -> !cir.ptr<!cir.ptr<!s64i>>
 // CIR: cir.store align(8) %[[N_TEMP]], %[[N_CAP]] : !cir.ptr<!s64i>, !cir.ptr<!cir.ptr<!s64i>>
 // CIR: cir.call @[[G_LAMBDA:.+]](%[[LAMBDA_TEMP]]) : (!cir.ptr<![[CAP_TYPE1]]> {llvm.align = 8 : i64, llvm.dereferenceable = 24 : i64, llvm.nonnull, llvm.noundef}) -> ()
 // CIR: cir.stackrestore
@@ -42,7 +42,7 @@ void g(intptr_t n) {
 // CIR: cir.func {{.*}} @[[G_LAMBDA]]
 // CIR: %[[THIS:.+]] = cir.alloca "this" align(8) init : !cir.ptr<!cir.ptr<![[CAP_TYPE1]]>>
 // CIR: %[[THIS_LOAD:.+]] = cir.load %[[THIS]] : !cir.ptr<!cir.ptr<![[CAP_TYPE1]]>>, !cir.ptr<![[CAP_TYPE1]]>
-// CIR: %[[L_VLA_SIZE:.+]] = cir.get_member %[[THIS_LOAD]][0] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE1]]> -> !cir.ptr<!u64i>
+// CIR: %[[L_VLA_SIZE:.+]] = cir.get_member inbounds nuw %[[THIS_LOAD]][0] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE1]]> -> !cir.ptr<!u64i>
 // CIR: %[[L_N:.+]] = cir.load align(8) %[[L_VLA_SIZE]] : !cir.ptr<!u64i>, !u64i
 // CIR: cir.stacksave
 // CIR: cir.alloca "x" {{.*}} size(%[[L_N]])
@@ -123,9 +123,9 @@ int main() {
 // CIR: %[[F_CAST:.+]] = cir.cast integral %[[F_SUM]] : !s64i -> !u64i
 // CIR: cir.stacksave
 // CIR: %[[F_BUF_TEMP:.+]] = cir.alloca "buffer" {{.*}} size(%[[F_CAST]])
-// CIR: %[[F_VLA_SIZE:.+]] = cir.get_member %[[F_LAMBDA_TEMP]][0] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE2]]> -> !cir.ptr<!u64i>
+// CIR: %[[F_VLA_SIZE:.+]] = cir.get_member inbounds nuw %[[F_LAMBDA_TEMP]][0] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE2]]> -> !cir.ptr<!u64i>
 // CIR: cir.store align(8) %[[F_CAST]], %[[F_VLA_SIZE]] : !u64i, !cir.ptr<!u64i>
-// CIR: %[[F_BUF_CAP:.+]] = cir.get_member %[[F_LAMBDA_TEMP]][1] {name = "buffer"} : !cir.ptr<![[CAP_TYPE2]]> -> !cir.ptr<!cir.ptr<!s64i>>
+// CIR: %[[F_BUF_CAP:.+]] = cir.get_member inbounds nuw %[[F_LAMBDA_TEMP]][1] {name = "buffer"} : !cir.ptr<![[CAP_TYPE2]]> -> !cir.ptr<!cir.ptr<!s64i>>
 // CIR: cir.store align(8) %[[F_BUF_TEMP]], %[[F_BUF_CAP]] : !cir.ptr<!s64i>, !cir.ptr<!cir.ptr<!s64i>>
 // CIR: cir.call [[F_LAMBDA:@.+]](%[[F_LAMBDA_TEMP]]) : (!cir.ptr<![[CAP_TYPE2]]> {llvm.align = 8 : i64, llvm.dereferenceable = 16 : i64, llvm.nonnull, llvm.noundef}) -> ()
 // CIR: cir.stackrestore
@@ -145,15 +145,15 @@ int main() {
 // CIR: %[[B_SIZE2:.+]] = cir.cast integral %[[B_SUM]] : !s64i -> !u64i
 // CIR: %[[B_TOTAL:.+]] = cir.mul nuw %[[B_SIZE2]], %[[B_SIZE1]] : !u64i
 // CIR: %[[B_BUF1_TEMP:.+]] = cir.alloca "buffer1" {{.*}} size(%[[B_TOTAL]])
-// CIR: %[[B_N_CAP:.+]] = cir.get_member %[[B_LAMBDA_TEMP]][0] {name = "n"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!cir.ptr<!s64i>>
+// CIR: %[[B_N_CAP:.+]] = cir.get_member inbounds nuw %[[B_LAMBDA_TEMP]][0] {name = "n"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!cir.ptr<!s64i>>
 // CIR: cir.store align(8) %[[B_N_TEMP]], %[[B_N_CAP]] : !cir.ptr<!s64i>, !cir.ptr<!cir.ptr<!s64i>>
-// CIR: %[[B_VLA_SIZE2:.+]] = cir.get_member %[[B_LAMBDA_TEMP]][1] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!u64i>
+// CIR: %[[B_VLA_SIZE2:.+]] = cir.get_member inbounds nuw %[[B_LAMBDA_TEMP]][1] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!u64i>
 // CIR: cir.store align(8) %[[B_SIZE2]], %[[B_VLA_SIZE2]] : !u64i, !cir.ptr<!u64i>
-// CIR: %[[B_VLA_SIZE1:.+]] = cir.get_member %[[B_LAMBDA_TEMP]][2] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!u64i>
+// CIR: %[[B_VLA_SIZE1:.+]] = cir.get_member inbounds nuw %[[B_LAMBDA_TEMP]][2] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!u64i>
 // CIR: cir.store align(8) %[[B_SIZE1]], %[[B_VLA_SIZE1]] : !u64i, !cir.ptr<!u64i>
-// CIR: %[[B_BUF1_CAP:.+]] = cir.get_member %[[B_LAMBDA_TEMP]][3] {name = "buffer1"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!cir.ptr<!s64i>>
+// CIR: %[[B_BUF1_CAP:.+]] = cir.get_member inbounds nuw %[[B_LAMBDA_TEMP]][3] {name = "buffer1"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!cir.ptr<!s64i>>
 // CIR: cir.store align(8) %[[B_BUF1_TEMP]], %[[B_BUF1_CAP]] : !cir.ptr<!s64i>, !cir.ptr<!cir.ptr<!s64i>>
-// CIR: %[[B_BUF2_CAP:.+]] = cir.get_member %[[B_LAMBDA_TEMP]][4] {name = "buffer2"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!cir.ptr<!s64i>>
+// CIR: %[[B_BUF2_CAP:.+]] = cir.get_member inbounds nuw %[[B_LAMBDA_TEMP]][4] {name = "buffer2"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!cir.ptr<!s64i>>
 // CIR: cir.store align(8) %[[B_BUF2_TEMP]], %[[B_BUF2_CAP]] : !cir.ptr<!s64i>, !cir.ptr<!cir.ptr<!s64i>>
 // CIR: cir.call [[B_LAMBDA:@[^(]+]](%[[B_LAMBDA_TEMP]]) : (!cir.ptr<![[CAP_TYPE3]]> {llvm.align = 8 : i64, llvm.dereferenceable = 40 : i64, llvm.nonnull, llvm.noundef}) -> ()
 // CIR: cir.stackrestore
@@ -161,7 +161,7 @@ int main() {
 // CIR: cir.func {{.*}} [[F_LAMBDA]]
 // CIR: %[[F_THIS:.+]] = cir.alloca "this" align(8) init : !cir.ptr<!cir.ptr<![[CAP_TYPE2]]>>
 // CIR: %[[F_THIS_LOAD:.+]] = cir.load %[[F_THIS]] : !cir.ptr<!cir.ptr<![[CAP_TYPE2]]>>, !cir.ptr<![[CAP_TYPE2]]>
-// CIR: %[[F_L_VLA_SIZE:.+]] = cir.get_member %[[F_THIS_LOAD]][0] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE2]]> -> !cir.ptr<!u64i>
+// CIR: %[[F_L_VLA_SIZE:.+]] = cir.get_member inbounds nuw %[[F_THIS_LOAD]][0] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE2]]> -> !cir.ptr<!u64i>
 // CIR: %[[F_L_N:.+]] = cir.load align(8) %[[F_L_VLA_SIZE]] : !cir.ptr<!u64i>, !u64i
 // CIR: cir.stacksave
 // CIR: cir.alloca "x" {{.*}} size(%[[F_L_N]])
@@ -171,27 +171,27 @@ int main() {
 // CIR: %[[BL_THIS:.+]] = cir.alloca "this" align(8) init : !cir.ptr<!cir.ptr<![[CAP_TYPE3]]>>
 // CIR: %[[BL_INNER_TEMP:.+]] = cir.alloca "ref.tmp0" align(8) : !cir.ptr<![[CAP_TYPE4]]>
 // CIR: %[[BL_THIS_LOAD:.+]] = cir.load %[[BL_THIS]] : !cir.ptr<!cir.ptr<![[CAP_TYPE3]]>>, !cir.ptr<![[CAP_TYPE3]]>
-// CIR: %[[BL_VLA_SIZE2:.+]] = cir.get_member %[[BL_THIS_LOAD]][1] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!u64i>
+// CIR: %[[BL_VLA_SIZE2:.+]] = cir.get_member inbounds nuw %[[BL_THIS_LOAD]][1] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!u64i>
 // CIR: %[[BL_SIZE2:.+]] = cir.load align(8) %[[BL_VLA_SIZE2]] : !cir.ptr<!u64i>, !u64i
-// CIR: %[[BL_VLA_SIZE1:.+]] = cir.get_member %[[BL_THIS_LOAD]][2] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!u64i>
+// CIR: %[[BL_VLA_SIZE1:.+]] = cir.get_member inbounds nuw %[[BL_THIS_LOAD]][2] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!u64i>
 // CIR: %[[BL_SIZE1:.+]] = cir.load align(8) %[[BL_VLA_SIZE1]] : !cir.ptr<!u64i>, !u64i
-// CIR: %[[BL_BUF1_CAP:.+]] = cir.get_member %[[BL_THIS_LOAD]][3] {name = "buffer1"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!cir.ptr<!s64i>>
+// CIR: %[[BL_BUF1_CAP:.+]] = cir.get_member inbounds nuw %[[BL_THIS_LOAD]][3] {name = "buffer1"} : !cir.ptr<![[CAP_TYPE3]]> -> !cir.ptr<!cir.ptr<!s64i>>
 // CIR: %[[BL_BUF1:.+]] = cir.load %[[BL_BUF1_CAP]] : !cir.ptr<!cir.ptr<!s64i>>, !cir.ptr<!s64i>
 // CIR: %[[BL_OFFSET:.+]] = cir.mul nsw %{{.+}}, %[[BL_SIZE1]] : !u64i
 // CIR: cir.ptr_stride inbounds %[[BL_BUF1]], %[[BL_OFFSET]] : (!cir.ptr<!s64i>, !u64i) -> !cir.ptr<!s64i>
 // CIR: cir.mul nuw %{{.+}}, %[[BL_SIZE1]] : !u64i
-// CIR: %[[BL_INNER_VLA_SIZE1:.+]] = cir.get_member %[[BL_INNER_TEMP]][1] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE4]]> -> !cir.ptr<!u64i>
+// CIR: %[[BL_INNER_VLA_SIZE1:.+]] = cir.get_member inbounds nuw %[[BL_INNER_TEMP]][1] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE4]]> -> !cir.ptr<!u64i>
 // CIR: cir.store align(8) %[[BL_SIZE1]], %[[BL_INNER_VLA_SIZE1]] : !u64i, !cir.ptr<!u64i>
-// CIR: %[[BL_INNER_VLA_SIZE2:.+]] = cir.get_member %[[BL_INNER_TEMP]][3] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE4]]> -> !cir.ptr<!u64i>
+// CIR: %[[BL_INNER_VLA_SIZE2:.+]] = cir.get_member inbounds nuw %[[BL_INNER_TEMP]][3] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE4]]> -> !cir.ptr<!u64i>
 // CIR: cir.store align(8) %[[BL_SIZE2]], %[[BL_INNER_VLA_SIZE2]] : !u64i, !cir.ptr<!u64i>
 // CIR: cir.call [[B_LAMBDA_LAMBDA:@[^(]+]](%[[BL_INNER_TEMP]]) : (!cir.ptr<![[CAP_TYPE4]]> {llvm.align = 8 : i64, llvm.dereferenceable = 40 : i64, llvm.nonnull, llvm.noundef}) -> ()
 
 // CIR: cir.func {{.*}} [[B_LAMBDA_LAMBDA]]
 // CIR: %[[BLL_THIS:.+]] = cir.alloca "this" align(8) init : !cir.ptr<!cir.ptr<![[CAP_TYPE4]]>>
 // CIR: %[[BLL_THIS_LOAD:.+]] = cir.load %[[BLL_THIS]] : !cir.ptr<!cir.ptr<![[CAP_TYPE4]]>>, !cir.ptr<![[CAP_TYPE4]]>
-// CIR: %[[BLL_VLA_SIZE1:.+]] = cir.get_member %[[BLL_THIS_LOAD]][1] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE4]]> -> !cir.ptr<!u64i>
+// CIR: %[[BLL_VLA_SIZE1:.+]] = cir.get_member inbounds nuw %[[BLL_THIS_LOAD]][1] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE4]]> -> !cir.ptr<!u64i>
 // CIR: %[[BLL_SIZE1:.+]] = cir.load align(8) %[[BLL_VLA_SIZE1]] : !cir.ptr<!u64i>, !u64i
-// CIR: %[[BLL_VLA_SIZE2:.+]] = cir.get_member %[[BLL_THIS_LOAD]][3] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE4]]> -> !cir.ptr<!u64i>
+// CIR: %[[BLL_VLA_SIZE2:.+]] = cir.get_member inbounds nuw %[[BLL_THIS_LOAD]][3] {name = "vla-size"} : !cir.ptr<![[CAP_TYPE4]]> -> !cir.ptr<!u64i>
 // CIR: %[[BLL_SIZE2:.+]] = cir.load align(8) %[[BLL_VLA_SIZE2]] : !cir.ptr<!u64i>, !u64i
 // CIR: cir.mul nuw %{{.+}}, %[[BLL_SIZE1]] : !u64i
 // CIR: %[[BLL_TOTAL:.+]] = cir.mul nuw %[[BLL_SIZE2]], %[[BLL_SIZE1]] : !u64i

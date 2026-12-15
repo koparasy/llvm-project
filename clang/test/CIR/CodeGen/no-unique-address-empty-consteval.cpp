@@ -64,7 +64,7 @@ struct U {
 };
 
 // CIR-LABEL: cir.func {{.*}} @_Z19test_aggregate_initv(
-// CIR:         %[[V3:.*]] = cir.get_member %{{.+}}[0] {name = "v3"}
+// CIR:         %[[V3:.*]] = cir.get_member inbounds nuw %{{.+}}[0] {name = "v3"}
 // CIR-NEXT:    %[[C:.*]] = cir.const #cir.int<39612>
 // CIR-NEXT:    cir.store align(8) %[[C]], %[[V3]] : !u64i, !cir.ptr<!u64i>
 // CIR-NOT:      #cir.zero : !rec_Empty
@@ -91,7 +91,7 @@ unsigned long test_default_member_init() {
 }
 
 // CIR-LABEL: cir.func {{.*}} @_ZN1SC2Em(
-// CIR:         %[[V:.*]] = cir.get_member %{{.+}}[0] {name = "v"}
+// CIR:         %[[V:.*]] = cir.get_member inbounds nuw %{{.+}}[0] {name = "v"}
 // CIR:         %[[X:.*]] = cir.load align(8) %{{.+}} : !cir.ptr<!u64i>, !u64i
 // CIR-NEXT:    cir.store align(8) %[[X]], %[[V]] : !u64i, !cir.ptr<!u64i>
 // CIR-NEXT:    cir.return
@@ -104,7 +104,7 @@ unsigned long test_default_member_init() {
 
 // CIR-LABEL: cir.func {{.*}} @_ZN1TC2Em(
 // CIR:         cir.base_class_addr
-// CIR:         %[[V2:.*]] = cir.get_member %{{.+}}[0] {name = "v2"}
+// CIR:         %[[V2:.*]] = cir.get_member inbounds nuw %{{.+}}[0] {name = "v2"}
 // CIR:         %[[X2:.*]] = cir.load align(8) %{{.+}} : !cir.ptr<!u64i>, !u64i
 // CIR-NEXT:    cir.store align(8) %[[X2]], %[[V2]] : !u64i, !cir.ptr<!u64i>
 // CIR-NEXT:    cir.return
@@ -116,7 +116,7 @@ unsigned long test_default_member_init() {
 // LLVM-NEXT:    ret void
 
 // CIR-LABEL: cir.func {{.*}} @_ZN1VC2Em(
-// CIR:         %[[V4:.*]] = cir.get_member %{{.+}}[0] {name = "v4"}
+// CIR:         %[[V4:.*]] = cir.get_member inbounds nuw %{{.+}}[0] {name = "v4"}
 // CIR:         %[[X4:.*]] = cir.load align(8) %{{.+}} : !cir.ptr<!u64i>, !u64i
 // CIR-NEXT:    cir.store align(8) %[[X4]], %[[V4]] : !u64i, !cir.ptr<!u64i>
 // CIR-NEXT:    cir.return

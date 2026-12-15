@@ -13,7 +13,7 @@ extern void a(const char *);
 // CIR:      cir.call @__cpu_indicator_init() : () -> ()
 // CIR-NEXT: cir.scope {
 // CIR-NEXT:   %[[CPU_MODEL:.*]] = cir.get_global @__cpu_model : !cir.ptr<!rec_anon_struct>
-// CIR-NEXT:   %[[CPU_FEAT:.*]] = cir.get_member %[[CPU_MODEL]][3] {name = "__cpu_features"} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!cir.array<!u32i x 1>>
+// CIR-NEXT:   %[[CPU_FEAT:.*]] = cir.get_member inbounds nuw %[[CPU_MODEL]][3] {name = "__cpu_features"} : !cir.ptr<!rec_anon_struct> -> !cir.ptr<!cir.array<!u32i x 1>>
 // CIR-NEXT:   %[[ZERO:.*]] = cir.const #cir.int<0> : !u32i
 // CIR-NEXT:   %[[FEAT0:.*]] = cir.get_element inbounds %[[CPU_FEAT]][%[[ZERO]] : !u32i] : !cir.ptr<!cir.array<!u32i x 1>> -> !cir.ptr<!u32i>
 // CIR-NEXT:   %[[LOAD_FEAT0:.*]] = cir.load {{.*}} %[[FEAT0]] : !cir.ptr<!u32i>, !u32i
